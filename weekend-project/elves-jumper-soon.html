@@ -41,7 +41,7 @@ let seed=1225;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed
 const Y={B:'#2159b6',C:'#f1e8d6',O:'#ec7a3f',S:'#ee8b6f',K:'#2a292d',R:'#1b4a99'};
 
 /* the crew neck: centred, its widest point just above the top edge */
-const NK={cx:540,cy:-6,rx:178,ry:146,nb:62},rxo=NK.rx+NK.nb,ryo=NK.ry+NK.nb;
+const NK={cx:540,cy:-6,rx:176,ry:140,nb:58},rxo=NK.rx+NK.nb,ryo=NK.ry+NK.nb;
 const underNeck=(x,y,m=0)=>((x-NK.cx)/(rxo+m))**2+((y-NK.cy)/(ryo+m))**2<1;
 
 /* pixel font: 8 rows (0-1 ascender, 2-6 x-height, 7 descender) */
@@ -120,46 +120,54 @@ function neckTag(g){const w=150,h=94;
   g.textAlign='center';g.fillStyle='#2a292d';g.font='800 15px Montserrat';g.letterSpacing='2px';
   g.fillText('THE WEEKEND',1,36);g.fillText('PROJECT',1,54);
   g.letterSpacing='0px';g.font='700 14px Montserrat';g.fillStyle='#c9531f';g.fillText('size: elf',0,77);
-  const sd=g.createLinearGradient(0,0,0,h);sd.addColorStop(0,'rgba(1,4,14,.5)');sd.addColorStop(1,'rgba(1,4,14,.16)');g.fillStyle=sd;g.fillRect(-w/2,0,w,h);
+  const sd=g.createLinearGradient(0,0,0,h);sd.addColorStop(0,'rgba(1,4,14,.34)');sd.addColorStop(1,'rgba(1,4,14,.1)');g.fillStyle=sd;g.fillRect(-w/2,0,w,h);
   g.restore();}
 
-function collar(g){const {cx,cy,rx,ry,nb}=NK;
-  /* the band stands proud of the body: a soft shadow falls down and right, away from the light */
-  g.save();g.shadowColor='rgba(2,8,24,.6)';g.shadowBlur=18*D;g.shadowOffsetX=5*D;g.shadowOffsetY=10*D;
-  g.beginPath();ell(g,rxo,ryo);g.fillStyle='#0b1a3a';g.fill();g.restore();
+/* the neckline is a little irregular, as knitted cloth is */
+const wob=t=>1+.01*Math.sin(3*t+.7)+.006*Math.sin(7*t+2.1);
+const ringPt=(t,u)=>{const w=wob(t);return [NK.cx+(NK.rx+u*NK.nb)*w*Math.cos(t),NK.cy+(NK.ry+u*NK.nb)*w*Math.sin(t)];};
+function ringPath(g,u,rev=false){for(let i=0;i<=360;i++){const t=(rev?360-i:i)/360*2*Math.PI,[x,y]=ringPt(t,u);i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();}
+const shA=(c,f)=>c.map(v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f)))));
 
-  /* through the opening: the inside of the back, purl side out, in shade */
-  g.save();g.beginPath();ell(g,rx+1,ry+1);g.clip();
-  g.fillStyle='#050b1a';g.fillRect(cx-rx-2,0,2*rx+4,cy+ry+4);
-  const back=hex('#173a78'),ph=SH*.5;
+function collar(g){const {cx,cy,rx,ry,nb}=NK,B=hex(Y.B);
+  /* the band sits a little proud of the body: a soft shadow just below it, away from the light */
+  g.save();g.shadowColor='rgba(2,8,24,.5)';g.shadowBlur=12*D;g.shadowOffsetX=3*D;g.shadowOffsetY=6*D;
+  g.beginPath();ringPath(g,1);g.fillStyle=sh(B,-.62);g.fill();g.restore();
+
+  /* through the opening: the inside of the back, purl side out, the same blue a little in shade */
+  g.save();g.beginPath();ringPath(g,0);g.clip();
+  const back=B.map(v=>v*.66),ph=SH*.5;
+  g.fillStyle=sh(back,-.6);g.fillRect(cx-rx-30,0,2*rx+60,cy+ry+30);
   for(let k=0;k*ph<cy+ry+ph;k++)for(let x=cx-rx-SW;x<cx+rx+SW;x+=SW)purl(g,x+(k%2)*SW/2,(k+.5)*ph,SW,ph,back);
-  const sg=g.createLinearGradient(0,0,0,cy+ry);sg.addColorStop(0,'rgba(1,4,14,.8)');sg.addColorStop(1,'rgba(1,4,14,.42)');
-  g.fillStyle=sg;g.fillRect(cx-rx-2,0,2*rx+4,cy+ry+4);
+  const sg=g.createLinearGradient(0,0,0,cy+ry);sg.addColorStop(0,'rgba(2,8,24,.4)');sg.addColorStop(1,'rgba(2,8,24,.1)');
+  g.fillStyle=sg;g.fillRect(cx-rx-30,0,2*rx+60,cy+ry+30);
   neckTag(g);
-  /* the band's own edge shades the cloth just inside it */
-  g.shadowColor='rgba(0,2,10,.85)';g.shadowBlur=20*D;g.shadowOffsetX=7*D;g.shadowOffsetY=12*D;
-  g.beginPath();g.rect(cx-rx-300,cy-ry-300,2*rx+600,2*ry+600);ell(g,rx,ry);g.fillStyle='#000';g.fill('evenodd');
+  /* the band's edge shades the cloth just inside it */
+  g.shadowColor='rgba(0,3,12,.55)';g.shadowBlur=14*D;g.shadowOffsetX=4*D;g.shadowOffsetY=8*D;
+  g.beginPath();g.rect(cx-rx-300,cy-ry-300,2*rx+600,2*ry+600);ringPath(g,0,true);g.fillStyle='#000';g.fill('evenodd');
   g.restore();
 
-  /* the rib band: k1p1, knit columns standing up, purl columns sunk between them */
-  g.save();g.beginPath();ell(g,rxo+1.5,ryo+1.5);g.moveTo(cx+rx-1.5,cy);g.ellipse(cx,cy,rx-1.5,ry-1.5,0,0,2*Math.PI,true);g.clip('evenodd');
-  g.fillStyle=sh(hex(Y.R),-.72);g.fillRect(cx-rxo-4,0,2*rxo+8,cy+ryo+4);
-  const RR=3,am=rx+nb/2,bm=ry+nb/2,N=2*Math.round(perim(am,bm)/(SW*.7)/2);
+  /* the rib band: knit columns the size of the body's stitches, radiating from the neck;
+     the purl columns only show as the dark between them. It rolls: shaded where it folds
+     into the opening and down into the body, lit along its crest. */
+  g.save();g.beginPath();ringPath(g,1.03);ringPath(g,-.03,true);g.clip('evenodd');
+  g.fillStyle=sh(B,-.66);g.fillRect(cx-rxo-30,0,2*rxo+60,cy+ryo+30);
+  const RR=4,am=rx+nb/2,bm=ry+nb/2,N=Math.round(perim(am,bm)/(SW*1.02)),roll=[-.16,.06,.03,-.12];
   const T=[0],Ls=[0];{let L=0,px=am,py=0;for(let i=1;i<=2880;i++){const t=i/2880*2*Math.PI,qx=am*Math.cos(t),qy=bm*Math.sin(t);L+=Math.hypot(qx-px,qy-py);T.push(t);Ls.push(L);px=qx;py=qy;}}
-  const tot=Ls[Ls.length-1],tAt=s=>{let lo=0,hi=Ls.length-1;while(lo<hi){const m=(lo+hi)>>1;if(Ls[m]<s)lo=m+1;else hi=m;}return T[lo];};
+  const tot=Ls[Ls.length-1],tAt=v=>{let lo=0,hi=Ls.length-1;while(lo<hi){const m=(lo+hi)>>1;if(Ls[m]<v)lo=m+1;else hi=m;}return T[lo];};
   const pw=[...Array(RR)].map((_,j)=>perim(rx+(j+.5)/RR*nb,ry+(j+.5)/RR*nb)/N);
-  for(const pass of [1,0])for(let k=pass;k<N;k+=2){const t=tAt((k+.5)/N*tot),base=hex(pass?Y.R:Y.B);
-    for(let j=0;j<RR;j++){const u=(j+.5)/RR,a=rx+u*nb,b=ry+u*nb,x=cx+a*Math.cos(t),y=cy+b*Math.sin(t);if(y<-SH)continue;
+  for(let k=0;k<N;k++){const t=tAt((k+.5)/N*tot),w=wob(t);
+    for(let j=0;j<RR;j++){const u=(j+.5)/RR,a=(rx+u*nb)*w,b=(ry+u*nb)*w,x=cx+a*Math.cos(t),y=cy+b*Math.sin(t);if(y<-SH)continue;
       let nx=Math.cos(t)/a,ny=Math.sin(t)/b;const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;
-      if(pass)stitch(g,x,y,pw[j]*.7,nb/RR*1.05,base.map(v=>v*.42),Math.atan2(-nx,ny));
-      else stitch(g,x,y,pw[j]*1.32,nb/RR*1.16,base,Math.atan2(-nx,ny),.3);}}
-  /* light across the band: the inner edge rolls toward the light, the outer edge away from it */
-  g.translate(cx,cy);g.scale(1,bm/am);
-  const lg=g.createRadialGradient(0,0,rx,0,0,rxo);lg.addColorStop(0,'rgba(255,250,240,.12)');lg.addColorStop(.45,'rgba(255,250,240,0)');lg.addColorStop(1,'rgba(2,8,24,.42)');
-  g.fillStyle=lg;g.fillRect(-rxo-4,-rxo-4,2*rxo+8,2*rxo+8);
+      stitch(g,x,y,pw[j]*.88,nb/RR*1.14,shA(B,roll[j]),Math.atan2(-nx,ny),.34);}}
   g.restore();
-  g.strokeStyle='rgba(2,8,24,.55)';g.lineWidth=2;g.beginPath();ell(g,rxo,ryo);g.stroke();
-  g.strokeStyle='rgba(0,3,12,.75)';g.lineWidth=2.5;g.beginPath();ell(g,rx,ry);g.stroke();}
+  /* loose fibres where the band meets the body and the opening, instead of an outline */
+  g.save();g.lineCap='round';
+  for(const u of [0,1])for(let i=0;i<300;i++){const t=rnd()*2*Math.PI,[x,y]=ringPt(t,u);if(y<0)continue;
+    const a=t+(u?0:Math.PI)+(rnd()-.5)*1.4,l=3+rnd()*6;
+    g.strokeStyle=`rgba(${shA(B,.15+rnd()*.3).join(',')},${.25+rnd()*.35})`;g.lineWidth=.6;
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(a+.5)*l*.5,y+Math.sin(a+.5)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+  g.restore();}
 
 function knit(){const cv=document.getElementById('knit');D=window.devicePixelRatio||1;cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';const g=cv.getContext('2d');g.scale(D,D);
   g.fillStyle='#0f1f3d';g.fillRect(0,0,W,H);
