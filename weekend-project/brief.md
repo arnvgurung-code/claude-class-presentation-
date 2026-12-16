@@ -100,3 +100,73 @@ Colour (color-theory), re-measured: still neutral silver (mean b* −1.5, chroma
 Type and layout, re-checked (typography, graphic-design): the name reads at 110, 77 and 56 px exactly as before and is a white block at 40 and 32, as before; the busier mosaic costs it nothing. Still one hero: the spotlight's sparkle is the brightest point but small and high on the left, and its lowest ray fades out 25 px above the name (about the 28 px gap between lines). Every sparkle's core sits between 75 % and 88 % of the radius, at least 64 px from the name's block and 163 px from the star; only the spotlight's upward ray reaches the crop, already faded to nothing. Counts unchanged: one typeface, one colour, one hero. Editorial layout and the imagery decision are unchanged: the name, its grid and its safe zone did not move, and the sparkles are drawn in code from the same reflection model.
 Critique (design-critic), on a fresh render at 1x and 2x and as circles from 320 to 32 px on light, dark and in a story ring. What works, and must be protected: it reads at once as a mirror ball under club light (flat mirrors in a crisp mosaic, a blown-out patch at the top left with the big eight-point sparkle, smaller sparkles each on a white mirror), and it is still silver, still calm, with the name still the hero. Two issues were caught and fixed while building: a small sparkle sat on a grey mirror, a sparkle no mirror was making, so now the mirror that catches each light is found first, burns white and carries the sparkle; and the big sparkle's short diagonal rays were too faint to show its eight points, so they were strengthened. The final pass finds no high or medium issue, and the rims are clean at 2x. Lows left: the spotlight's upward ray reaches the crop, already faded to nothing; at 40 and 32 px the sparkles are specks of light (the reward starts at 110 px); the rows converge at the bottom edge; on black the rim fades (the ball's body is 2.8:1); the square file shows ink corners outside the circle.
 Exports (print-production), replaced: `exports/avatar-1080.jpg` (1080×1080, JPEG quality 95, 265 KB: the file to upload), `exports/avatar-1080.png` (lossless, identical to the critiqued render) and `exports/avatar-2160.jpg` (2160×2160 master, 726 KB), all sRGB with the profile and the provenance embedded.
+
+## Instagram identity (16 Dec 2026)
+
+The user asked for a premium Instagram identity: Swiss graphic design, minimalist editorial layouts, exceptional typography and sophisticated colour; three distinct directions; a palette with HEX codes; a type hierarchy; spacing, grid and composition; a carousel system; reusable post templates. No generic AI graphics, excessive gradients, random icons or crowded layouts. "Be extremely critical of weak design decisions."
+
+Audit of the current feed (art-direction), on the five posts in `exports/`:
+- Keep: the 8-point star, the stacked name, the "chapter N + theme word’" structure, the lowercase voice, and a new world for each chapter. These are the brand's real assets.
+- No frame. Every post decides again where the name, the date and the facts go (the name is bottom left on the collage, top left on the knit label), so the profile grid has no rhythm and reads as three brands (halftone, knit, mirror ball).
+- Small text is too small. "venue & time to be announced" is about 20 px on a 1080 canvas, about 7 px on a phone, under the 24 px floor.
+- Colour drifts. There are seven colours across two chapters with no fixed roles. Salmon `#ee8b6f` beside orange `#ec7a3f` is a near-miss pair that reads as a mistake. Full-strength blue with orange is the sports-kit pair, and the user turned blue down for the avatar.
+- Dates are set three ways ("12. 2026", "23.12. / 2026", 23.12.2026). Apostrophes are both straight (the knit's "elves'") and curly (the label's "elves’").
+- Three near-identical knit posts in a row read as reposting. A feed needs posts that change in value and scale while staying in one system.
+- Montserrat 800 carries everything, at four different trackings. It is the most common free geometric sans: strong as bold capitals, generic as small text.
+
+Concepts (art-direction: five or more, then choose):
+1. Chapter: the feed is a book written one evening at a time. Posts are pages, with title pages, running heads and folios. The facts sit in footnotes marked by the brand star, used as the asterisk. Each chapter's world (knit, halftone, mirror ball) enters as a captioned plate. Carousels end each page with a catchword, the next page's first word, as old books did. CHOSEN AND RECOMMENDED: it is built from the brand's own word ("chapter"), its signature details are typographic rather than decorative, and it holds each chapter's world without becoming it.
+2. Programme: every post is a page of a Swiss concert programme. Giant numerals and the date are the image; facts run in rules, as a timetable does. All lowercase Montserrat (one family). Orange floods mark ticket news. CHOSEN as direction one: the strongest at thumbnail size and the clearest for information.
+3. Afterhours: the account is the door of the party at night. An ink ground, sparse type anchored to the corners, small text set as a monospaced door list, and orange as the only light. CHOSEN as direction three: the strongest mood, and it continues the mirror-ball avatar.
+4. Mirror: silver tiles and sparkles as the house style. Rejected: literal and glittery, sparkles become icons, and the avatar already says it.
+5. Ticket stub: every post as an admission ticket with perforations and serial numbers. Rejected: a skeuomorphic gimmick, a Canva-template genre, and cramped.
+6. Almanac: every post a calendar leaf. Rejected: it only works for date posts and overlaps Programme.
+7. Collage, continued: chapter one's halftone as the house style. Rejected: it is chapter one's world, the user asked chapter two not to copy it, and collage resists a grid.
+8. Index card: archive catalogue cards with accession numbers. Rejected: museum-cold, and the playful voice gets lost.
+
+Recommendation: Chapter, decisively, not a hybrid. Programme is the better pure Swiss answer, but the Swiss-grid-with-tiny-labels look is now a template genre in its own right. Chapter takes the Swiss rigour (one modular grid, flush left, ragged right, no ornament) and adds what nobody else can own: this brand's chapters, footnotes and catchwords. Afterhours is the most atmospheric, but it reads as a club night, and the brand's positioning is "not a club night".
+
+Direction contract, Chapter (recommended):
+THESIS: the feed is a book that The Weekend Project writes one evening at a time; every post is a page of it.
+MESSAGE and ACTION: this is a small, designed, slightly secretive evening, and here is the next page: chapter two, elves’, 23.12.2026, early bird soon, limited spots. Do: save the date and come back for the next page.
+WORLD RULES: a flat printed page. Paper ground, no texture and no light or shadow, because print has none. One modular grid on every post. Montserrat (700/800 capitals) speaks for the frame: running heads, labels, the name, the action word. Newsreader speaks for the content: roman for text, italic for theme words and statements. Palette roles: paper is the ground, ink the type, graphite the notes and stone the plate mats; orange appears once or twice a post, only as the star. Chapter worlds appear only as plates, inset on the grid and captioned. Each post holds one hero.
+REFUSES: gradients, shadows, outlines, rounded boxes and decorative frames; icons, arrows ("swipe →") and emoji; stock, mock-up and AI imagery; centred stacks of mixed weights; thin letter-spaced capitals (the "luxury template" look); script faces and the wedding-invitation serifs (Playfair, Cormorant); orange text on paper (2.7:1) and paper text on orange; blue anywhere in the frame; more than four type sizes a post; the logo stamped on every post (the account name already sits above each one).
+STORY: see the story lines below (visual-storytelling).
+FORMATS: post 1080×1350 is the master. Carousel slides are all 4:5 (Instagram crops every slide to the first one's ratio). The profile grid shows a 3:4 crop, 34 px off each side, so nothing important sits there. The story is 1080×1920 on the same grid, with type kept between 220 and 1670 px.
+FINISH: critique passed with no high or medium issue; every contrast computed; greyscale and colour-blind checks hold; exports in sRGB with provenance; templates reusable from source; canvas published; brief, DESIGN.md and PRODUCT.md updated; pushed.
+
+Direction contract, Programme (direction one): THESIS: every post is a page of the evening's programme, the information made monumental. WORLD RULES: a 12-column grid with 72 px margins; Montserrat only (800 display, 600 labels, 500 text), all lowercase except the action word; giant tabular numerals that the frame may crop; 3 px ink rules as the only lines; paper ground, with an orange flood ground only for ticket news (ink type on it, 5.1:1). REFUSES: everything Chapter refuses, plus a second typeface.
+
+Direction contract, Afterhours (direction three): THESIS: the account is the door of the party at night: dark, quiet, one warm light. WORLD RULES: an ink ground; type anchored to the corners with the middle left empty; Montserrat 800 lowercase headlines in paper; small text in IBM Plex Mono capitals, set as a door list with dot leaders; orange as the one light: the star, and the action word (orange on ink passes at 5.1:1). REFUSES: neon, glow, haze, gradients, coloured club light, and pure black (`#000` reads as a hole in the feed).
+STORY (visual-storytelling), Chapter. The message: The Weekend Project is a small, designed, slightly secretive evening, and chapter two, elves’, is on 23.12.2026, with early-bird spots coming soon. The object is a book being written, and its states map onto the ticket stages:
+- Save the date is the title page: the chapter exists, and its date is set like a printer's imprint.
+- Early bird soon is a page whose secrets sit in the footnotes ("★ venue revealed close to the night").
+- Early bird out: the action word changes, SOON to OUT, and nothing else moves.
+- The countdown counts the days.
+- The night itself fills the chapter with plates: photographs from the evening, captioned.
+- Afterwards comes the colophon, the end of chapter two, and the next title page.
+- First glance (the profile grid, about 120 px a post): one huge word or numeral on paper and a dot of orange. Posts alternate in scale (hero word, sentence, plate, numeral), so the grid has a rhythm.
+- Second look (the feed, about 360 px): the sentence, the date and the stage, in that order.
+- Reward (10 seconds or more): the orange star in the sentence is a footnote marker, so the secret is in the small print. On carousels, the word at the bottom right is the next page's first word, a catchword, as old books printed it. The stacked name signs the title page as its author, "by".
+Example carousel, chapter two, true facts only (six slides, every one 4:5):
+1. Title page: "CHAPTER TWO" / "elves’" / "23.12.2026" / "by" THE WEEKEND PROJECT. Catchword "the".
+2. "the christmas edition of a small, designed, slightly secretive evening.★", then the note "★ venue revealed close to the night." Catchword "not".
+3. "not a club night. / not an office christmas do.", then "dj sets built for the night, and a room of people new to each other." Catchword "before".
+4. Plate: the mirror ball, captioned "before the doors open." Catchword "the".
+5. "the details": date 23.12.2026; time to be announced; venue revealed close to the night; tickets early bird, limited spots, soon. Catchword "early".
+6. Last page: "early bird / SOON" and "limited spots.", signed by the stacked name. No catchword: the chapter's page ends here.
+Single posts: save the date ("23.12" in giant figures), the stage ("early bird SOON", "★ limited spots."), the countdown ("7 days", true on 16.12.2026), and the voice ("chapter one was for newbies’. chapter two is for elves’.").
+Comparison: all three directions set the same three contents (the title page, the stage, the details), so they are judged like for like.
+COLOUR (color-theory), computed from relative luminance. Neutrals are mixed in OKLab and keep a fixed logic: light neutrals belong to the paper family (warm), and dark neutrals to the ink family (ink's own faint cool tint), so no grey arrives from outside the brand.
+- Core: Paper `#FBFAF6` (ground), Ink `#2A292D` (type, rules), Orange `#EC7A3F` (the star; one accent hue).
+- Chapter adds Stone `#ECE9E4`, a darker paper for plate mats only, and Graphite `#66656A`, a lighter ink for notes, folios and catchwords.
+- Afterhours adds Silver `#A4A4AA`, a light ink for secondary text on the ink ground.
+- Text pairs, every one checked:
+  - Ink on paper 13.8:1, ink on stone 11.9:1.
+  - Graphite on paper 5.5:1 and on stone 4.8:1. Graphite was chosen as the lightest ink tint that passes 4.5:1 on both grounds.
+  - Paper on ink 13.8:1, silver on ink 5.8:1.
+  - Orange on ink 5.1:1 and ink on orange 5.1:1, so on a dark ground orange may be type.
+- Never: orange text on paper (2.7:1) or on stone (2.3:1); paper text on orange (2.7:1); graphite on ink (2.5:1); silver on paper (2.4:1); graphite on orange (2.0:1). On paper the star is a mark, not text, and is exempt as a logo.
+- Value first. Greyscale: paper 250, stone 233, silver 164, orange 154, graphite 102, ink 42. Hierarchy holds without colour. The star (154) separates from paper (250) and from ink (42), so it survives every colour-blind view by lightness, not hue. Silver and orange sit close in value (164 and 154), so in Afterhours they never carry two roles that must be told apart: orange is the one action word, silver is small text, and size separates them.
+- Proportions: Chapter is paper 80–90 %, ink 8–15 %, graphite 1–3 %, orange under 1 % (the star, once or twice a post; stone only on plate posts). Programme runs paper posts and orange flood posts at about two to one in the grid, with orange as ground and never as type. Afterhours is ink 85 %, paper 10–12 %, silver 2 %, orange 1–2 %.
+- Harmony: one saturated hue (orange) against warm and cool neutrals, the calm way. Retired from the identity: salmon `#ee8b6f` (a near miss beside orange) and blue in any shade (the user's call; blue and orange at full strength is also the sports-kit pair). Chapter worlds keep their own colours inside their plates: the knit's blue lives in its artwork, never in the frame.
