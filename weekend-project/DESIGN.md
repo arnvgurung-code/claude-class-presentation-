@@ -9,6 +9,9 @@ Each chapter gets its own world; the name, the `chapter N + theme word'` lockup 
 - **Type in the knit:** an 8-row pixel font, lowercase; the theme word at double scale. Uppercase only for the action word (OUT, SOON).
 - **Bands:** zigzag + checker at the yoke, a row of 8-point stars, a row of elf hats, rib at the hem.
 - **Small text:** a sewn-on woven label (`#f3ede0`, dashed orange thread inset, neutral drop shadow, −2° rotation, Montserrat 700/800).
+- **Make it read as a jumper by its parts, not by zooming out:** keep the close-up gauge and add a k1p1 rib crew neck cut by the top edge (inner 356×146px, band 62px, three radial rows, knit columns proud and purl columns sunk), the inside back in shade as purl bumps, and a woven neck tag inside it ("THE WEEKEND PROJECT / size: elf"). Stars the neckline would cut are left out of the chart. A whole-jumper flat-lay on linen was tried and rejected ("the zoom out looks bad"). Source: `elves-jumper-soon.html`.
+- **Light:** from the top left; every shadow (collar, neck tag, label) falls down and to the right.
+- **Story safe zone:** text between 220px and 1670px; the story's stack is tightened so the label ends at 1612px.
 
 ## Chapter one world: halftone collage
 

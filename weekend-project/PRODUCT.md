@@ -15,7 +15,7 @@ Sell tickets in stages (save the date, early bird for limited spots, general tic
 Not a club night and not a corporate Christmas do: a small, designed, slightly secretive evening with a playful voice.
 
 ## Operating Context
-Chapter two is the Christmas edition, theme word "elves'". Party date 23.12.2026 (given by the user on 16 Dec 2026). Stage now: early bird coming soon; spots are limited; venue and time are to be announced. No price or early-bird opening date given. The first knit poster ("early bird OUT") predates the date and shows only 12.2026; an earlier poster canvas made in Claude chat showed 25.12.2026, which the user's 23.12.2026 replaces.
+Chapter two is the Christmas edition, theme word "elves'". Party date 23.12.2026 (given by the user on 16 Dec 2026). Stage now: early bird coming soon; spots are limited; venue and time are to be announced. No price or early-bird opening date given. The first knit poster ("early bird OUT") predates the date and shows only 12.2026; an earlier poster canvas made in Claude chat showed 25.12.2026, which the user's 23.12.2026 replaces. Current poster: `elves-jumper-soon.html` (the close-up jumper with collar and neck tag, early bird coming soon).
 
 ## Capabilities and Constraints
 No event photographs supplied for chapter two. Image generation is unavailable (the supplied key was rejected), so art is authored in code.
