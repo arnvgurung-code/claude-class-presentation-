@@ -18,9 +18,10 @@ canvas{position:absolute;inset:0;display:block}
 <body>
 <div id="A"><canvas id="cv"></canvas></div>
 <script>
-/* The account's avatar, made subtle: the circle Instagram crops is a silver mirror ball, still, caught by one beam
-   from the top left. The stacked name sits on it, calm, in paper; the orange star is the only colour; the ball's
-   one glint is the brand's 8-point star in white light. At 32 px it is the logo; from 110 px it is a mirror ball.
+/* The account's avatar, made subtle: the circle Instagram crops is a silver mirror ball, still, in a dark club: one
+   spotlight from the top left blows out a patch of mirrors and breaks into a big sparkle (four long rays and four short:
+   the brand's 8-point star made of light), and a few small lights each catch a mirror and sparkle. The stacked name sits
+   on it, calm, in paper; the orange star is the only colour. At 32 px it is the logo; from 110 px it is a mirror ball.
    One square master. */
 const Q=new URLSearchParams(location.search),num=(k,d)=>Q.has(k)?+Q.get(k):d;
 const S=1080,PAPER='#fbfaf6',ORANGE='#ec7a3f',INK='#2a292d';
@@ -37,12 +38,21 @@ function canvas(){const cv=document.getElementById('cv');D=window.devicePixelRat
 const ramp=stops=>t=>{t=Math.max(0,Math.min(1,t));for(let i=1;i<stops.length;i++){const [a,ca]=stops[i-1],[b,cb]=stops[i];if(t<=b)return mix(ca,cb,(t-a)/(b-a));}return stops[stops.length-1][1];};
 const SILVER=ramp([[0,[22,22,24]],[.2,hex(INK)],[.5,[93,93,95]],[.7,[141,141,142]],[.86,[198,198,198]],[1,[250,250,247]]]);
 
-/* one light, in view space (x right, y up, z towards the viewer): a spotlight up and to the left, a little behind
-   the ball. The room's soft gradient agrees with it, so the upper left mirrors are brighter and the lower right fall
-   into shade; HALF is the mirror direction that sends the beam straight to the eye: the glint. */
+/* the club, in view space (x right, y up, z towards the viewer): one spotlight up and to the left, a little behind
+   the ball, and a few small lights round the room. The room's soft gradient agrees with the spotlight, so the upper
+   left mirrors are brighter and the lower right fall into shade; HALF is the mirror direction that sends the spotlight
+   straight to the eye. Each small light is placed by the mirror that will catch it (u, v on the face of the ball,
+   y up), so its sparkle lands clear of the name; L is its sparkle's size, i.e. how bright it is. */
 const KEY=norm([-.49,.87,-.02]),ROOM=norm([-.5,.62,.6]),HALF=norm([KEY[0],KEY[1],KEY[2]+1]);
-const env=r=>num('base',.31)+num('room',.3)*(dot(r,ROOM)+1)/2
-  +num('lobe',.34)*Math.pow(Math.max(0,dot(r,KEY)),num('kp',18))+num('hit',.55)*smooth(Math.cos(.1),Math.cos(.025),dot(r,KEY));
+const toLight=(u,v)=>{const z=Math.sqrt(Math.max(0,1-u*u-v*v));return [2*z*u,2*z*v,2*z*z-1];};
+const SMALL=[[.42,.70,66],[-.66,-.56,57],[-.61,.47,36],[.30,-.69,33],[.80,-.36,26]].map(([u,v,L])=>({d:toLight(u,v),L:L*num('ss',1)}));
+/* what a mirror sees: the dark room, lighter towards the spotlight, with dim shapes in it (a smooth field over every
+   direction, so neighbouring mirrors agree), the spotlight's glare and hot spot, and each small light as a point */
+const WAVES=Array.from({length:7},()=>({k:norm([rnd()-.5,rnd()-.5,rnd()-.5]).map(v=>v*(2.5+rnd()*4.5)),p:rnd()*6.283}));
+const shapes=r=>WAVES.reduce((a,w)=>a+Math.sin(dot(w.k,r)+w.p),0)/Math.sqrt(WAVES.length);
+const env=r=>num('base',.27)+num('room',.3)*(dot(r,ROOM)+1)/2+num('shape',.06)*shapes(r)
+  +num('lobe',.36)*Math.pow(Math.max(0,dot(r,KEY)),num('kp',18))+num('hit',.6)*smooth(Math.cos(.1),Math.cos(.025),dot(r,KEY))
+  +SMALL.reduce((a,l)=>a+num('pt',.75)*smooth(Math.cos(.075),Math.cos(.02),dot(r,l.d))+.1*Math.pow(Math.max(0,dot(r,l.d)),90),0);
 
 /* a ball: rows of square mirrors between latitudes, seen a little from below (the top leans away, so the rows arch
    gently) and turned a little on its wire */
@@ -55,35 +65,42 @@ function ball(g,b,o){
   /* the grout: the ball under its mirrors, in the brand's ink, lit the same way, never black */
   const gr=g.createRadialGradient(b.x+b.r*HALF[0]*.7,b.y-b.r*HALF[1]*.7,0,b.x,b.y,b.r);
   gr.addColorStop(0,css(o.tone(o.grout[0])));gr.addColorStop(1,css(o.tone(o.grout[1])));g.fillStyle=gr;g.fillRect(b.x-b.r,b.y-b.r,2*b.r,2*b.r);
-  const dp=Math.PI/b.rows;
+  const dp=Math.PI/b.rows,tiles=[];
   for(let i=0;i<b.rows;i++){const p0=-Math.PI/2+i*dp,p1=p0+dp,pc=(p0+p1)/2,n=Math.max(3,Math.round(2*Math.PI*Math.cos(pc)/dp)),dl=2*Math.PI/n,off=rnd()*dl;
     for(let j=0;j<n;j++){const l0=j*dl+off,l1=l0+dl,lc=(l0+l1)/2,c=onBall(b,pc,lc);
-      const J=o.jit,jn=[(rnd()-.5)*2*J,(rnd()-.5)*2*J,(rnd()-.5)*2*J],bj=(rnd()-.5)*2*o.bj,pale=rnd(),pv=rnd();   /* drawn for every mirror, so the pattern is stable */
+      const J=o.jit,jn=[(rnd()-.5)*2*J,(rnd()-.5)*2*J,(rnd()-.5)*2*J],bj=(rnd()-.5)*2*o.bj,pale=rnd(),pv=rnd(),mv=(rnd()-.5)*2*o.mv;   /* drawn for every mirror, so the pattern is stable */
       if(c[2]<-.04)continue;
       const k=o.inset,ip=a=>pc+(a-pc)*k,il=a=>lc+(a-lc)*k;   /* inset each mirror for the grout */
       const P=[[ip(p0),il(l0)],[ip(p0),il(l1)],[ip(p1),il(l1)],[ip(p1),il(l0)]].map(([a,q])=>scr(b,onBall(b,a,q)));
       /* each mirror is a fraction out of true, so the ball shimmers; its colour is what it reflects */
       const nn=norm([c[0]+jn[0],c[1]+jn[1],c[2]+jn[2]]),r=[2*nn[2]*nn[0],2*nn[2]*nn[1],2*nn[2]*nn[2]-1];
-      let t=env(r)*(1+bj);if(pale<o.pale*smooth(.975,.997,dot(nn,HALF)))t=Math.max(t,.8+pv*.08);   /* near the glint, a few more catch the beam */
-      const col=o.tone(t),hi=o.tone(t+o.edge),lo=col.map(v=>v*.88);
-      /* the glass: a little brighter at its corner towards the light, darker at the far corner */
-      const lg=g.createLinearGradient(P[3][0],P[3][1],P[1][0],P[1][1]);lg.addColorStop(0,css(hi));lg.addColorStop(.55,css(col));lg.addColorStop(1,css(lo));
-      g.fillStyle=lg;g.beginPath();g.moveTo(...P[0]);g.lineTo(...P[1]);g.lineTo(...P[2]);g.lineTo(...P[3]);g.closePath();g.fill();}}
+      let t=env(r)*(1+bj)+mv;if(pale<o.pale*smooth(.975,.997,dot(nn,HALF)))t=Math.max(t,.8+pv*.08);   /* near the hot spot, a few more catch the beam */
+      const m={P,t,at:scr(b,c)};tiles.push(m);
+      /* remember, for each light, the mirror that catches it best */
+      for(const l of o.lights){const h=dot(r,l.d);if(!(h<=l.bv)){l.bv=h;l.m=m;}}}}
+  /* that mirror sends its light straight to the eye: it burns white, and its sparkle goes there */
+  for(const l of o.lights){l.m.t=Math.max(l.m.t,.96);l.at=l.m.at;}
+  for(const {P,t} of tiles){const col=o.tone(t),hi=o.tone(t+o.edge),lo=col.map(v=>v*.96);
+    /* a flat mirror holds one value; only a breath brighter at its corner towards the light */
+    const lg=g.createLinearGradient(P[3][0],P[3][1],P[1][0],P[1][1]);lg.addColorStop(0,css(hi));lg.addColorStop(.5,css(col));lg.addColorStop(1,css(lo));
+    g.fillStyle=lg;g.beginPath();g.moveTo(...P[0]);g.lineTo(...P[1]);g.lineTo(...P[2]);g.lineTo(...P[3]);g.closePath();g.fill();}
   /* volume: the far side and rim in shade, a breath of light on the near side */
   const v=g.createRadialGradient(b.x+b.r*HALF[0]*.55,b.y-b.r*HALF[1]*.55,b.r*.05,b.x,b.y,b.r);
   v.addColorStop(0,`rgba(245,245,243,${o.vol[0]})`);v.addColorStop(.62,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(12,12,14,${o.vol[1]})`);
   g.fillStyle=v;g.fillRect(b.x-b.r,b.y-b.r,2*b.r,2*b.r);g.restore();}
 
-/* the brand's 8-point star; as light it is a twinkle with the same eight equal points */
+/* the brand's 8-point star; as light, the big sparkle has four long rays and four short ones between them */
 function star8(g,x,y,R,r){g.beginPath();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,q=i%2?r:R;i?g.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)):g.moveTo(x+q*Math.cos(a),y+q*Math.sin(a));}g.closePath();}
-function glint(g,x,y,L){g.save();g.globalCompositeOperation='screen';
-  const bl=g.createRadialGradient(x,y,0,x,y,L*1.5);bl.addColorStop(0,'rgba(251,250,246,.34)');bl.addColorStop(1,'rgba(251,250,246,0)');
-  g.fillStyle=bl;g.beginPath();g.arc(x,y,L*1.5,0,7);g.fill();
-  for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,w=L*num('gw',.09),ex=Math.cos(a),ey=Math.sin(a);
-    const rg=g.createLinearGradient(x,y,x+ex*L,y+ey*L);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.45,'rgba(255,255,255,.5)');rg.addColorStop(1,'rgba(255,255,255,0)');
-    g.fillStyle=rg;g.beginPath();g.moveTo(x-ey*w,y+ex*w);g.lineTo(x+ex*L,y+ey*L);g.lineTo(x+ey*w,y-ex*w);g.closePath();g.fill();}
-  const co=g.createRadialGradient(x,y,0,x,y,L*.32);co.addColorStop(0,'rgba(255,255,255,1)');co.addColorStop(.4,'rgba(255,255,255,.8)');co.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=co;g.beginPath();g.arc(x,y,L*.32,0,7);g.fill();g.restore();}
+function ray(g,x,y,a,L,w,a0){const ex=Math.cos(a),ey=Math.sin(a),rg=g.createLinearGradient(x,y,x+ex*L,y+ey*L);
+  rg.addColorStop(0,`rgba(255,255,255,${a0})`);rg.addColorStop(.35,`rgba(255,255,255,${a0*.55})`);rg.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=rg;g.beginPath();g.moveTo(x-ey*w,y+ex*w);g.lineTo(x+ex*L,y+ey*L);g.lineTo(x+ey*w,y-ex*w);g.closePath();g.fill();}
+function sparkle(g,x,y,L,diag){g.save();g.globalCompositeOperation='screen';
+  const bl=g.createRadialGradient(x,y,0,x,y,L*.75);bl.addColorStop(0,'rgba(251,250,246,.5)');bl.addColorStop(.35,'rgba(251,250,246,.16)');bl.addColorStop(1,'rgba(251,250,246,0)');
+  g.fillStyle=bl;g.beginPath();g.arc(x,y,L*.75,0,7);g.fill();
+  for(let i=0;i<4;i++)ray(g,x,y,-Math.PI/2+i*Math.PI/2,L,L*num('rw',.04),1);                      /* four long rays */
+  if(diag)for(let i=0;i<4;i++)ray(g,x,y,-Math.PI/4+i*Math.PI/2,L*num('dl',.5),L*.04,1);             /* four short ones */
+  const co=g.createRadialGradient(x,y,0,x,y,L*.2);co.addColorStop(0,'rgba(255,255,255,1)');co.addColorStop(.45,'rgba(255,255,255,.85)');co.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=co;g.beginPath();g.arc(x,y,L*.2,0,7);g.fill();g.restore();}
 
 /* the name: straight, paper, tracking 0, lines left-aligned in a centred block; the one shadow falls down and to
    the right, away from the light; the orange star sits in the notch the short THE leaves */
@@ -103,8 +120,10 @@ function name(g){const f=num('f',142),pitch=num('pitch',128),sx=num('shx',5),sy=
 document.fonts.load('800 142px Montserrat').then(()=>document.fonts.ready).then(()=>{const g=canvas();
   g.fillStyle=INK;g.fillRect(0,0,S,S);                                    /* beyond the crop: the dark room, in the brand's ink */
   const B={x:S/2,y:S/2,r:num('br',548),tilt:num('tilt',.12),spin:num('spin',.37),rows:num('rows',56)};
-  ball(g,B,{tone:SILVER,grout:[num('g0',.34),num('g1',.16)],jit:num('jit',.03),bj:num('bj',.1),pale:num('pale',.12),inset:num('inset',.9),edge:num('edge',.06),vol:[num('v0',.08),num('v1',.18)]});
-  glint(g,B.x+B.r*HALF[0],B.y-B.r*HALF[1],num('gl',72));
+  const MAIN={d:KEY,L:num('gl',150)},lights=[MAIN,...SMALL];
+  ball(g,B,{tone:SILVER,grout:[num('g0',.34),num('g1',.16)],jit:num('jit',.04),bj:num('bj',.1),mv:num('mv',.07),pale:num('pale',.12),inset:num('inset',.9),edge:num('edge',.025),vol:[num('v0',.08),num('v1',.18)],lights});
+  lights.forEach(l=>sparkle(g,l.at[0],l.at[1],l.L,l===MAIN));      /* each sparkle sits on the mirror that catches its light */
+  window.__sparkles=lights.map(l=>[l.at[0],l.at[1],l.L]);
   if(!Q.has('bare'))name(g);document.body.dataset.ready=1;});   /* ?bare: the ball alone, for measuring contrast */
 </script>
 </body>
