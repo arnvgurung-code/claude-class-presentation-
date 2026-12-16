@@ -2,6 +2,10 @@
 
 Each chapter gets its own world; the name, the `chapter N + theme word'` lockup and the voice carry the series. Chapter one: grey halftone collage (below). Chapter two ("elves'"): knitted jumper (next section).
 
+## Profile picture: mirror ball
+
+The account's avatar sits above the chapters and keeps one look (`avatar.html`, exported as `avatar-1080.jpg`). The circle Instagram crops is a disco ball hanging in a brand-blue room, its mirrors throwing the palette, the walls catching it as stretched warm spots. The name crosses it: THE / WEEKEND / PROJECT, Montserrat 800, tracking 0 (tighter merges at 40 px), leading 0.88, tilted −6°, paper with WEEKEND in orange, every letter on a navy `#0b1633` outline with a hard navy shadow down and to the right. The orange 8-point star sits in the notch beside THE, outlined the same way; the ball's glint is the same star as a white twinkle. Check it as a circle at 32–110 px on light and dark, and in a story ring.
+
 ## Chapter two world: knit
 
 - **Chart:** 72 stitches across (15px), rows of ~16.5px; every cell is a V-stitch (two shaded, rotated legs over a dark gap) with yarn fuzz; a soft vignette. The coming-soon post is knitted 78 across (~13.8px) so a longer knitted line still fits one row, and the jumper close-up post 82 across (~13.2px) so "early bird SOON" keeps ~5% side margins, clear of the 34px the profile grid crops from each side; repeats (zigzag, stars, hats) are centred on the width, which leaves the 72-stitch story as before. Between knitted groups, one empty row on the post (two or three on the story), never none.
