@@ -14,3 +14,9 @@ FIRST VIEWPORT: full-bleed knit; star yoke at the top; "chapter two" then "elves
 FORM: candidate 1 of 7 (Impeccable's pick, chosen by the user over the assigned parcel label). seed: e31c50ef12e41c20 (roll ran degraded: no challengers).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Coming-soon variant (16 Dec 2026)
+
+Scope: the same knit poster, re-announced as "early bird coming soon". Party date 23.12.2026 (from the user). Source `elves-knit-soon.html`; exports `knit-soon-post.png`, `knit-soon-story.png`, `knit-soon-story-4k.jpg` (2160x3840).
+Changes from the OUT poster: the knitted action word is SOON (new 5x7 S and N glyphs drawn like O, U and T); the label reads "early bird tickets coming soon" over "limited spots" and "venue & time to be announced", dated 23.12. / 2026. Nothing else invented: no time, venue or price.
+Layout: "early bird SOON" needs 74 stitches, so the post is knitted 78 across instead of 72 and keeps its one-row layout with 2-stitch margins. The story stays at 72: "early bird" over SOON between two cream stars.

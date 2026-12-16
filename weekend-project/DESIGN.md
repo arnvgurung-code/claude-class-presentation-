@@ -4,9 +4,9 @@ Each chapter gets its own world; the name, the `chapter N + theme word'` lockup 
 
 ## Chapter two world: knit
 
-- **Chart:** 72 stitches across (15px), rows of ~16.5px; every cell is a V-stitch (two shaded, rotated legs over a dark gap) with yarn fuzz; a soft vignette.
+- **Chart:** 72 stitches across (15px), rows of ~16.5px; every cell is a V-stitch (two shaded, rotated legs over a dark gap) with yarn fuzz; a soft vignette. The coming-soon post is knitted 78 across (~13.8px) so a longer knitted line still fits one row; repeats (zigzag, stars, hats) are centred on the width, which leaves the 72-stitch story exactly as before.
 - **Yarn:** body `#2159b6` (brand blue), lettering `#f1e8d6`, stars `#ec7a3f`, hats `#ee8b6f`, bands `#2a292d`, rib `#1b4a99`.
-- **Type in the knit:** an 8-row pixel font, lowercase; the theme word at double scale. Uppercase only for the action word (OUT).
+- **Type in the knit:** an 8-row pixel font, lowercase; the theme word at double scale. Uppercase only for the action word (OUT, SOON).
 - **Bands:** zigzag + checker at the yoke, a row of 8-point stars, a row of elf hats, rib at the hem.
 - **Small text:** a sewn-on woven label (`#f3ede0`, dashed orange thread inset, neutral drop shadow, −2° rotation, Montserrat 700/800).
 
