@@ -11,18 +11,19 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#111;min-height:100%}
 body{display:grid;place-items:center;min-height:100vh;font-family:"Montserrat",sans-serif}
-#A{position:relative;width:1080px;height:1080px;overflow:hidden;background:#2159b6}
+#A{position:relative;width:1080px;height:1080px;overflow:hidden;background:#2a292d}
 canvas{position:absolute;inset:0;display:block}
 </style>
 </head>
 <body>
 <div id="A"><canvas id="cv"></canvas></div>
 <script>
-/* The account's avatar, made to scream party: the circle Instagram crops is a mirror ball, hanging in a dark room,
-   throwing the brand's colours around as light; the brand's stacked name crosses it, tilted, in paper with a hard
-   shadow; its glint is the brand's 8-point star. One square master; Instagram shows it at 32-110 px. */
+/* The account's avatar, made subtle: the circle Instagram crops is a silver mirror ball, still, caught by one beam
+   from the top left. The stacked name sits on it, calm, in paper; the orange star is the only colour; the ball's
+   one glint is the brand's 8-point star in white light. At 32 px it is the logo; from 110 px it is a mirror ball.
+   One square master. */
 const Q=new URLSearchParams(location.search),num=(k,d)=>Q.has(k)?+Q.get(k):d;
-const S=1080,NAVY='#0b1633',PAPER='#fbfaf6',ORANGE='#ec7a3f',SALMON='#ee8b6f',CREAM='#f1e8d6',BLUE='#2159b6';
+const S=1080,PAPER='#fbfaf6',ORANGE='#ec7a3f',INK='#2a292d';
 let D=1,seed=num('seed',2312);
 const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),css=(c,a=1)=>`rgba(${c.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')},${a})`;
@@ -31,85 +32,80 @@ const smooth=(e0,e1,x)=>{const t=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return t
 function canvas(){const cv=document.getElementById('cv');D=window.devicePixelRatio||1;cv.width=S*D;cv.height=S*D;
   cv.style.width=S+'px';cv.style.height=S+'px';const g=cv.getContext('2d');g.scale(D,D);return g;}
 
-/* the ball: centre, radius, seen a little from below (latitude rows arch upwards), turned a little */
-const B={x:540,y:num('by',560),r:num('br',452),tilt:num('balltilt',.14),spin:.5,rows:num('rows',28)};
-/* room light, in view space (x right, y up, z towards the viewer): the key light is up and to the left,
-   so the hot spot and every shadow agree with the posters' light; coloured lights throw the brand palette */
-const LIGHTS=[{d:norm([-.5,.55,.67]),c:hex(PAPER),k:1.25,lo:Math.cos(.26),hi:Math.cos(.08)},
-  {d:norm([.74,-.22,.62]),c:hex(ORANGE),k:1,lo:Math.cos(.55),hi:Math.cos(.22)},
-  {d:norm([-.72,-.46,.52]),c:hex(SALMON),k:.95,lo:Math.cos(.5),hi:Math.cos(.2)},
-  {d:norm([.46,.7,.55]),c:[150,188,255],k:.9,lo:Math.cos(.5),hi:Math.cos(.2)},
-  {d:norm([.02,-.86,.5]),c:hex(CREAM),k:.75,lo:Math.cos(.45),hi:Math.cos(.18)},
-  {d:norm([.55,.15,.82]),c:[252,209,170],k:.7,lo:Math.cos(.32),hi:Math.cos(.12)}];
-function env(r){let c=mix([34,62,128],[66,114,204],smooth(-.8,.9,r[1]));          /* a blue room, lighter overhead, never black */
-  for(const L of LIGHTS){const s=smooth(L.lo,L.hi,dot(r,L.d))*L.k;if(s>0)c=c.map((v,i)=>v+(L.c[i]-v)*Math.min(1,s));}
-  return c;}
-const rot=p=>{const cs=Math.cos(B.spin),sn=Math.sin(B.spin);let [x,y,z]=[p[0]*cs+p[2]*sn,p[1],-p[0]*sn+p[2]*cs];
-  const ct=Math.cos(B.tilt),st=Math.sin(B.tilt);return [x,y*ct+z*st,-y*st+z*ct];};   /* tilt: the top leans away */
-const onBall=(phi,lam)=>rot([Math.cos(phi)*Math.sin(lam),Math.sin(phi),Math.cos(phi)*Math.cos(lam)]);
-const scr=p=>[B.x+B.r*p[0],B.y-B.r*p[1]];
+/* the only colours a mirror may take: neutral silver, from the brand's ink (the grout and the deepest shade) up to
+   paper white; no coloured light, no blue, no black */
+const ramp=stops=>t=>{t=Math.max(0,Math.min(1,t));for(let i=1;i<stops.length;i++){const [a,ca]=stops[i-1],[b,cb]=stops[i];if(t<=b)return mix(ca,cb,(t-a)/(b-a));}return stops[stops.length-1][1];};
+const SILVER=ramp([[0,[22,22,24]],[.2,hex(INK)],[.5,[93,93,95]],[.7,[141,141,142]],[.86,[198,198,198]],[1,[250,250,247]]]);
 
-function room(g){g.fillStyle=BLUE;g.fillRect(0,0,S,S);
-  const v=g.createRadialGradient(B.x,B.y,B.r*.95,S/2,S/2,S*.78);v.addColorStop(0,'rgba(120,170,255,.28)');v.addColorStop(1,'rgba(8,20,60,.35)');g.fillStyle=v;g.fillRect(0,0,S,S);
-  /* the ball's reflections on the walls: stretched spots of the palette, like confetti of light */
-  const cols=[ORANGE,SALMON,'#fcd1aa','#8fb4ff',ORANGE,PAPER,SALMON,'#fcd1aa'];
-  for(let i=0;i<num('spots',140);i++){const a=rnd()*6.283,d=B.r*(1.02+rnd()*.5),x=B.x+Math.cos(a)*d,y=B.y+Math.sin(a)*d,s=5+rnd()*rnd()*22;
-    g.save();g.translate(x,y);g.rotate(a+(rnd()-.5)*.6);g.fillStyle=css(hex(cols[i%cols.length]),.35+rnd()*.55);
-    g.shadowColor=g.fillStyle;g.shadowBlur=s*.8*D;g.beginPath();g.ellipse(0,0,s*(1.5+rnd()*1.1),s*.55,0,0,7);g.fill();g.restore();}}
+/* one light, in view space (x right, y up, z towards the viewer): a spotlight up and to the left, a little behind
+   the ball. The room's soft gradient agrees with it, so the upper left mirrors are brighter and the lower right fall
+   into shade; HALF is the mirror direction that sends the beam straight to the eye: the glint. */
+const KEY=norm([-.49,.87,-.02]),ROOM=norm([-.5,.62,.6]),HALF=norm([KEY[0],KEY[1],KEY[2]+1]);
+const env=r=>num('base',.31)+num('room',.3)*(dot(r,ROOM)+1)/2
+  +num('lobe',.34)*Math.pow(Math.max(0,dot(r,KEY)),num('kp',18))+num('hit',.55)*smooth(Math.cos(.1),Math.cos(.025),dot(r,KEY));
 
-function ball(g){
-  /* the hanging wire and cap, up through the top of the frame */
-  g.fillStyle='#3a4358';g.fillRect(B.x-3,0,6,B.y-B.r+16);
-  g.save();g.beginPath();g.arc(B.x,B.y,B.r,0,7);g.clip();
-  g.fillStyle='#070d1c';g.fillRect(B.x-B.r,B.y-B.r,2*B.r,2*B.r);                 /* grout between the mirrors */
-  const dp=Math.PI/B.rows,tiles=[];
-  for(let i=0;i<B.rows;i++){const p0=-Math.PI/2+i*dp,p1=p0+dp,pc=(p0+p1)/2,n=Math.max(3,Math.round(2*Math.PI*Math.cos(pc)/dp)),dl=2*Math.PI/n,off=(i%2)*dl/2;
-    for(let j=0;j<n;j++){const l0=j*dl+off,l1=l0+dl,lc=(l0+l1)/2,c=onBall(pc,lc);if(c[2]<-.02)continue;
-      const k=.9,ip=(a,b)=>pc+(a-pc)*k,il=(a)=>lc+(a-lc)*k;   /* inset each mirror for the grout */
-      const pts=[[ip(p0),il(l0)],[ip(p0),il(l1)],[ip(p1),il(l1)],[ip(p1),il(l0)]].map(([a,b])=>scr(onBall(a,b)));
-      /* each mirror is a little out of true, which is what makes a mirror ball sparkle */
-      const nn=norm([c[0]+(rnd()-.5)*.09,c[1]+(rnd()-.5)*.09,c[2]+(rnd()-.5)*.09]),r=[2*nn[2]*nn[0],2*nn[2]*nn[1],2*nn[2]*nn[2]-1];
-      let col=env(r);const j2=.86+rnd()*.28;col=col.map(v=>v*j2);
-      const q=rnd();if(q<.02)col=hex(PAPER);                                          /* a few mirrors catch the key light dead on */
-      else if(q<.02+num('lit',.14))col=hex([ORANGE,SALMON,'#fcd1aa','#8fb4ff',CREAM,ORANGE][Math.floor(rnd()*6)]).map(v=>v*(.85+rnd()*.15));   /* and some catch the coloured lights */
-      tiles.push({pts,col,z:c[2]});}}
-  for(const t of tiles){const [a,b,c2,d]=t.pts,gr=g.createLinearGradient(a[0],a[1],c2[0],c2[1]);
-    gr.addColorStop(0,css(t.col.map(v=>v+(255-v)*.22)));gr.addColorStop(1,css(t.col.map(v=>v*.74)));
-    g.fillStyle=gr;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c2);g.lineTo(...d);g.closePath();g.fill();}
-  /* volume: light from the top left, the far side and rim in shade */
-  const sh=g.createRadialGradient(B.x-B.r*.42,B.y-B.r*.46,B.r*.1,B.x,B.y,B.r*1.02);
-  sh.addColorStop(0,'rgba(255,255,255,.12)');sh.addColorStop(.7,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(2,6,18,.34)');g.fillStyle=sh;g.fillRect(B.x-B.r,B.y-B.r,2*B.r,2*B.r);
-  g.restore();
-  /* the cap */
-  g.fillStyle='#4a5268';g.beginPath();g.ellipse(B.x,B.y-B.r+6,30,14,0,0,7);g.fill();g.fillStyle='#7b849a';g.beginPath();g.ellipse(B.x-6,B.y-B.r+2,14,5,0,0,7);g.fill();}
+/* a ball: rows of square mirrors between latitudes, seen a little from below (the top leans away, so the rows arch
+   gently) and turned a little on its wire */
+const rot=(b,p)=>{const cs=Math.cos(b.spin),sn=Math.sin(b.spin);let [x,y,z]=[p[0]*cs+p[2]*sn,p[1],-p[0]*sn+p[2]*cs];
+  const ct=Math.cos(b.tilt),st=Math.sin(b.tilt);return [x,y*ct+z*st,-y*st+z*ct];};
+const onBall=(b,phi,lam)=>rot(b,[Math.cos(phi)*Math.sin(lam),Math.sin(phi),Math.cos(phi)*Math.cos(lam)]);
+const scr=(b,p)=>[b.x+b.r*p[0],b.y-b.r*p[1]];
+function ball(g,b,o){
+  g.save();g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.clip();
+  /* the grout: the ball under its mirrors, in the brand's ink, lit the same way, never black */
+  const gr=g.createRadialGradient(b.x+b.r*HALF[0]*.7,b.y-b.r*HALF[1]*.7,0,b.x,b.y,b.r);
+  gr.addColorStop(0,css(o.tone(o.grout[0])));gr.addColorStop(1,css(o.tone(o.grout[1])));g.fillStyle=gr;g.fillRect(b.x-b.r,b.y-b.r,2*b.r,2*b.r);
+  const dp=Math.PI/b.rows;
+  for(let i=0;i<b.rows;i++){const p0=-Math.PI/2+i*dp,p1=p0+dp,pc=(p0+p1)/2,n=Math.max(3,Math.round(2*Math.PI*Math.cos(pc)/dp)),dl=2*Math.PI/n,off=rnd()*dl;
+    for(let j=0;j<n;j++){const l0=j*dl+off,l1=l0+dl,lc=(l0+l1)/2,c=onBall(b,pc,lc);
+      const J=o.jit,jn=[(rnd()-.5)*2*J,(rnd()-.5)*2*J,(rnd()-.5)*2*J],bj=(rnd()-.5)*2*o.bj,pale=rnd(),pv=rnd();   /* drawn for every mirror, so the pattern is stable */
+      if(c[2]<-.04)continue;
+      const k=o.inset,ip=a=>pc+(a-pc)*k,il=a=>lc+(a-lc)*k;   /* inset each mirror for the grout */
+      const P=[[ip(p0),il(l0)],[ip(p0),il(l1)],[ip(p1),il(l1)],[ip(p1),il(l0)]].map(([a,q])=>scr(b,onBall(b,a,q)));
+      /* each mirror is a fraction out of true, so the ball shimmers; its colour is what it reflects */
+      const nn=norm([c[0]+jn[0],c[1]+jn[1],c[2]+jn[2]]),r=[2*nn[2]*nn[0],2*nn[2]*nn[1],2*nn[2]*nn[2]-1];
+      let t=env(r)*(1+bj);if(pale<o.pale*smooth(.975,.997,dot(nn,HALF)))t=Math.max(t,.8+pv*.08);   /* near the glint, a few more catch the beam */
+      const col=o.tone(t),hi=o.tone(t+o.edge),lo=col.map(v=>v*.88);
+      /* the glass: a little brighter at its corner towards the light, darker at the far corner */
+      const lg=g.createLinearGradient(P[3][0],P[3][1],P[1][0],P[1][1]);lg.addColorStop(0,css(hi));lg.addColorStop(.55,css(col));lg.addColorStop(1,css(lo));
+      g.fillStyle=lg;g.beginPath();g.moveTo(...P[0]);g.lineTo(...P[1]);g.lineTo(...P[2]);g.lineTo(...P[3]);g.closePath();g.fill();}}
+  /* volume: the far side and rim in shade, a breath of light on the near side */
+  const v=g.createRadialGradient(b.x+b.r*HALF[0]*.55,b.y-b.r*HALF[1]*.55,b.r*.05,b.x,b.y,b.r);
+  v.addColorStop(0,`rgba(245,245,243,${o.vol[0]})`);v.addColorStop(.62,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(12,12,14,${o.vol[1]})`);
+  g.fillStyle=v;g.fillRect(b.x-b.r,b.y-b.r,2*b.r,2*b.r);g.restore();}
 
-/* the brand's 8-point star; as a glint it is a twinkle: four long rays, four short */
+/* the brand's 8-point star; as light it is a twinkle with the same eight equal points */
 function star8(g,x,y,R,r){g.beginPath();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,q=i%2?r:R;i?g.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)):g.moveTo(x+q*Math.cos(a),y+q*Math.sin(a));}g.closePath();}
-function glint(g,x,y,R){g.save();const gl=g.createRadialGradient(x,y,0,x,y,R*.9);gl.addColorStop(0,'rgba(255,255,255,.85)');gl.addColorStop(.25,'rgba(255,240,220,.35)');gl.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=gl;g.beginPath();g.arc(x,y,R*.9,0,7);g.fill();
-  g.fillStyle='#fffdf8';g.beginPath();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,q=i%2?R*.07:(i%4===0?R:R*.46);i?g.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)):g.moveTo(x+q*Math.cos(a),y+q*Math.sin(a));}g.closePath();g.fill();g.restore();}
+function glint(g,x,y,L){g.save();g.globalCompositeOperation='screen';
+  const bl=g.createRadialGradient(x,y,0,x,y,L*1.5);bl.addColorStop(0,'rgba(251,250,246,.34)');bl.addColorStop(1,'rgba(251,250,246,0)');
+  g.fillStyle=bl;g.beginPath();g.arc(x,y,L*1.5,0,7);g.fill();
+  for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,w=L*num('gw',.09),ex=Math.cos(a),ey=Math.sin(a);
+    const rg=g.createLinearGradient(x,y,x+ex*L,y+ey*L);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.45,'rgba(255,255,255,.5)');rg.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=rg;g.beginPath();g.moveTo(x-ey*w,y+ex*w);g.lineTo(x+ex*L,y+ey*L);g.lineTo(x+ey*w,y-ex*w);g.closePath();g.fill();}
+  const co=g.createRadialGradient(x,y,0,x,y,L*.32);co.addColorStop(0,'rgba(255,255,255,1)');co.addColorStop(.4,'rgba(255,255,255,.8)');co.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=co;g.beginPath();g.arc(x,y,L*.32,0,7);g.fill();g.restore();}
 
-function name(g){const f=num('f',140),ld=num('ld',.88),tilt=num('tilt',-6)*Math.PI/180,sw=num('sw',22),sx=num('shx',9),sy=num('shy',12);
-  g.font=`800 ${f}px Montserrat`;g.letterSpacing='0px';g.textBaseline='alphabetic';g.textAlign='left';g.lineJoin='round';
+/* the name: straight, paper, tracking 0, lines left-aligned in a centred block; the one shadow falls down and to
+   the right, away from the light; the orange star sits in the notch the short THE leaves */
+function name(g){const f=num('f',142),pitch=num('pitch',128),sx=num('shx',5),sy=num('shy',7),sb=num('shb',14),sa=num('sha',.5);
+  g.font=`800 ${f}px Montserrat`;g.letterSpacing=num('tr',0)*f+'px';g.textBaseline='alphabetic';g.textAlign='left';
   const L=['THE','WEEKEND','PROJECT'].map(t=>{const m=g.measureText(t);return {t,l:m.actualBoundingBoxLeft,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent};});
-  const cap=L[0].a,bw=Math.max(L[1].w,L[2].w),bh=2*ld*f+cap,x0=-bw/2,b1=-bh/2+cap,cols=[PAPER,Q.get('mid')==='paper'?PAPER:ORANGE,PAPER];
-  g.save();g.translate(num('nx',540),num('ny',548));g.rotate(tilt);
-  /* a soft dark halo first, so the mirrors behind never fight the letters */
-  g.save();g.shadowColor='rgba(4,8,22,.75)';g.shadowBlur=46*D;g.fillStyle='rgba(4,8,22,.55)';L.forEach((o,i)=>g.fillText(o.t,x0+o.l,b1+i*ld*f));g.restore();
-  for(const [dx,dy,mode] of [[sx,sy,'shadow'],[0,0,'stroke'],[0,0,'fill']])L.forEach((o,i)=>{const x=x0+o.l+dx,y=b1+i*ld*f+dy;
-    if(mode==='shadow'){g.strokeStyle=NAVY;g.lineWidth=sw;g.strokeText(o.t,x,y);g.fillStyle=NAVY;g.fillText(o.t,x,y);}
-    else if(mode==='stroke'){g.strokeStyle=NAVY;g.lineWidth=sw;g.strokeText(o.t,x,y);}
-    else{g.fillStyle=cols[i];g.fillText(o.t,x,y);}});
-  /* the brand star, orange, in the notch the short THE leaves: the party's spark */
-  const Rs=cap*num('sk',.74),cx=x0+bw-Rs,cy=b1-cap/2;
-  g.fillStyle=NAVY;star8(g,cx+sx*.8,cy+sy*.8,Rs+sw*.5,Rs*.44+sw*.5);g.fill();
-  g.strokeStyle=NAVY;g.lineWidth=sw;star8(g,cx,cy,Rs,Rs*.44);g.stroke();g.fillStyle=ORANGE;star8(g,cx,cy,Rs,Rs*.44);g.fill();
+  /* on an 8 px unit: lines 128 apart, the first baseline snapped to the unit; the block centred on the circle's axis */
+  const cap=L[0].a,bw=Math.max(L[1].w,L[2].w),bh=2*pitch+cap,x0=S/2-bw/2+num('nx',0),b1=Math.round((S/2-bh/2+cap)/8)*8+num('ny',0);
+  const Rs=cap*num('sk',.7),cx=x0+bw-Rs,cy=b1-cap*num('sy0',.7);
+  g.save();g.shadowColor=`rgba(8,8,10,${sa})`;g.shadowOffsetX=sx*D;g.shadowOffsetY=sy*D;g.shadowBlur=sb*D;
+  g.fillStyle=PAPER;L.forEach((o,i)=>g.fillText(o.t,x0+o.l,b1+i*pitch));
+  g.fillStyle=ORANGE;star8(g,cx,cy,Rs,Rs*.44);g.fill();
   g.restore();
-  window.__name={f,cap,bw,bh};}
+  window.__box={x:x0,y:b1-cap,w:bw,h:bh};window.__name={f,pitch,cap,bw,bh,b1,star:[cx,cy,Rs]};
+}
 
-document.fonts.load('800 140px Montserrat').then(()=>document.fonts.ready).then(()=>{const g=canvas();room(g);ball(g);
-  glint(g,B.x-B.r*.5,B.y-B.r*.56,num('gl',150));glint(g,B.x+B.r*.62,B.y+B.r*.5,64);
-  name(g);document.body.dataset.ready=1;});
+document.fonts.load('800 142px Montserrat').then(()=>document.fonts.ready).then(()=>{const g=canvas();
+  g.fillStyle=INK;g.fillRect(0,0,S,S);                                    /* beyond the crop: the dark room, in the brand's ink */
+  const B={x:S/2,y:S/2,r:num('br',548),tilt:num('tilt',.12),spin:num('spin',.37),rows:num('rows',56)};
+  ball(g,B,{tone:SILVER,grout:[num('g0',.34),num('g1',.16)],jit:num('jit',.03),bj:num('bj',.1),pale:num('pale',.12),inset:num('inset',.9),edge:num('edge',.06),vol:[num('v0',.08),num('v1',.18)]});
+  glint(g,B.x+B.r*HALF[0],B.y-B.r*HALF[1],num('gl',72));
+  if(!Q.has('bare'))name(g);document.body.dataset.ready=1;});   /* ?bare: the ball alone, for measuring contrast */
 </script>
 </body>
 </html>

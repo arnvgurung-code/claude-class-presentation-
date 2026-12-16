@@ -2,9 +2,9 @@
 
 Each chapter gets its own world; the name, the `chapter N + theme word'` lockup and the voice carry the series. Chapter one: grey halftone collage (below). Chapter two ("elves'"): knitted jumper (next section).
 
-## Profile picture: mirror ball
+## Profile picture: silver mirror ball
 
-The account's avatar sits above the chapters and keeps one look (`avatar.html`, exported as `avatar-1080.jpg`). The circle Instagram crops is a disco ball hanging in a brand-blue room, its mirrors throwing the palette, the walls catching it as stretched warm spots. The name crosses it: THE / WEEKEND / PROJECT, Montserrat 800, tracking 0 (tighter merges at 40 px), leading 0.88, tilted −6°, paper with WEEKEND in orange, every letter on a navy `#0b1633` outline with a hard navy shadow down and to the right. The orange 8-point star sits in the notch beside THE, outlined the same way; the ball's glint is the same star as a white twinkle. Check it as a circle at 32–110 px on light and dark, and in a story ring.
+The account's avatar sits above the chapters and keeps one look (`avatar.html`, exported as `avatar-1080.jpg`). The circle Instagram crops is a silver mirror ball, still, caught by one beam from the top left: 56 rows of square mirrors (2,074 facing the viewer) on a grout of the brand's ink `#2a292d`, in neutral silver from ink up to paper white; no coloured light and no blue (the user's call). A soft room gradient and one lobe brighten the upper left, and a few mirrors near the glint catch the beam; the glint is the brand's 8-point star in white light, eight equal tapered rays. The name sits on the ball, straight: THE / WEEKEND / PROJECT, Montserrat 800 at 142 px, tracking 0 (tighter merges at 40 px), lines 128 apart on an 8 px unit, in paper, with one soft shadow down and to the right. The orange 8-point star (0.7 of the cap height) sits in the notch beside THE, right-aligned with WEEKEND, its lowest point on THE's baseline; it is the only colour. Check it as a circle at 32–110 px on light and dark, and in a story ring. The loud first version (coloured mirrors, light spots, a tilted, outlined name) is in git as 665bd40, kept for party week. Philosophy: `avatar-philosophy.md` ("Quiet Mirror").
 
 ## Chapter two world: knit
 
