@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chapter two — elves’ (the Instagram link image: a ticket for the night)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Young+Serif&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111;min-height:100%}
+body{display:grid;place-items:center}
+.poster{position:relative;width:1080px;height:1080px;overflow:hidden;background:#2a292d}
+canvas{position:absolute;left:0;top:0;display:block}
+</style>
+</head>
+<body>
+<div class="poster" id="P"><canvas id="c"></canvas></div>
+<script>
+/* chapter two, the image for the Instagram link (1080×1080, kept inside the circle a round crop leaves).
+   One ticket for the night, and not the poster: an orange card printed in ink, its stub behind a perforation with a
+   silver-foil star stamped into it, lying on the black board of the advent tree's world under the same key light
+   (top left), so its shadow falls down and to the right. The link's title says "early bird tickets"; the picture
+   only has to say "a ticket", the one shape that still reads at the size of a thumbnail. It names no price and no
+   "OUT", so it stays true after the early bird ends.
+   Everything is drawn straight onto one canvas, the ticket under its own rotation, so its type stays crisp; light
+   and shadow are worked out in the sheet's space, not the ticket's. */
+const W=1080,H=1080;
+let seed=2312;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const INK='#2a292d',ORANGE='#ec7a3f',NF='Young Serif';
+
+/* ---------- the board, as on the poster: one soft light from the top left, a low mottle, fine fibres ---------- */
+function cardTexture(g,base=[42,41,45],sd=777){
+  const lg=g.createLinearGradient(0,0,W,H);
+  lg.addColorStop(0,`rgb(${base.map(v=>v+9)})`);lg.addColorStop(.55,`rgb(${base})`);lg.addColorStop(1,`rgb(${base.map(v=>v-8)})`);
+  g.fillStyle=lg;g.fillRect(0,0,W,H);
+  const s0=seed;seed=sd;const k=W*H/(1080*1350);       /* the poster's density of mottle and fibre, per square pixel */
+  for(let i=0;i<260*k;i++){const x=rnd()*W,y=rnd()*H,r=30+rnd()*90;
+    const gr=g.createRadialGradient(x,y,0,x,y,r);const a=(rnd()-.5)*.05;
+    gr.addColorStop(0,a>0?`rgba(255,255,255,${a})`:`rgba(0,0,0,${-a})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);}
+  g.lineCap='round';
+  for(let i=0;i<52000*k;i++){const x=rnd()*W,y=rnd()*H,a=rnd()*6.28,l=1.5+rnd()*4,lt=rnd()<.55;
+    g.strokeStyle=lt?`rgba(255,250,240,${.025+rnd()*.05})`:`rgba(0,0,0,${.05+rnd()*.08})`;g.lineWidth=.5+rnd()*.5;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+  seed=s0;}
+
+/* ---------- the ticket ---------- */
+/* TW×TH, its stub ST wide on the right behind the perforation at PX, a notch top and bottom where the perforation
+   runs, rounded corners. Its centre sits a little up and left of the sheet's, so the ticket and its shadow balance */
+const TW=900,TH=416,ST=248,PX=TW-ST,NR=22,CR=16,ROT=-11*Math.PI/180,TCX=534,TCY=530;
+const PAD=56;                                                   /* the print's margin inside the card */
+/* the outline; (dx,dy) moves it; cont adds it to the path already begun */
+function ticketPath(k,dx=0,dy=0,cont=false){if(!cont)k.beginPath();const X=x=>x+dx,Y=y=>y+dy;
+  k.moveTo(X(CR),Y(0));k.lineTo(X(PX-NR),Y(0));k.arc(X(PX),Y(0),NR,Math.PI,0,true);
+  k.lineTo(X(TW-CR),Y(0));k.arcTo(X(TW),Y(0),X(TW),Y(CR),CR);k.lineTo(X(TW),Y(TH-CR));k.arcTo(X(TW),Y(TH),X(TW-CR),Y(TH),CR);
+  k.lineTo(X(PX+NR),Y(TH));k.arc(X(PX),Y(TH),NR,0,Math.PI,true);
+  k.lineTo(X(CR),Y(TH));k.arcTo(X(0),Y(TH),X(0),Y(TH-CR),CR);k.lineTo(X(0),Y(CR));k.arcTo(X(0),Y(0),X(CR),Y(0),CR);k.closePath();}
+/* the ticket's own space: origin at its top-left corner; (wx,wy) moves it in the sheet's space first */
+const onTicket=(g,wx=0,wy=0)=>{g.setTransform(1,0,0,1,0,0);g.translate(TCX+wx,TCY+wy);g.rotate(ROT);g.translate(-TW/2,-TH/2);};
+const toWorld=(x,y)=>{const u=x-TW/2,v=y-TH/2;return [TCX+u*Math.cos(ROT)-v*Math.sin(ROT),TCY+u*Math.sin(ROT)+v*Math.cos(ROT)];};
+/* a move in the sheet's space, said in the ticket's (for edges lit by the sheet's key light) */
+const local=(dx,dy)=>[dx*Math.cos(-ROT)-dy*Math.sin(-ROT),dx*Math.sin(-ROT)+dy*Math.cos(-ROT)];
+/* the ticket's corners in the sheet, for the grain's bounds and the round-crop check */
+const CORNERS=[[0,0],[TW,0],[TW,TH],[0,TH]].map(([x,y])=>toWorld(x,y));
+const BB={x0:Math.min(...CORNERS.map(p=>p[0]))-2,x1:Math.max(...CORNERS.map(p=>p[0]))+2,y0:Math.min(...CORNERS.map(p=>p[1]))-2,y1:Math.max(...CORNERS.map(p=>p[1]))+2};
+
+/* an edge band inside a shape: the part of it that the same shape, moved by (dx,dy) in the sheet, leaves bare.
+   Called with the shape already clipped; path(k,dx,dy,true) adds the shape, moved, in the ticket's space */
+function band(g,path,dx,dy,col){const [lx,ly]=local(dx,dy);g.beginPath();g.rect(-TW,-TH,3*TW,3*TH);path(g,lx,ly,true);g.fillStyle=col;g.fill('evenodd');}
+
+/* the brand's 8-point star */
+function star8(g,x,y,R,r,cont=false){if(!cont)g.beginPath();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,q=i%2?r:R;
+  const px=x+q*Math.cos(a),py=y+q*Math.sin(a);i?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();}
+
+/* the print: ink at full strength, as behind door 23 (5:1 on the orange). The main part carries what the night is
+   and when: the lockup, "chapter two" and the theme word, and under it the date in the theme word's serif (its
+   old-style figures rise and fall), then the time. The stub carries who: the brand's star, stamped in foil, over the
+   name, stacked with "by" as on the poster and the avatar, its last line on the date's baseline, so the two parts
+   read as one line of print across the perforation. Nothing under 26px, as on the poster */
+const B_CT=PAD+33,B_EL=284,B_NM=TH-PAD,SX=PX+ST/2,STAR_R=60,STAR_Y=PAD+STAR_R;
+function print(g){g.fillStyle=INK;g.textBaseline='alphabetic';g.letterSpacing='0px';const T={};
+  const ink=(txt,font,x,y,align='left')=>{g.font=font;const m=g.measureText(txt);
+    const x0=align==='left'?x+m.actualBoundingBoxLeft:align==='center'?x-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2:x-m.actualBoundingBoxRight;
+    g.fillText(txt,x0,y);return {l:+(x0-m.actualBoundingBoxLeft).toFixed(1),r:+(x0+m.actualBoundingBoxRight).toFixed(1),t:+(y-m.actualBoundingBoxAscent).toFixed(1),b:+(y+m.actualBoundingBoxDescent).toFixed(1)};};
+  T.ct=ink('chapter two','700 44px Montserrat',PAD,B_CT);
+  /* the theme word as wide as the main part allows; its round "e" set a hair past the margin, so it looks aligned */
+  let z=230;g.font=`${z}px "${NF}"`;const wOf=()=>{const m=g.measureText('elves’');return m.actualBoundingBoxLeft+m.actualBoundingBoxRight;};
+  while(wOf()>PX-2*PAD){z--;g.font=`${z}px "${NF}"`;}
+  T.el=ink('elves’',`${z}px "${NF}"`,PAD-3,B_EL);T.elSize=z;
+  /* the night: the date, then the time a word space and a half after it */
+  T.date=ink('23.12.2026',`48px "${NF}"`,PAD-1,B_NM);
+  T.time=ink('5pm','700 32px Montserrat',T.date.r+24,B_NM);
+  /* the stub: the name as on the poster, Montserrat 800, tracking 0, lines .9 of the size apart, "by" 700/26 above
+     it 14px clear of THE's caps; the block centred on the stub by its widest line */
+  const nz=32,pitch=29;g.font=`800 ${nz}px Montserrat`;
+  const L=['THE','WEEKEND','PROJECT'].map(t=>{const m=g.measureText(t);return {t,l:m.actualBoundingBoxLeft,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent};});
+  const bw=Math.max(...L.map(o=>o.w)),x0=SX-bw/2,b1=B_NM-2*pitch;
+  L.forEach((o,i)=>g.fillText(o.t,x0+o.l,b1+i*pitch));
+  T.by=ink('by','700 26px Montserrat',x0,b1-L[0].a-14);
+  T.name={x0:+x0.toFixed(1),x1:+(x0+bw).toFixed(1),capTop:+(b1-L[0].a).toFixed(1),last:B_NM,stubIn:[PX,TW]};
+  window.__print=T;}
+
+/* the star, stamped in silver foil into the stub. The foil reflects the room, so its field is laid in the sheet's
+   space, with the poster's stops, running the same way as on the poster. Pressed in, so its
+   top-left inner edge is in shade and its bottom-right inner edge catches the key */
+function foilStar(g){
+  g.save();star8(g,SX,STAR_Y,STAR_R,STAR_R*.44);g.clip();
+  const [sx,sy]=toWorld(SX,STAR_Y);g.setTransform(1,0,0,1,0,0);
+  /* the poster's field runs one way, top left to bottom right; here it is laid shorter, so the star, a small stamp,
+     still shows a highlight crossing it, with its lower-right points turning toward the darker stops */
+  const L=480,ux=.498,uy=.867,t0=.78;
+  const f=g.createLinearGradient(sx-ux*L*t0,sy-uy*L*t0,sx+ux*L*(1-t0),sy+uy*L*(1-t0));
+  [[0,'#c9c9cd'],[.12,'#f4f3f0'],[.24,'#a6a6ab'],[.38,'#e6e5e2'],[.5,'#8f8f95'],[.63,'#d9d9dc'],[.78,'#f2f1ee'],[.9,'#9c9ca2'],[1,'#c4c4c8']].forEach(([o,c])=>f.addColorStop(o,c));
+  const bx=sx-STAR_R-4,by=sy-STAR_R-4,bs=2*STAR_R+8;
+  g.fillStyle=f;g.fillRect(bx,by,bs,bs);
+  /* the foil's grain, and the card's fibres showing through it, at the poster's densities */
+  const s0=seed;seed=99;
+  for(let i=0;i<bs*bs*.0096;i++){const x=bx+rnd()*bs,y=by+rnd()*bs;g.fillStyle=rnd()<.5?'rgba(255,255,255,.28)':'rgba(40,40,46,.2)';g.fillRect(x,y,1,1);}
+  g.lineCap='round';
+  for(let i=0;i<bs*bs*.0062;i++){const x=bx+rnd()*bs,y=by+rnd()*bs,a=rnd()*6.28,l=2+rnd()*4;
+    g.strokeStyle=`rgba(60,60,66,${.05+rnd()*.06})`;g.lineWidth=.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+  seed=s0;
+  onTicket(g);
+  const sp=(k,dx,dy,cont)=>star8(k,SX+dx,STAR_Y+dy,STAR_R,STAR_R*.44,cont);
+  band(g,sp,1.3,1.3,'rgba(20,20,26,.55)');band(g,sp,-1.3,-1.3,'rgba(255,255,255,.6)');
+  g.restore();
+  window.__star={world:[+sx.toFixed(1),+sy.toFixed(1)],R:STAR_R};}
+
+/* the perforation: the poster's die-cut, a dark line in short runs with ties between and a lit lip below it, here
+   in the card's own shade, running between the two notches */
+function perforation(g){const y0=NR+7,y1=TH-NR-7,[lx,ly]=local(.9,.9);
+  for(const [dx,dy,col,lw] of [[0,0,'rgba(52,18,0,.7)',1.6],[lx,ly,'rgba(255,238,222,.5)',.8]]){
+    g.strokeStyle=col;g.lineWidth=lw;g.lineCap='butt';
+    for(let s=y0;s<y1;s+=14.5){const e=Math.min(y1,s+11);g.beginPath();g.moveTo(PX+dx,s+dy);g.lineTo(PX+dx,e+dy);g.stroke();}}}
+
+function ticket(g){
+  /* its shadow first: a soft one, where the card's slight curl lets light under it, and a tight one where it touches */
+  for(const [dx,dy,b,a] of [[8,11,16,.46],[2,3,3,.5]]){g.save();g.filter=`blur(${b}px)`;onTicket(g,dx,dy);ticketPath(g);g.fillStyle=`rgba(0,0,0,${a})`;g.fill();g.restore();}
+  g.save();onTicket(g);ticketPath(g);g.clip();
+  g.fillStyle=ORANGE;g.fillRect(-2,-2,TW+4,TH+4);
+  /* the card's ink grain, as on the star and behind door 23, in the sheet's space; then the key light across it */
+  g.setTransform(1,0,0,1,0,0);
+  {const s0=seed;seed=4242;const bw=BB.x1-BB.x0,bh=BB.y1-BB.y0;
+    for(let i=0;i<bw*bh*.063;i++){const x=BB.x0+rnd()*bw,y=BB.y0+rnd()*bh;g.fillStyle=rnd()<.5?'rgba(255,240,220,.10)':'rgba(120,40,0,.08)';g.fillRect(x,y,1+rnd(),1+rnd());}
+    g.lineCap='round';
+    for(let i=0;i<bw*bh*.004;i++){const x=BB.x0+rnd()*bw,y=BB.y0+rnd()*bh,a=rnd()*6.28,l=2+rnd()*5;
+      g.strokeStyle=rnd()<.5?'rgba(255,236,214,.07)':'rgba(110,36,0,.06)';g.lineWidth=.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+    seed=s0;}
+  const lg=g.createLinearGradient(BB.x0,BB.y0,BB.x1,BB.y1);lg.addColorStop(0,'rgba(255,246,236,.08)');lg.addColorStop(.55,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(40,12,0,.08)');
+  g.fillStyle=lg;g.fillRect(BB.x0,BB.y0,BB.x1-BB.x0,BB.y1-BB.y0);
+  onTicket(g);print(g);foilStar(g);perforation(g);
+  /* the card stands a hair off the board: lit along its top-left edge, in shade along its bottom-right */
+  band(g,ticketPath,1.4,1.4,'rgba(255,236,218,.55)');band(g,ticketPath,-1.4,-1.4,'rgba(70,24,0,.5)');
+  g.restore();}
+
+function draw(){const cv=document.getElementById('c');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  cardTexture(g);ticket(g);
+  /* for the checks: where the ticket's corners fall, and how far the farthest sits from the centre */
+  window.__ticket={corners:CORNERS.map(p=>p.map(v=>+v.toFixed(1))),farthest:+Math.max(...CORNERS.map(([x,y])=>Math.hypot(x-W/2,y-H/2))).toFixed(1)};}
+
+Promise.all(['700','800'].map(w=>document.fonts.load(`${w} 40px Montserrat`)).concat([document.fonts.load(`80px "${NF}"`)])).then(()=>document.fonts.ready).then(()=>{
+  draw();document.body.dataset.ready=1;});
+</script>
+</body>
+</html>

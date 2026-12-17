@@ -32,6 +32,16 @@ An advent calendar in the shape of a Christmas tree, and door 23, the night, has
 - **Motion:** one moving thing, door 23. Shut until 0.7s; a catch to 5° (anticipation); the swing to 129° over 1.4s from 0.98s, ease-out quart `cubic-bezier(.25,1,.5,1)`, the right leaf 80ms behind the left; a settle to 125° over 0.65s, ease-in-out `cubic-bezier(.77,0,.175,1)`; then a hold to 8s. Shadows, flash and backs follow the leaves' angles. 30fps, 240 frames, with a silent audio track.
 - **Refuses:** the knit (the user's call), Santa and elves drawn as characters, snowflakes, holly, baubles, glitter, glow and neon, stock and AI imagery, and type that floats off the board.
 
+## Chapter two, the link image: a ticket for the night
+
+The custom image for the Instagram link to the ticket form: one ticket, lying on the poster's board. Source `elves-link.html`; exports `exports/link-ticket.jpg` and `.png` (1080×1080). Direction contract and critique log: `brief.md`, "Instagram link image: the ticket". Not the poster: the user turned down a square crop of the advent tree ("Not the post one").
+- **The ticket:** 900×416, rotated −11° so it rises to the right, its centre at (534, 530), a little up and left of the square's so the card and its shadow balance. The stub is 248 wide, behind a perforation in the poster's die-cut style (runs of 11 px with 3.5 px ties, a dark line in the card's shade and a lit lip below it); a semicircle notch (radius 22) top and bottom where the perforation runs; corners radius 16.
+- **Material:** the board exactly as on the poster (the same mottle and fibre density per pixel). The card is printed in the brand orange with the poster's ink grain. Ink type at full strength (5.0:1). The brand star is stamped in silver foil and pressed in, with the poster's stops laid shorter (480 px) so a highlight crosses it.
+- **Light:** the key from the top left. The card's top-left edge is lit and its bottom-right edge in shade (1.4 px bands). Two shadows fall down and to the right: offset (8, 11), blurred 16 px at 46%; and offset (2, 3), blurred 3 px at 50%. Light and shadow are worked out in the sheet's space, not the ticket's.
+- **Type:** margins 56 inside the card. The main part has "chapter two" in Montserrat 700/44, then "elves’" in Young Serif, fitted to the main part (200 px), and on the last baseline "23.12.2026" in Young Serif 48 with "5pm" in Montserrat 700/32 after it. The stub has the star (radius 60), its top on "chapter two"'s cap height. Under it is the name, stacked: Montserrat 800/32, lines 29 apart, "by" 700/26 set 14 px above THE. The name is centred on the stub by WEEKEND, and its last baseline sits on the date's. Nothing under 26 px.
+- **Crop:** everything sits inside the circle a round crop leaves: the card reaches 496 px from the centre. The image is checked at 44–160 px in a mock of the link sheet.
+- **Refuses:** the tree and the door, any price, "OUT" and "early bird", so the image stays true after the early bird ends.
+
 ## Chapter one world: halftone collage
 
 Recorded from the "chapter one — newbies'" posters and built into "chapter two — elves'". Formats: Instagram post 1080×1350, story 1080×1920 (keep type out of the story's top 220px and bottom 250px).

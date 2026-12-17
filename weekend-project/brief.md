@@ -219,3 +219,36 @@ CRITIQUE (design-critic, Impeccable critique and polish):
 - Pass 2, the tree: tiers of 1, 3, 5, 7 | 3, 5, 7 read as two stacked triangles, so the rows became 1, 3, 5 | 3, 5, 7, 7, wider toward the base. A single flap on door 23, hinged at the top, cut through the numbers above it, and one hinged at the side would have covered the date in perspective, so door 23 became a pair of doors opening outward, seen from 2600 px. In the story a flap's corner came within about 5 px of the date, so the small print moved down 20 px (about 25 px clear). The swing's easing was softened.
 - Pass 3, details at 2×: more room round OUT (14 and 16 px gaps to its lines, now 18 and 18); the foil's highlight moved to cross "elves’" (still one reflection field for every stamp); the type sizes were tightened to the scale above; the door backs read as brown, so their warm light dropped from 16% to 9%; the star took the printed grain of the orange sheet. Contrast was measured after this pass, and every text pair passed. No high or medium issue left.
 EXPORTS (print-production): `exports/door23-post.jpg` (1080×1350, JPEG quality 95 with full-resolution colour, 410 KB: the file to post), `exports/door23-post.png` (lossless master, identical to the critiqued render), `exports/door23-story.mp4` (1080×1920, 8.0 s, 240 frames at 30 fps, H.264 High, yuv420p, BT.709 tags, CRF 16, fast start, 735 KB; decoded frames match the source at 42–43 dB PSNR, colours within about one level; the last frame is identical to the static story). Re-exported after the time was added; "5pm" measures 14.2:1 on the board. Every file is sRGB, with the profile embedded in the stills and the provenance in the metadata: "Drawn in code (HTML canvas and CSS 3D) from weekend-project/elves-door23.html and rendered in Chromium. No AI-generated imagery." The art is drawn at 1080, the upload size, so there is no 2× master; for print, render the canvases at a higher pixel ratio first.
+
+## Instagram link image: the ticket (17 Dec 2026)
+
+Scope: a custom image for the Instagram link to the ticket form (link title "early bird tickets"), which the Instagram screen offers with Meta One (Edit profile, Links, edit the link). Source `elves-link.html`; exports `exports/link-ticket.jpg` and `.png`, 1080×1080.
+The user's direction: "Make a custome image for instagram link". A first version recomposed the poster for a square (the advent tree, with OUT behind door 23); the user answered "Use new image" and "Not the post one", so it was dropped and a new picture made in the same world.
+Size: the image's required size and crop could not be confirmed (Meta's help pages could not be fetched from this session), so it is a 1080 square with everything inside the circle a round crop would leave, and checked from 44 to 160 px.
+
+Concepts (art-direction: five or more, then choose):
+1. One ticket for the night, lying on the board: CHOSEN. A ticket is the one shape that says "tickets" at the size of a thumbnail, it is the thing the link sells, and it is not the poster.
+2. The brand star alone: generic, and already on the avatar.
+3. An envelope or invitation: reads as an email link.
+4. A starburst badge: salesy.
+5. An origami early bird: hard to make well in code, and close to a well-known logo.
+6. The mirror ball: repeats the avatar.
+7. A square crop of the advent tree or door 23: the poster (the user's "Not the post one").
+
+Direction contract:
+THESIS: the image is a ticket for chapter two, the thing the link sells, printed and lying on the poster's black board.
+MESSAGE and ACTION: this link is where you get a ticket for chapter two, elves’, on 23.12.2026 at 5pm, by The Weekend Project; do: tap it. The link's title says "early bird tickets", so the picture names no price, no "OUT" and no "early bird", and stays true after the early bird ends.
+WORLD RULES: the poster's world. Black board in the ink `#2a292d` with its mottle and fibres; the card printed in the brand orange `#ec7a3f` with the poster's ink grain; ink type at full strength (5:1); the brand star stamped in silver foil and pressed in; one key light from the top left, so the card's top-left edge is lit, its bottom-right edge is in shade and its shadow falls down and to the right. Viewpoint: flat lay, from straight above.
+REFUSES: the poster's tree and door; knit; red and green; Santa, elves drawn as characters, snowflakes, holly, baubles, glitter; glow and neon; stock, mock-up and AI imagery; price and sales words.
+STORY (visual-storytelling): first glance, an orange ticket with "elves’" on it; second look, the date and time, and the star over the name on the stub; reward, the foil's sheen, the perforation's ties and the lines of print that carry across it.
+FORMATS: one 1080 square, circle-safe: the card reaches 496 px from the centre, 44 px inside a round crop.
+FINISH: critique passed with no high or medium issue; contrast measured on the render; checked in a mock of the link sheet at 44 px (rounded and round), 56, 96 and 160 px; exports in sRGB with provenance; brief, DESIGN.md and PRODUCT.md updated; pushed.
+
+IMAGERY (image-generation): nothing is generated; the type, the date and the star must be exact, and the poster's materials are already drawn in code.
+EDITORIAL and GRAPHIC: the main part says what and when (the lockup, then the date and time); the stub says who (the star over the name). Hierarchy: elves’ (200 px) > the star and the date > chapter two > the name > the time. The star's top sits on "chapter two"'s cap height and the name's last baseline on the date's, so the print carries across the perforation.
+COLOUR (color-theory), measured on the render: ink on the orange 5.0:1 for every line; the orange card against the board 4.5:1 in value, so the ticket holds in greyscale and for colour-blind viewers; the foil star 2.4:1 against the orange (decoration, not text). Orange is about 27% of the square, the board most of the rest.
+CRITIQUE (design-critic):
+- Pass 1: the ticket and "elves’" read at 44 px. The foil star read as flat grey, because at the poster's scale it caught only one dark band of the reflection field, so the field was laid shorter (480 px) and placed so a highlight crosses the star; the star grew from 56 to 60 px and its top moved to "chapter two"'s cap height.
+- Pass 2: ink at 94%, as on the poster's foil, measured 4.6:1; it now prints at full strength, as behind door 23, for 5.0:1.
+- Pass 3: the name ran on one line ("by THE WEEKEND PROJECT"), which breaks the brand's commitment to the stacked name with "by". It moved to the stub, stacked under the star as on the avatar; the date (now in full, 23.12.2026) and the time moved under "elves’"; the stub widened from 228 to 248 px so WEEKEND keeps 35 px either side, and "elves’" went from 208 to 200 px. No high or medium issue left.
+EXPORTS (print-production): `exports/link-ticket.jpg` (1080×1080, JPEG quality 95 with full-resolution colour, 324 KB: the file to upload) and `exports/link-ticket.png` (lossless master, identical to the critiqued render). Both are sRGB, with the profile embedded and the provenance in the metadata: "Drawn in code (HTML canvas) from weekend-project/elves-link.html and rendered in Chromium. No AI-generated imagery."
