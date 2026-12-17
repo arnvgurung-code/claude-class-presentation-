@@ -180,7 +180,7 @@ function windowEdge(g){const d=D23,s0=seed;seed=31;
 /* the small print, either side of the trunk: when on the left (the date in foil, the time to come), where on the right */
 function footer(g){const b2=BL,b1=b2-32;
   stamp(g,(k,c)=>{k.fillStyle=c;k.font=`${NS}px "${NF}"`;k.fillText('23.12.2026',M-2,b2-40);},{relief:1.2});
-  g.fillStyle=PAPER;g.font='700 26px Montserrat';g.fillText('time to be announced',M,b2);
+  g.fillStyle=PAPER;g.font='700 26px Montserrat';g.fillText('5pm',M,b2);
   g.textAlign='right';g.fillText('venue revealed',W-M,b1);g.fillText('close to the night',W-M,b2);g.textAlign='left';
   window.__footer={b1,b2};}
 
