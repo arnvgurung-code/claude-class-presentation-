@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chapter two — elves’ (the reel: a gift box, to you)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Young+Serif&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111;min-height:100%}
+body{display:grid;place-items:center}
+.poster{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2a292d}
+canvas{position:absolute;left:0;top:0;display:block;width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<div class="poster" id="P"><canvas id="c"></canvas></div>
+<script>
+/* chapter two, the reel: a gift box, to you (9:16, 1080×1920 world, rendered at ?s= pixels per world pixel, 60 fps,
+   driven by window.frame(t)). It is made to bring women to the night without saying so: no "girls", no pleading; the
+   pull is the object, a black gift box with a silver ribbon, and the share line that sends it round a group chat.
+   The advent tree's world: black board under one key light from the top left, silver foil, paper and the brand orange.
+   The box lies on the board; a paper tag on it says "to: you, from: the elves". The reel opens close on the tag, pulls
+   back to the box, the lid lifts off toward the camera and is carried away, and inside lie four tickets for the night,
+   which fan open: one for you and three to give. Then three lines print on the board: what the cover includes, the
+   early bird's last day and where to buy, and the one action that spreads it.
+   The board, the box and the lid are drawn once at the resolution the closest frame needs; each frame places them
+   under the camera, so the type stays crisp and the motion costs little. */
+const Q=new URLSearchParams(location.search);
+const S=+(Q.get('s')||window.devicePixelRatio||1);              /* output pixels per world pixel */
+const W=1080,H=1920,INK='#2a292d',ORANGE='#ec7a3f',PAPER='#fbfaf6',NF='Young Serif';
+const FPS=60,DUR=8;
+const Z0=1.5,RS=S*Z0;                                           /* the layers' resolution: the closest frame's */
+let seed=2312;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const seeded=(s,f)=>{const s0=seed;seed=s;const r=f();seed=s0;return r;};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c;};
+const FOIL=[[0,'#c9c9cd'],[.12,'#f4f3f0'],[.24,'#a6a6ab'],[.38,'#e6e5e2'],[.5,'#8f8f95'],[.63,'#d9d9dc'],[.78,'#f2f1ee'],[.9,'#9c9ca2'],[1,'#c4c4c8']];
+const UX=.498,UY=.867;                                          /* the foil's reflection field runs this way, as on the poster */
+
+/* ---------- motion: the review standard's curves (strong ease-out to arrive, strong ease-in-out to move on screen) ---------- */
+function bez(x1,y1,x2,y2){const a=(p,q)=>1-3*q+3*p,b=(p,q)=>3*q-6*p,c=p=>3*p;
+  const at=(t,p,q)=>((a(p,q)*t+b(p,q))*t+c(p))*t;
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=x;for(let i=0;i<40;i++){const v=at(t,x1,x2);if(Math.abs(v-x)<1e-7)break;if(v<x)lo=t;else hi=t;t=(lo+hi)/2;}return at(t,y1,y2);};}
+const EOUT=bez(.23,1,.32,1),EMOVE=bez(.77,0,.175,1),ECAM=bez(.65,0,.35,1),ECUBIC=p=>1-Math.pow(1-p,3);
+const c01=v=>Math.max(0,Math.min(1,v)),seg=(t,a,b)=>c01((t-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p;
+
+/* ---------- the board: one soft light from the top left, a low mottle, fine fibres (the poster's densities) ---------- */
+function board(g,x0,y0,w,h,base,sd,lift=[9,-8]){
+  const lg=g.createLinearGradient(x0,y0,x0+w,y0+h);
+  lg.addColorStop(0,`rgb(${base.map(v=>v+lift[0])})`);lg.addColorStop(.55,`rgb(${base})`);lg.addColorStop(1,`rgb(${base.map(v=>v+lift[1])})`);
+  g.fillStyle=lg;g.fillRect(x0,y0,w,h);
+  seeded(sd,()=>{const k=w*h/(1080*1350);
+    for(let i=0;i<260*k;i++){const x=x0+rnd()*w,y=y0+rnd()*h,r=30+rnd()*90;
+      const gr=g.createRadialGradient(x,y,0,x,y,r);const a=(rnd()-.5)*.05;
+      gr.addColorStop(0,a>0?`rgba(255,255,255,${a})`:`rgba(0,0,0,${-a})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);}
+    g.lineCap='round';
+    for(let i=0;i<52000*k;i++){const x=x0+rnd()*w,y=y0+rnd()*h,a=rnd()*6.28,l=1.5+rnd()*4,lt=rnd()<.55;
+      g.strokeStyle=lt?`rgba(255,250,240,${.025+rnd()*.05})`:`rgba(0,0,0,${.05+rnd()*.08})`;g.lineWidth=.5+rnd()*.5;
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}});}
+
+/* ---------- the scene's geometry, in the world's pixels ---------- */
+const C={x:540,y:960},D=2000;            /* the camera, over the board's centre and 2000 px above it */
+const LT={x:.30,y:.40};                  /* where a shadow falls, per pixel of height: down and to the right */
+const BX0=64,BX1=1016,BY0=312,BY1=1096,HB=130,RT=12,FL=6;
+const RI={x0:BX0+RT,y0:BY0+RT,x1:BX1-RT,y1:BY1-RT};            /* the walls' tops, inner edge */
+const fF=(D-HB)/(D-FL);                                          /* the floor seen from the camera: smaller than the rim */
+const FLR={x0:C.x+(RI.x0-C.x)*fF,y0:C.y+(RI.y0-C.y)*fF,x1:C.x+(RI.x1-C.x)*fF,y1:C.y+(RI.y1-C.y)*fF};
+const LD={x0:BX0-7,y0:BY0-7,x1:BX1+7,y1:BY1+7},LW=LD.x1-LD.x0,LH=LD.y1-LD.y0,LC={x:(LD.x0+LD.x1)/2,y:(LD.y0+LD.y1)/2},H0=HB+8;
+
+/* ---------- the ticket: the link image's, scaled to K; drawn once per ticket, its star stamped each frame ---------- */
+const TW=900,TH=416,ST=248,PX=TW-ST,NR=22,CR=16,PAD=56,K=.82;
+function ticketPath(k,dx=0,dy=0,cont=false){if(!cont)k.beginPath();const X=x=>x+dx,Y=y=>y+dy;
+  k.moveTo(X(CR),Y(0));k.lineTo(X(PX-NR),Y(0));k.arc(X(PX),Y(0),NR,Math.PI,0,true);
+  k.lineTo(X(TW-CR),Y(0));k.arcTo(X(TW),Y(0),X(TW),Y(CR),CR);k.lineTo(X(TW),Y(TH-CR));k.arcTo(X(TW),Y(TH),X(TW-CR),Y(TH),CR);
+  k.lineTo(X(PX+NR),Y(TH));k.arc(X(PX),Y(TH),NR,0,Math.PI,true);
+  k.lineTo(X(CR),Y(TH));k.arcTo(X(0),Y(TH),X(0),Y(TH-CR),CR);k.lineTo(X(0),Y(CR));k.arcTo(X(0),Y(0),X(CR),Y(0),CR);k.closePath();}
+function star8(g,x,y,R,r,cont=false){if(!cont)g.beginPath();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,q=i%2?r:R;
+  const px=x+q*Math.cos(a),py=y+q*Math.sin(a);i?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();}
+/* an edge band inside a clipped shape: what the shape, moved by (dx,dy) in the world, leaves bare. th is the shape's
+   turn in the world, so the key light stays in the world's top left whatever the shape's angle; u converts to its units */
+function band(g,path,dx,dy,th,u,col){const c=Math.cos(-th),s=Math.sin(-th),lx=(dx*c-dy*s)/u,ly=(dx*s+dy*c)/u;
+  g.beginPath();g.rect(-4000,-4000,8000,8000);path(g,lx,ly,true);g.fillStyle=col;g.fill('evenodd');}
+
+/* the print, as on the link image; at K the smallest type would fall under 26 px, so "by" is set at 26/K and still
+   reads 26 px in the reel; the time and the name keep 32, which reads 26.2 px; everything else keeps its size */
+const B_CT=PAD+33,B_EL=284,B_NM=TH-PAD,SX=PX+ST/2,STAR_R=60,STAR_Y=PAD+STAR_R,BY=Math.ceil(26/K);
+function inkText(g,txt,font,x,y,align='left'){g.font=font;const m=g.measureText(txt);
+  const x0=align==='left'?x+m.actualBoundingBoxLeft:align==='center'?x-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2:x-m.actualBoundingBoxRight;
+  g.fillText(txt,x0,y);return {l:x0-m.actualBoundingBoxLeft,r:x0+m.actualBoundingBoxRight,t:y-m.actualBoundingBoxAscent,b:y+m.actualBoundingBoxDescent};}
+function print(g){g.fillStyle=INK;g.textBaseline='alphabetic';const T={};
+  T.ct=inkText(g,'chapter two','700 44px Montserrat',PAD,B_CT);
+  let z=230;g.font=`${z}px "${NF}"`;const wOf=()=>{const m=g.measureText('elves’');return m.actualBoundingBoxLeft+m.actualBoundingBoxRight;};
+  while(wOf()>PX-2*PAD){z--;g.font=`${z}px "${NF}"`;}
+  T.el=inkText(g,'elves’',`${z}px "${NF}"`,PAD-3,B_EL);
+  T.date=inkText(g,'23.12.2026',`48px "${NF}"`,PAD-1,B_NM);
+  T.time=inkText(g,'5pm','700 32px Montserrat',T.date.r+24,B_NM);
+  const nz=32,pitch=29;g.font=`800 ${nz}px Montserrat`;
+  const L=['THE','WEEKEND','PROJECT'].map(t=>{const m=g.measureText(t);return {t,l:m.actualBoundingBoxLeft,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent};});
+  const bw=Math.max(...L.map(o=>o.w)),x0=SX-bw/2,b1=B_NM-2*pitch;
+  L.forEach((o,i)=>g.fillText(o.t,x0+o.l,b1+i*pitch));
+  T.by=inkText(g,'by',`700 ${BY}px Montserrat`,x0,b1-L[0].a-14);
+  return T;}
+function perforation(g,th){const y0=NR+7,y1=TH-NR-7,c=Math.cos(-th),s=Math.sin(-th),lx=(.9*c-.9*s)/K,ly=(.9*s+.9*c)/K;
+  for(const [dx,dy,col,lw] of [[0,0,'rgba(52,18,0,.7)',1.6/K],[lx,ly,'rgba(255,238,222,.5)',.8/K]]){
+    g.strokeStyle=col;g.lineWidth=lw;g.lineCap='butt';
+    for(let s=y0;s<y1;s+=14.5){const e=Math.min(y1,s+11);g.beginPath();g.moveTo(PX+dx,s+dy);g.lineTo(PX+dx,e+dy);g.stroke();}}}
+/* one ticket, without its star: the orange card, its ink grain at the poster's density per world pixel, the key light,
+   the print, the perforation and the edges lit for its final angle th */
+function ticketSprite(th,sd){const r=RS*K,cv=mk(TW*r+2,TH*r+2),g=cv.getContext('2d');g.scale(r,r);
+  g.save();ticketPath(g);g.clip();g.fillStyle=ORANGE;g.fillRect(-2,-2,TW+4,TH+4);
+  seeded(sd,()=>{const n=TW*TH*.063*K*K;
+    for(let i=0;i<n;i++){g.fillStyle=rnd()<.5?'rgba(255,240,220,.10)':'rgba(120,40,0,.08)';g.fillRect(rnd()*TW,rnd()*TH,(1+rnd())/K,(1+rnd())/K);}
+    g.lineCap='round';
+    for(let i=0;i<TW*TH*.004*K*K;i++){const x=rnd()*TW,y=rnd()*TH,a=rnd()*6.28,l=(2+rnd()*5)/K;
+      g.strokeStyle=rnd()<.5?'rgba(255,236,214,.07)':'rgba(110,36,0,.06)';g.lineWidth=.6/K;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}});
+  const c=Math.cos(-th),s=Math.sin(-th),lgx=c*700-s*700,lgy=s*700+c*700;   /* the key's gradient, turned with the card */
+  const lg=g.createLinearGradient(TW/2-lgx/2,TH/2-lgy/2,TW/2+lgx/2,TH/2+lgy/2);
+  lg.addColorStop(0,'rgba(255,246,236,.08)');lg.addColorStop(.55,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(40,12,0,.08)');g.fillStyle=lg;g.fillRect(0,0,TW,TH);
+  const T=print(g);perforation(g,th);
+  band(g,ticketPath,1.4,1.4,th,K,'rgba(255,236,218,.55)');band(g,ticketPath,-1.4,-1.4,th,K,'rgba(70,24,0,.5)');
+  g.restore();cv.T=T;return cv;}
+
+/* ---------- the fan: four tickets on the box's floor, one for you and three to give ---------- */
+const PIVL={x:60,y:TH/2};                                       /* the fan turns about the cards' left ends */
+const ANG=[-21,-15,-9,-3].map(a=>a*Math.PI/180);               /* back to front */
+const FAN_T=[2.24,2.17,2.10,0],FAN_D=.9;                        /* the card under the front one moves first, 70 ms apart */
+/* the fan's bounds about its pivot, so the fan sits in the middle of the floor */
+const PV=(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const a of ANG)for(const [x,y] of [[0,0],[TW,0],[TW,TH],[0,TH]]){const u=(x-PIVL.x)*K,v=(y-PIVL.y)*K;
+    const X=u*Math.cos(a)-v*Math.sin(a),Y=u*Math.sin(a)+v*Math.cos(a);x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);}
+  return {x:(FLR.x0+FLR.x1)/2-(x0+x1)/2,y:(FLR.y0+FLR.y1)/2-(y0+y1)/2,bb:[x0,y0,x1,y1]};})();
+const fanAngle=(i,t)=>i===3?ANG[3]:mix(ANG[3],ANG[i],EOUT(seg(t,FAN_T[i],FAN_T[i]+FAN_D)));
+const STACK=i=>({x:-1.2*(3-i),y:1.2*(3-i)});                   /* stacked, the lower cards show a hair of edge */
+/* the foil's one reflection field, fixed in the world as on the poster: laid as on the link image round the front
+   card's star, so that star shows the same highlight; the other stars sit elsewhere in it and flash as they turn */
+const STAR_A=(()=>{const a=ANG[3],u=(SX-PIVL.x)*K,v=(STAR_Y-PIVL.y)*K;return {x:PV.x+u*Math.cos(a)-v*Math.sin(a),y:PV.y+u*Math.sin(a)+v*Math.cos(a)};})();
+
+/* ---------- the box and the board: drawn once ---------- */
+function rrect(g,x,y,w,h,r,cont=false){if(!cont)g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function quad(g,p,col){g.beginPath();g.moveTo(...p[0]);for(let i=1;i<p.length;i++)g.lineTo(...p[i]);g.closePath();g.fillStyle=col;g.fill();}
+let SETA,SETB,LID,TK=[];
+function buildSet(){
+  SETA=mk(W*RS,H*RS);let g=SETA.getContext('2d');g.scale(RS,RS);
+  board(g,0,0,W,H,[42,41,45],777);
+  /* the box's shadow on the board: 130 px tall, so it falls 39 right and 52 down, soft at the far edge */
+  for(const [dx,dy,b,a] of [[LT.x*HB,LT.y*HB,30,.5],[11,15,7,.42]]){g.save();g.filter=`blur(${b*RS}px)`;g.fillStyle=`rgba(0,0,0,${a})`;g.fillRect(BX0+dx,BY0+dy,BX1-BX0,BY1-BY0);g.restore();}
+  /* the box: black board wrapped over the walls' tops (the rim), the floor inside a shade darker */
+  g.save();g.beginPath();g.rect(BX0,BY0,BX1-BX0,BY1-BY0);g.clip();board(g,BX0,BY0,BX1-BX0,BY1-BY0,[48,47,51],333);g.restore();
+  g.save();g.beginPath();g.rect(FLR.x0,FLR.y0,FLR.x1-FLR.x0,FLR.y1-FLR.y0);g.clip();board(g,FLR.x0,FLR.y0,FLR.x1-FLR.x0,FLR.y1-FLR.y0,[38,37,41],444);g.restore();
+  /* the inner walls, seen from above: the left and top ones face away from the key and stand in shade, the right and
+     bottom ones face it and are lit; each darkens toward the floor */
+  const r=[[RI.x0,RI.y0],[RI.x1,RI.y0],[RI.x1,RI.y1],[RI.x0,RI.y1]],f=[[FLR.x0,FLR.y0],[FLR.x1,FLR.y0],[FLR.x1,FLR.y1],[FLR.x0,FLR.y1]];
+  const walls=[[[r[0],f[0],f[3],r[3]],'rgba(8,8,10,.6)',[RI.x0,0,FLR.x0,0]],[[r[0],r[1],f[1],f[0]],'rgba(6,6,8,.68)',[0,RI.y0,0,FLR.y0]],
+               [[r[1],r[2],f[2],f[1]],'rgba(255,248,236,.11)',[RI.x1,0,FLR.x1,0]],[[r[3],f[3],f[2],r[2]],'rgba(255,248,236,.09)',[0,RI.y1,0,FLR.y1]]];
+  for(const [p,col,gr] of walls){quad(g,p,col);const lg=g.createLinearGradient(...gr);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(0,0,0,.28)');quad(g,p,lg);}
+  /* the rim's folds: the outer top and left edges catch the key, the outer bottom and right edges turn away; inside,
+     the fold over the lit walls catches it and the fold over the shaded walls does not */
+  const edge=(x0,y0,x1,y1,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();};
+  g.lineCap='butt';
+  edge(BX0,BY0+1,BX1,BY0+1,'rgba(255,250,240,.22)',2);edge(BX0+1,BY0,BX0+1,BY1,'rgba(255,250,240,.18)',2);
+  edge(BX0,BY1-1,BX1,BY1-1,'rgba(0,0,0,.45)',2);edge(BX1-1,BY0,BX1-1,BY1,'rgba(0,0,0,.4)',2);
+  edge(RI.x0,RI.y1-.8,RI.x1,RI.y1-.8,'rgba(255,250,240,.16)',1.6);edge(RI.x1-.8,RI.y0,RI.x1-.8,RI.y1,'rgba(255,250,240,.18)',1.6);
+  edge(RI.x0,RI.y0+.8,RI.x1,RI.y0+.8,'rgba(0,0,0,.4)',1.6);edge(RI.x0+.8,RI.y0,RI.x0+.8,RI.y1,'rgba(0,0,0,.4)',1.6);
+
+  /* over the tickets: the shade the left and top walls cast on the floor (124 px high: 37 px and 50 px of shadow) */
+  SETB=mk(W*RS,H*RS);g=SETB.getContext('2d');g.scale(RS,RS);
+  g.save();g.beginPath();g.rect(FLR.x0,FLR.y0,FLR.x1-FLR.x0,FLR.y1-FLR.y0);g.clip();
+  const h=HB-FL,pl=LT.x*h,pt=LT.y*h,pen=18;
+  let lg=g.createLinearGradient(FLR.x0,0,FLR.x0+pl+pen,0);lg.addColorStop(0,'rgba(0,0,0,.5)');lg.addColorStop(pl/(pl+pen),'rgba(0,0,0,.34)');lg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=lg;g.fillRect(FLR.x0,FLR.y0,pl+pen,FLR.y1-FLR.y0);
+  lg=g.createLinearGradient(0,FLR.y0,0,FLR.y0+pt+pen);lg.addColorStop(0,'rgba(0,0,0,.5)');lg.addColorStop(pt/(pt+pen),'rgba(0,0,0,.34)');lg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=lg;g.fillRect(FLR.x0,FLR.y0,FLR.x1-FLR.x0,pt+pen);
+  /* and a little of the corners' occlusion on the lit side */
+  lg=g.createLinearGradient(FLR.x1,0,FLR.x1-16,0);lg.addColorStop(0,'rgba(0,0,0,.22)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(FLR.x1-16,FLR.y0,16,FLR.y1-FLR.y0);
+  lg=g.createLinearGradient(0,FLR.y1,0,FLR.y1-12);lg.addColorStop(0,'rgba(0,0,0,.2)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(FLR.x0,FLR.y1-12,FLR.x1-FLR.x0,12);
+  g.restore();
+  for(let i=0;i<4;i++)TK[i]=ticketSprite(ANG[i],4242+i*97);}
+
+/* ---------- the lid: black board, a silver ribbon crossed over it, and the paper tag tied on with silver cord ---------- */
+const RB=74,RVX=673,RHY=215;                                    /* ribbon width; the vertical and horizontal bands' centres, in the lid's space */
+const TG={cx:371,cy:495,w:640,th:-4*Math.PI/180,chamf:64};       /* the tag in the lid's space */
+let TAG={};
+function foilFill(g,x0,y0,L,t0=0){const f=g.createLinearGradient(x0-UX*L*t0,y0-UY*L*t0,x0+UX*L*(1-t0),y0+UY*L*(1-t0));FOIL.forEach(([o,c])=>f.addColorStop(o,c));return f;}
+function satin(g,x,y,w,h,vertical,sd){
+  /* a band of satin ribbon in foil: the foil's field, the weave along its length, the selvedges, a soft roll across it */
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+  g.fillStyle=foilFill(g,0,0,1250,.0);g.fillRect(x,y,w,h);
+  seeded(sd,()=>{const n=vertical?w:h;for(let i=0;i<n;i+=1.1){const a=rnd();g.fillStyle=a<.5?`rgba(255,255,255,${.04+rnd()*.1})`:`rgba(40,40,46,${.03+rnd()*.08})`;
+      vertical?g.fillRect(x+i,y,.7,h):g.fillRect(x,y+i,w,.7);}
+    for(let i=0;i<w*h*.006;i++){g.fillStyle=rnd()<.5?'rgba(255,255,255,.25)':'rgba(40,40,46,.18)';g.fillRect(x+rnd()*w,y+rnd()*h,1,1);}});
+  const lg=vertical?g.createLinearGradient(x,0,x+w,0):g.createLinearGradient(0,y,0,y+h);
+  lg.addColorStop(0,'rgba(30,30,36,.32)');lg.addColorStop(.12,'rgba(255,255,255,.06)');lg.addColorStop(.32,'rgba(255,255,255,.14)');lg.addColorStop(.6,'rgba(0,0,0,0)');lg.addColorStop(.88,'rgba(20,20,26,.1)');lg.addColorStop(1,'rgba(20,20,26,.38)');
+  g.fillStyle=lg;g.fillRect(x,y,w,h);
+  g.fillStyle='rgba(70,70,76,.5)';vertical?(g.fillRect(x+2.5,y,1,h),g.fillRect(x+w-3.5,y,1,h)):(g.fillRect(x,y+2.5,w,1),g.fillRect(x,y+h-3.5,w,1));
+  g.restore();}
+function tagPath(g,w,h,c,dx=0,dy=0,cont=false){if(!cont)g.beginPath();const r=10;
+  g.moveTo(dx+r,dy);g.lineTo(dx+w-c,dy);g.lineTo(dx+w,dy+c);g.lineTo(dx+w,dy+h-c);g.lineTo(dx+w-c,dy+h);g.lineTo(dx+r,dy+h);
+  g.arcTo(dx,dy+h,dx,dy+h-r,r);g.lineTo(dx,dy+r);g.arcTo(dx,dy,dx+r,dy,r);g.closePath();}
+function buildLid(){
+  LID=mk(LW*RS,LH*RS);const g=LID.getContext('2d');g.scale(RS,RS);
+  g.save();rrect(g,0,0,LW,LH,8);g.clip();
+  board(g,0,0,LW,LH,[45,44,48],515,[12,-10]);
+  /* a soft-touch sheen: the key's reflection, broad and faint, toward the top left */
+  let lg=g.createLinearGradient(0,0,LW,LH);lg.addColorStop(0,'rgba(255,252,246,.06)');lg.addColorStop(.45,'rgba(255,252,246,0)');lg.addColorStop(1,'rgba(0,0,0,.08)');g.fillStyle=lg;g.fillRect(0,0,LW,LH);
+  /* the ribbon: the vertical band, then the horizontal one over it, each shading what lies under it */
+  const sh=(x,y,w,h)=>{for(const [dx,dy,b,a] of [[2.5,3.5,4,.55],[.8,1.1,1.2,.5]]){g.save();g.filter=`blur(${b*RS}px)`;g.fillStyle=`rgba(0,0,0,${a})`;g.fillRect(x+dx,y+dy,w,h);g.restore();}};
+  sh(RVX-RB/2,-20,RB,LH+40);satin(g,RVX-RB/2,-2,RB,LH+4,true,61);
+  sh(-20,RHY-RB/2,LW+40,RB);satin(g,-2,RHY-RB/2,LW+4,RB,false,62);
+  /* the tag: measure its type first, so the paper is cut to fit */
+  const t=document.createElement('canvas').getContext('2d');const meas=(txt,font)=>{t.font=font;const m=t.measureText(txt);return {w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,l:m.actualBoundingBoxLeft,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent};};
+  /* "to: you". The address is the hook, so "you" is set as large as the tag allows, in the theme word's serif */
+  const ML=50,free=TG.w-ML-150;let z=200;while(meas('you',`${z}px "${NF}"`).w>free)z--;
+  const lab='700 30px Montserrat',to=meas('to:',lab),yu=meas('you',`${z}px "${NF}"`),el=meas('the elves',`48px "${NF}"`);
+  const bTo=44+to.a,b1=bTo+30+yu.a,bFr=b1+yu.d+34+el.a,TH2=bFr+el.d+42;
+  TAG={z,bTo,b1,bFr,h:TH2};
+  g.save();g.translate(TG.cx,TG.cy);g.rotate(TG.th);g.translate(-TG.w/2,-TH2/2);
+  for(const [dx,dy,b,a] of [[7,9,11,.5],[1.6,2.2,2,.45]]){g.save();g.translate(0,0);g.filter=`blur(${b*RS}px)`;g.fillStyle=`rgba(0,0,0,${a})`;
+    const c=Math.cos(-TG.th),s=Math.sin(-TG.th);tagPath(g,TG.w,TH2,TG.chamf,dx*c-dy*s,dx*s+dy*c);g.fill();g.restore();}
+  g.save();tagPath(g,TG.w,TH2,TG.chamf);g.clip();
+  g.fillStyle=PAPER;g.fillRect(0,0,TG.w,TH2);
+  seeded(88,()=>{g.lineCap='round';for(let i=0;i<TG.w*TH2*.012;i++){const x=rnd()*TG.w,y=rnd()*TH2,a=rnd()*6.28,l=2+rnd()*5;
+      g.strokeStyle=rnd()<.5?`rgba(150,140,128,${.05+rnd()*.06})`:`rgba(255,255,255,${.3+rnd()*.3})`;g.lineWidth=.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}});
+  lg=g.createLinearGradient(0,0,TG.w,TH2);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(1,'rgba(70,58,46,.07)');g.fillStyle=lg;g.fillRect(0,0,TG.w,TH2);
+  /* the print, in ink: the labels in Montserrat, the names in the theme word's serif */
+  g.fillStyle=INK;g.textBaseline='alphabetic';
+  const TT={to:inkText(g,'to:',lab,ML,bTo),you:inkText(g,'you',`${z}px "${NF}"`,ML-4,b1)};
+  TT.fr=inkText(g,'from:',lab,ML,bFr);TT.el=inkText(g,'the elves',`48px "${NF}"`,TT.fr.r+16,bFr);
+  TAG.text=TT;
+  /* its edges: paper a hair thick, in shade along the bottom right */
+  const tp=(k,dx,dy,cont)=>tagPath(k,TG.w,TH2,TG.chamf,dx,dy,cont);
+  band(g,tp,-1.6,-1.6,TG.th,1,'rgba(60,50,40,.22)');band(g,tp,1.2,1.2,TG.th,1,'rgba(255,255,255,.9)');
+  g.restore();
+  /* the eyelet: a ring of silver foil, raised, round the hole the cord runs through */
+  const EX=TG.w-TG.chamf+6,EY=TH2/2,ER=25,Er=13;
+  g.beginPath();g.moveTo(EX+ER,EY);g.arc(EX,EY,ER,0,7);g.moveTo(EX+Er,EY);g.arc(EX,EY,Er,0,7,true);g.save();g.clip();g.fillStyle=foilFill(g,EX-40,EY-40,260,.0);g.fillRect(EX-ER-2,EY-ER-2,2*ER+4,2*ER+4);
+  const ring=(k,dx,dy,cont)=>{if(!cont)k.beginPath();k.moveTo(EX+dx+ER,EY+dy);k.arc(EX+dx,EY+dy,ER,0,7);k.moveTo(EX+dx+Er,EY+dy);k.arc(EX+dx,EY+dy,Er,0,7,true);};
+  band(g,ring,1.3,1.3,TG.th,1,'rgba(255,255,255,.6)');band(g,ring,-1.3,-1.3,TG.th,1,'rgba(30,30,36,.55)');g.restore();
+  g.beginPath();g.arc(EX,EY,Er,0,7);g.fillStyle='#1e1d21';g.fill();
+  const eye=[TG.cx+((EX-TG.w/2)*Math.cos(TG.th)-(EY-TH2/2)*Math.sin(TG.th)),TG.cy+((EX-TG.w/2)*Math.sin(TG.th)+(EY-TH2/2)*Math.cos(TG.th))];
+  g.restore();
+  /* the cord: silver, twisted, from the eyelet up to the crossing, where it runs under the horizontal band */
+  const P0=[eye[0]+4,eye[1]-2],P3=[RVX-6,RHY+18],P1=[P0[0]+70,P0[1]-60],P2=[P3[0]+26,P3[1]+90];
+  const bz=(t)=>{const u=1-t;return [u*u*u*P0[0]+3*u*u*t*P1[0]+3*u*t*t*P2[0]+t*t*t*P3[0],u*u*u*P0[1]+3*u*u*t*P1[1]+3*u*t*t*P2[1]+t*t*t*P3[1]];};
+  g.save();g.beginPath();g.rect(-50,-50,LW+100,LH+100);g.rect(-2,RHY-RB/2,LW+4,RB);g.clip('evenodd');
+  const cord=(dx,dy)=>{g.beginPath();g.moveTo(P0[0]+dx,P0[1]+dy);g.bezierCurveTo(P1[0]+dx,P1[1]+dy,P2[0]+dx,P2[1]+dy,P3[0]+dx,P3[1]+dy);};
+  g.save();g.filter=`blur(${2.5*RS}px)`;cord(3,4.5);g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=7;g.stroke();g.restore();
+  g.lineCap='round';cord(0,0);g.strokeStyle='#6f6f75';g.lineWidth=8.5;g.stroke();cord(0,0);g.strokeStyle='#cfcfd3';g.lineWidth=6.5;g.stroke();
+  cord(-1.2,-1.2);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.6;g.stroke();
+  for(let t=0;t<=1;t+=.012){const [x,y]=bz(t),[x2,y2]=bz(Math.min(1,t+.001)),a=Math.atan2(y2-y,x2-x)+Math.PI/4;
+    g.strokeStyle='rgba(60,60,66,.55)';g.lineWidth=1.3;g.beginPath();g.moveTo(x-Math.cos(a)*3.6,y-Math.sin(a)*3.6);g.lineTo(x+Math.cos(a)*3.6,y+Math.sin(a)*3.6);g.stroke();}
+  g.restore();
+  /* the lid's folded edges: lit along the top and left, turned away along the bottom and right */
+  const lp=(k,dx,dy,cont)=>rrect(k,dx,dy,LW,LH,8,cont);
+  band(g,lp,2.6,2.6,0,1,'rgba(255,250,240,.17)');band(g,lp,-2.6,-2.6,0,1,'rgba(0,0,0,.5)');
+  g.restore();
+  TAG.eye=eye;TAG.world={cx:LD.x0+TG.cx,cy:LD.y0+TG.cy};}
+
+/* ---------- the lines printed on the board after the reveal, in paper, on the box's left edge ---------- */
+const LX=BX0;
+const LINES=[{txt:'pizza and a cocktail, included',font:'700 46px Montserrat',y:1240,t0:2.85},
+             {txt:'early bird till 20.12 · link in bio',font:'700 46px Montserrat',y:1312,t0:3.05},
+             {txt:'send this to the group chat',font:'',y:1428,t0:3.35}];
+/* the last line, the one action, in the tag's serif, as large as fits clear of the Reels buttons (x 900) */
+function fitCta(){const t=document.createElement('canvas').getContext('2d');let z=74;
+  const w=()=>{t.font=`${z}px "${NF}"`;const m=t.measureText(LINES[2].txt);return m.actualBoundingBoxLeft+m.actualBoundingBoxRight;};
+  while(LX+w()>900)z--;LINES[2].font=`${z}px "${NF}"`;}
+
+/* ---------- one frame ---------- */
+const cv=document.getElementById('c');cv.width=Math.round(W*S);cv.height=Math.round(H*S);
+const g=cv.getContext('2d');g.imageSmoothingQuality='high';
+const F0={x:420,y:800};                                          /* the first frame: close on the tag */
+function camera(t){const p=ECAM(seg(t,.35,1.45));return {z:mix(Z0,1,p),x:mix(F0.x,C.x,p),y:mix(F0.y,C.y,p)};}
+function lidState(t){const catchP=EOUT(seg(t,1.52,1.70)),lift=ECUBIC(seg(t,1.70,2.80)),move=EMOVE(seg(t,1.77,2.85));
+  return {h:H0+14*catchP+480*lift,dx:500*move,dy:-1000*move,rot:10*Math.PI/180*move,move};}
+function frame(t){
+  const cm=camera(t),M=()=>g.setTransform(cm.z*S,0,0,cm.z*S,(W/2-cm.x*cm.z)*S,(H/2-cm.y*cm.z)*S);
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';
+  M();g.drawImage(SETA,0,0,W,H);
+  /* the tickets, back to front: each one's shadow on what lies under it, the card, then its foil star */
+  const lid=lidState(t),open=lid.h>H0+1;
+  if(open)for(let i=0;i<4;i++){const a=fanAngle(i,t),o=STACK(i),T=()=>{M();g.translate(PV.x+o.x,PV.y+o.y);g.rotate(a);g.scale(K,K);g.translate(-PIVL.x,-PIVL.y);};
+    for(const [dx,dy,b,al] of [[8,11,16,.46],[2,3,3,.5]]){g.save();g.filter=`blur(${b*cm.z*S}px)`;M();g.translate(dx,dy);g.translate(PV.x+o.x,PV.y+o.y);g.rotate(a);g.scale(K,K);g.translate(-PIVL.x,-PIVL.y);
+      ticketPath(g);g.fillStyle=`rgba(0,0,0,${al})`;g.fill();g.restore();}
+    T();g.drawImage(TK[i],0,0,TK[i].width/(RS*K),TK[i].height/(RS*K));
+    /* the star: the world's reflection field, so it flashes as the card turns through it */
+    g.save();T();star8(g,SX,STAR_Y,STAR_R,STAR_R*.44);g.clip();
+    const m=g.getTransform(),sx=m.a*SX+m.c*STAR_Y+m.e,sy=m.b*SX+m.d*STAR_Y+m.f,u=cm.z*S;
+    g.setTransform(1,0,0,1,0,0);const L=480,t0=.78,dv=(x,y)=>[((x-cm.x)*cm.z+W/2)*S,((y-cm.y)*cm.z+H/2)*S];
+    const f=g.createLinearGradient(...dv(STAR_A.x-UX*L*t0,STAR_A.y-UY*L*t0),...dv(STAR_A.x+UX*L*(1-t0),STAR_A.y+UY*L*(1-t0)));FOIL.forEach(([o,c])=>f.addColorStop(o,c));
+    const R=(STAR_R*K+4)*u;g.fillStyle=f;g.fillRect(sx-R,sy-R,2*R,2*R);
+    seeded(99+i,()=>{for(let j=0;j<(2*R)*(2*R)*.0096/(u*u);j++){g.fillStyle=rnd()<.5?'rgba(255,255,255,.28)':'rgba(40,40,46,.2)';g.fillRect(sx-R+rnd()*2*R,sy-R+rnd()*2*R,u,u);}});
+    T();const sp=(k,dx,dy,cont)=>star8(k,SX+dx,STAR_Y+dy,STAR_R,STAR_R*.44,cont);
+    band(g,sp,1.3,1.3,a,K,'rgba(20,20,26,.55)');band(g,sp,-1.3,-1.3,a,K,'rgba(255,255,255,.6)');g.restore();}
+  M();g.drawImage(SETB,0,0,W,H);
+  /* the lid: its shadow, then the lid, lifted toward the camera (so it grows) and carried off to the top right */
+  const s=(D-H0)/(D-lid.h);
+  if(lid.move<1){
+    const off=LT.x*lid.h,offy=LT.y*lid.h,blur=8+.09*lid.h,al=.5*c01(1-(lid.h-H0)/1000);
+    g.save();g.filter=`blur(${blur*cm.z*S}px)`;M();g.translate(LC.x+lid.dx+off,LC.y+lid.dy+offy);g.rotate(lid.rot);rrect(g,-LW/2,-LH/2,LW,LH,8);g.fillStyle=`rgba(0,0,0,${al})`;g.fill();g.restore();
+    M();g.translate(C.x,C.y);g.scale(s,s);g.translate(-C.x,-C.y);g.translate(LC.x+lid.dx,LC.y+lid.dy);g.rotate(lid.rot);g.translate(-LW/2,-LH/2);
+    g.drawImage(LID,0,0,LW,LH);
+    /* as it tilts, the key slides along the ribbon: one soft flash, at its height mid-lift */
+    if(lid.move>0){g.save();g.beginPath();g.rect(RVX-RB/2,0,RB,LH);g.rect(0,RHY-RB/2,LW,RB);g.clip();
+      const p=lid.move,c=-.4+1.8*p,lg=g.createLinearGradient(0,0,LW,LH);
+      lg.addColorStop(c01(c-.12),'rgba(255,255,255,0)');lg.addColorStop(c01(c),`rgba(255,255,255,${.38*Math.sin(Math.PI*p)})`);lg.addColorStop(c01(c+.12),'rgba(255,255,255,0)');
+      g.fillStyle=lg;g.fillRect(0,0,LW,LH);g.restore();}}
+  /* the lines: printed on the board left to right, each in half a second */
+  M();g.fillStyle=PAPER;g.textBaseline='alphabetic';const LM=[];
+  for(const ln of LINES){g.font=ln.font;const m=g.measureText(ln.txt),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,p=EOUT(seg(t,ln.t0,ln.t0+.5));
+    LM.push({txt:ln.txt,l:LX,r:+(LX+w).toFixed(1),top:+(ln.y-m.actualBoundingBoxAscent).toFixed(1),bottom:+(ln.y+m.actualBoundingBoxDescent).toFixed(1)});
+    if(p<=0)continue;g.save();g.beginPath();g.rect(LX-6,ln.y-90,(w+12)*p,140);g.clip();g.fillText(ln.txt,LX+m.actualBoundingBoxLeft,ln.y);g.restore();}
+  g.setTransform(1,0,0,1,0,0);
+  window.__m={t,cam:cm,lid:{h:+lid.h.toFixed(1),move:+lid.move.toFixed(3),scale:+s.toFixed(3)},lines:LM,tag:TAG,fanBB:PV.bb.map(v=>+v.toFixed(1)),pivot:[+PV.x.toFixed(1),+PV.y.toFixed(1)],floor:FLR,K,by:BY,cta:LINES[2].font,starA:[+STAR_A.x.toFixed(1),+STAR_A.y.toFixed(1)]};}
+window.frame=frame;
+
+Promise.all(['700','800'].map(w=>document.fonts.load(`${w} 40px Montserrat`)).concat([document.fonts.load(`80px "${NF}"`)])).then(()=>document.fonts.ready).then(()=>{
+  const t0=performance.now();fitCta();buildSet();buildLid();window.__build=Math.round(performance.now()-t0);
+  frame(+(Q.get('t')||0));document.body.dataset.ready=1;});
+</script>
+</body>
+</html>

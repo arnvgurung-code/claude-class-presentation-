@@ -19,6 +19,8 @@ Chapter two is the Christmas edition, theme word "elves'". Party date 23.12.2026
 
 Instagram link image (made on 17 Dec 2026): the user asked for a custom image for the bio link to the ticket form (titled "early bird tickets"), "not the post one". It is a ticket for the night, `exports/link-ticket.jpg`. The Instagram screen offers custom link images with Meta One (Edit profile, Links, edit the link). Instagram's required size and crop could not be confirmed, so the image is a 1080 square that survives a round crop.
 
+Reel (made on 17 Dec 2026): the user wants a reel that reaches Shoolini University students and people in Solan and brings women to the night, because male bookings are already sufficient. They also said "dont look desperate for girls", so nothing in the reel addresses women as women: the pull is the piece itself and where it is posted (collaborators, targeting, the people who share it). It is a gift box addressed "to: you" that opens onto four tickets, `exports/gift-reel.mp4` (1440×2560, 60 fps, silent, for music to be added in Instagram's Edits app). Its lines: "pizza and a cocktail, included", "early bird till 20.12 · link in bio", "send this to the group chat". It shows no price; the prices go in the caption.
+
 ## Capabilities and Constraints
 No event photographs supplied for chapter two. Image generation is unavailable (the supplied key was rejected), so art is authored in code.
 

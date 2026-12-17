@@ -42,6 +42,18 @@ The custom image for the Instagram link to the ticket form: one ticket, lying on
 - **Crop:** everything sits inside the circle a round crop leaves: the card reaches 496 px from the centre. The image is checked at 44–160 px in a mock of the link sheet.
 - **Refuses:** the tree and the door, any price, "OUT" and "early bird", so the image stays true after the early bird ends.
 
+## Chapter two, the reel: a gift box, to you
+
+The reel to reach Shoolini University students and people in Solan and bring women to the night, without saying so (the user: "dont look desperate for girls"). Source `elves-reel-gift.html`; exports `exports/gift-reel.mp4` (1440×2560, 60 fps, 8 s, SDR, silent) and the cover `exports/gift-reel-cover.jpg` and `.png`. Direction contract, roll, motion table and critique log: `brief.md`, "The reel: a gift box, to you".
+- **The box:** black board, 952×784 (x 64–1016, y 312–1096), 130 px deep, its rim 12 px, seen from a camera 2000 px above the board's centre (540, 960), so the inner walls open 28–40 px: the left and top in shade, the right and bottom lit; the walls shade the floor 37 and 50 px along the left and top. Its shadow falls (39, 52), blurred 30 px at 50%, with a tight one (11, 15), 7 px at 42%.
+- **The lid:** 966×798, soft-touch black with a faint sheen from the key and folded edges (lit top and left, 2.6 px). A satin ribbon in the foil's stops, 74 px wide, crosses it at (730, 520) in the world, the horizontal band over the vertical, each shading what lies under it.
+- **The tag:** paper, 640 wide, its right end cut at 64 px, turned −4°, centred on (428, 800). "to:" and "from:" in Montserrat 700/30; "you" in Young Serif 200; "the elves" in Young Serif 48. A raised silver eyelet (radius 25, hole 13) and a twisted silver cord, tucked under the horizontal band.
+- **The tickets:** the link image's ticket at 0.82, four of them, fanned about their left ends (60, 208) to −21°, −15°, −9° and −3°, centred on the floor. At 0.82 the time and the name read 26.2 px; "by" is set at 32 so it reads 26.2 px too. The foil stars share one reflection field fixed in the world, laid round the front card's star as on the link image.
+- **The lines:** printed in paper on the board, on the box's left edge (x 64): "pizza and a cocktail, included" and "early bird till 20.12 · link in bio" in Montserrat 700/46 (baselines 1240 and 1312), then "send this to the group chat" in Young Serif 63, fitted to end by x 900 (it ends at 888; baseline 1428).
+- **Motion:** close on the tag at 1.5× for 0.35 s; the camera pulls back by 1.45 s; the lid catches (14 px), lifts toward the camera and is carried off to the top right by 2.85 s; the three lower tickets fan out from under the front one, 70 ms apart, by 3.14 s; the lines print left to right by 3.85 s; hold to 8 s.
+- **Safe zones:** no text in the top 300 px, right of x 900 below y 1060, or below y 1540. The end frame fits the profile grid's 3:4 crop (y 240–1680).
+- **Refuses:** addressing women as women ("girls", "ladies", ratios, a women's price or free entry on the video); prices on the video; the poster's tree and door; "solan" or "shoolini" on the picture.
+
 ## Chapter one world: halftone collage
 
 Recorded from the "chapter one — newbies'" posters and built into "chapter two — elves'". Formats: Instagram post 1080×1350, story 1080×1920 (keep type out of the story's top 220px and bottom 250px).
