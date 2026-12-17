@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chapter two — elves’ (the advent tree, door 23 opened early)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Young+Serif&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111;min-height:100%}
+body{display:grid;place-items:center}
+.poster{position:relative;width:1080px;height:var(--h);overflow:hidden;background:#2a292d}
+canvas{position:absolute;left:0;top:0;display:block}
+/* door 23 is a pair of doors, each on a real 3D hinge along its outer edge, seen from the centre of the poster */
+.hinge{position:absolute}
+.flap{position:absolute;inset:0;transform-style:preserve-3d}
+#fL{transform-origin:0 50%}#fR{transform-origin:100% 50%}
+.face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.back{transform:rotateY(180deg)}
+.tint{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div class="poster" id="P">
+  <canvas id="card"></canvas><canvas id="shade"></canvas>
+  <div class="hinge" id="hL"><div class="flap" id="fL"><div class="face front"><canvas id="cLf"></canvas><div class="tint" id="tLf"></div></div>
+    <div class="face back"><canvas id="cLb"></canvas><div class="tint" id="tLb"></div></div></div></div>
+  <div class="hinge" id="hR"><div class="flap" id="fR"><div class="face front"><canvas id="cRf"></canvas><div class="tint" id="tRf"></div></div>
+    <div class="face back"><canvas id="cRb"></canvas><div class="tint" id="tRb"></div></div></div></div>
+</div>
+<script>
+/* chapter two, early bird OUT. An advent calendar in the shape of a Christmas tree: black board, the tree stamped in
+   silver foil, its 24 doors die-cut into the foil, the brand's orange star on top and door 24 in the trunk. Door 23,
+   the night (23.12.2026), is the big one at the base, and the early birds have lifted it already.
+   ?f=story for 9:16; ?anim=1 for the story video, driven by window.frame(t). */
+const Q=new URLSearchParams(location.search),STORY=Q.get('f')==='story',ANIM=Q.get('anim')==='1';
+const W=1080,H=STORY?1920:1350;document.getElementById('P').style.setProperty('--h',H+'px');
+let seed=2312;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+/* palette: the brand's ink (the board), paper (type), orange (the star and what is behind door 23), silver foil */
+const INK='#2a292d',PAPER='#fbfaf6',ORANGE='#ec7a3f',NF='Young Serif';
+
+/* ---------- layout: one 7-column grid; the text keeps to the doors' outer edges ---------- */
+const M=60,G=10,COLS=7,U=(W-2*M-(COLS-1)*G)/COLS,FP=10;              /* FP: foil margin round the outer doors */
+const TB1=STORY?272:96,TS=150,TB2=TB1+Math.round(TS*.93);              /* "chapter two" baseline; the theme word */
+const Y0=STORY?500:300,BL=STORY?1620:1290,P=STORY?141:122,RH=P-G;      /* first row; last baseline; row pitch */
+const WIDTHS=[1,3,5,3,5,7,7];                          /* two tiers, the lower one stepping back in and wider */
+const cx=c=>M+c*(U+G),ry=r=>Y0+r*P;
+const R=(c,r,cs=1,rs=1)=>({x:cx(c),y:ry(r),w:cs*U+(cs-1)*G,h:rs*RH+(rs-1)*G});
+const CROWN_B=ry(WIDTHS.length-1)+RH,TRUNK={x:cx(3),y:CROWN_B+G,w:U,h:BL-CROWN_B-G};
+/* doors: [number, column, row, columns, rows]; numbered out of order, as advent calendars are, so the eye hunts */
+const DOORS=[[7,3,0],
+  [15,2,1],[2,3,1],[19,4,1],
+  [11,1,2],[13,2,2,2],[4,4,2],[21,5,2],
+  [10,2,3],[22,3,3],[8,4,3],
+  [9,1,4],[18,2,4],[5,3,4,2],[12,5,4],
+  [1,0,5],[14,1,5],[23,2,5,3,2],[3,5,5],[6,6,5],
+  [20,0,6,2],[16,5,6],[17,6,6]];
+const RECT=new Map(DOORS.map(([n,c,r,cs,rs])=>[n,R(c,r,cs,rs)]));RECT.set(24,TRUNK);
+const D23=RECT.get(23);
+
+/* ---------- materials ---------- */
+/* black board: one soft light from the top left, a low mottle, fine fibres; drawn for the whole sheet and offset,
+   so any piece cut from it (door 23's flap) matches the sheet */
+function cardTexture(g,ox=0,oy=0,base=[42,41,45],sd=777){
+  const lg=g.createLinearGradient(-ox,-oy,W-ox,H-oy);
+  lg.addColorStop(0,`rgb(${base.map(v=>v+9)})`);lg.addColorStop(.55,`rgb(${base})`);lg.addColorStop(1,`rgb(${base.map(v=>v-8)})`);
+  g.fillStyle=lg;g.fillRect(0,0,g.canvas.width,g.canvas.height);
+  const s0=seed;seed=sd;
+  for(let i=0;i<260*H/1350;i++){const x=rnd()*W-ox,y=rnd()*H-oy,r=30+rnd()*90;
+    const gr=g.createRadialGradient(x,y,0,x,y,r);const a=(rnd()-.5)*.05;
+    gr.addColorStop(0,a>0?`rgba(255,255,255,${a})`:`rgba(0,0,0,${-a})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);}
+  g.lineCap='round';
+  for(let i=0;i<52000*H/1350;i++){const x=rnd()*W-ox,y=rnd()*H-oy,a=rnd()*6.28,l=1.5+rnd()*4,lt=rnd()<.55;
+    g.strokeStyle=lt?`rgba(255,250,240,${.025+rnd()*.05})`:`rgba(0,0,0,${.05+rnd()*.08})`;g.lineWidth=.5+rnd()*.5;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+  seed=s0;}
+
+/* silver foil: one reflection field across the sheet, so every stamp shares one sheen. Each stamp is pressed in:
+   its top-left inner edge is in shade, its bottom-right inner edge catches the light */
+function foilField(g){const y0=TB1+67,f=g.createLinearGradient(0,y0,W*.55,y0+1012);
+  [[0,'#c9c9cd'],[.12,'#f4f3f0'],[.24,'#a6a6ab'],[.38,'#e6e5e2'],[.5,'#8f8f95'],[.63,'#d9d9dc'],[.78,'#f2f1ee'],[.9,'#9c9ca2'],[1,'#c4c4c8']].forEach(([o,c])=>f.addColorStop(o,c));return f;}
+function stamp(g,draw,{relief=1.2}={}){const cw=g.canvas.width,ch=g.canvas.height;
+  const m=document.createElement('canvas');m.width=cw;m.height=ch;const k=m.getContext('2d');draw(k,'#fff');
+  const f=document.createElement('canvas');f.width=cw;f.height=ch;const q=f.getContext('2d');
+  q.fillStyle=foilField(q);q.fillRect(0,0,cw,ch);
+  /* the board's fibres show through the foil as a faint relief, and the foil has its own fine grain */
+  const s0=seed;seed=99;
+  for(let i=0;i<14000*(cw*ch)/(W*1350);i++){const x=rnd()*cw,y=rnd()*ch;q.fillStyle=rnd()<.5?'rgba(255,255,255,.28)':'rgba(40,40,46,.2)';q.fillRect(x,y,1,1);}
+  q.lineCap='round';
+  for(let i=0;i<9000*(cw*ch)/(W*1350);i++){const x=rnd()*cw,y=rnd()*ch,a=rnd()*6.28,l=2+rnd()*4;
+    q.strokeStyle=`rgba(60,60,66,${.05+rnd()*.06})`;q.lineWidth=.6;q.beginPath();q.moveTo(x,y);q.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);q.stroke();}
+  seed=s0;
+  q.globalCompositeOperation='destination-in';q.drawImage(m,0,0);
+  const edge=(dx,dy,col)=>{const e=document.createElement('canvas');e.width=cw;e.height=ch;const c=e.getContext('2d');
+    c.drawImage(m,0,0);c.globalCompositeOperation='destination-out';c.drawImage(m,dx,dy);c.globalCompositeOperation='source-in';c.fillStyle=col;c.fillRect(0,0,cw,ch);return e;};
+  q.globalCompositeOperation='source-atop';
+  q.drawImage(edge(relief,relief,'rgba(20,20,26,.55)'),0,0);q.drawImage(edge(-relief,-relief,'rgba(255,255,255,.6)'),0,0);
+  g.drawImage(f,0,0);}
+
+/* a door's die-cut through the foil: the cut runs round all four sides with small ties left in it; the cut's lip
+   catches the light on its lower side */
+function cut(g,r,sides='trbl'){const P4=[[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h],[r.x,r.y]];
+  for(const [dx,dy,col,lw] of [[0,0,'rgba(10,10,14,.78)',1.5],[.9,.9,'rgba(255,255,255,.55)',.8]]){g.strokeStyle=col;g.lineWidth=lw;g.lineCap='butt';
+    for(let i=0;i<4;i++){if(!sides.includes('trbl'[i]))continue;const a=P4[i],b=P4[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L;
+      for(let s=1;s<L;s+=14.5){const e=Math.min(L-1,s+12);g.beginPath();g.moveTo(a[0]+ux*s+dx,a[1]+uy*s+dy);g.lineTo(a[0]+ux*e+dx,a[1]+uy*e+dy);g.stroke();}}}}
+
+/* the brand's 8-point star */
+function star8(g,x,y,R,r){g.beginPath();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,q=i%2?r:R;g.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}g.closePath();}
+
+/* ---------- the card ---------- */
+function treePath(k){k.beginPath();
+  WIDTHS.forEach((w,r)=>{const s=(COLS-w)/2;k.rect(cx(s)-FP,ry(r)-FP,w*U+(w-1)*G+2*FP,RH+2*FP);});
+  k.rect(TRUNK.x-FP,CROWN_B,TRUNK.w+2*FP,TRUNK.h+G+FP);}
+const NS=56;                                                            /* door numbers, the same size as the date */
+function number(g,n,d,sz=NS,pad=14){g.save();g.fillStyle=INK;g.globalAlpha=.94;g.font=`${sz}px "${NF}"`;g.textBaseline='alphabetic';
+  g.fillText(String(n),d.x+pad,d.y+pad+Math.round(sz*.72));g.restore();}
+let SHEET=null;
+function card(){const cv=document.getElementById('card');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  cardTexture(g);
+  /* the title: "chapter two", then the theme word stamped in foil */
+  g.fillStyle=PAPER;g.font='700 40px Montserrat';g.textBaseline='alphabetic';g.fillText('chapter two',M,TB1);
+  stamp(g,(k,c)=>{k.fillStyle=c;k.font=`${TS}px "${NF}"`;k.fillText('elves’',M-4,TB2);},{relief:1.4});
+  maker(g);
+  /* the tree, its star, its numbers */
+  stamp(g,(k,c)=>{k.fillStyle=c;treePath(k);k.fill();},{relief:1.6});
+  const Rs=STORY?48:44,sy=Y0-FP-6-Rs;g.save();g.fillStyle=ORANGE;star8(g,W/2,sy,Rs,Rs*.44);g.fill();g.clip();
+  {const s0=seed;seed=808;for(let i=0;i<900;i++){const x=W/2-Rs+rnd()*2*Rs,y=sy-Rs+rnd()*2*Rs;g.fillStyle=rnd()<.5?'rgba(255,240,220,.10)':'rgba(120,40,0,.08)';g.fillRect(x,y,1+rnd(),1+rnd());}seed=s0;}
+  g.restore();
+  window.__star=[W/2,Y0-FP-6-Rs,Rs];
+  DOORS.forEach(([n])=>{if(n!==23)number(g,n,RECT.get(n));});number(g,24,TRUNK);
+  /* door 23's flap is cut from this sheet: keep a copy before its window is opened */
+  SHEET=document.createElement('canvas');SHEET.width=W;SHEET.height=H;SHEET.getContext('2d').drawImage(cv,0,0);
+  inside(g);windowEdge(g);
+  for(const [n,d] of RECT)if(n!==23)cut(g,d);
+  footer(g);}
+
+/* the name, as on the avatar: "by", then THE / WEEKEND / PROJECT in Montserrat 800, tracking 0, lines .9 of the size
+   apart, right-aligned with the doors, its last baseline on the theme word's. The orange star tops the tree here,
+   so the name carries none */
+function maker(g){const f=44,pitch=40;g.font=`800 ${f}px Montserrat`;g.letterSpacing='0px';
+  const L=['THE','WEEKEND','PROJECT'].map(t=>{const m=g.measureText(t);return {t,l:m.actualBoundingBoxLeft,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent};});
+  const cap=L[0].a,bw=Math.max(L[1].w,L[2].w),x0=W-M-bw,b1=TB2-2*pitch;
+  g.fillStyle=PAPER;L.forEach((o,i)=>g.fillText(o.t,x0+o.l,b1+i*pitch));
+  g.font='700 26px Montserrat';g.fillText('by',x0,b1-cap-14);
+  window.__maker={x0,top:b1-cap-14-19,bw};}
+
+/* behind door 23: printed in the brand orange on a sheet set behind the board; ink type (5.1:1) */
+function inside(g){const d=D23;g.save();g.beginPath();g.rect(d.x,d.y,d.w,d.h);g.clip();
+  g.fillStyle=ORANGE;g.fillRect(d.x,d.y,d.w,d.h);
+  const s0=seed;seed=4242;
+  for(let i=0;i<6000;i++){const x=d.x+rnd()*d.w,y=d.y+rnd()*d.h;g.fillStyle=rnd()<.5?'rgba(255,240,220,.10)':'rgba(120,40,0,.08)';g.fillRect(x,y,1+rnd(),1+rnd());}
+  seed=s0;
+  const pad=22,px=d.x+pad,pw=d.w-2*pad;g.fillStyle=INK;g.letterSpacing='0px';
+  const fit=(txt,wt,max,lim)=>{let z=max;for(;z>10;z--){g.font=`${wt} ${z}px Montserrat`;if(g.measureText(txt).width<=lim)break;}return z;};
+  const zs=fit('early bird tickets','800',32,pw);const b0=d.y+pad+Math.round(zs*.74);g.fillText('early bird tickets',px,b0);
+  /* OUT as big as the door allows: its width, and the height left between the two lines of small print */
+  const gap=18,bot=d.y+d.h-pad,room=(bot-19-gap)-(b0+gap);
+  g.letterSpacing='-3px';let zo=fit('OUT','800',220,pw+3);g.font=`800 ${zo}px Montserrat`;
+  while(g.measureText('OUT').actualBoundingBoxAscent>room){zo--;g.font=`800 ${zo}px Montserrat`;}
+  const mo=g.measureText('OUT');g.fillText('OUT',px-mo.actualBoundingBoxLeft,b0+gap+Math.round(mo.actualBoundingBoxAscent));g.letterSpacing='0px';
+  g.font='700 26px Montserrat';g.fillText('limited spots',px,bot);
+  g.font='800 26px Montserrat';g.textAlign='right';g.fillText('link in bio',d.x+d.w-pad,bot);g.textAlign='left';
+  /* the board's thickness shades the inside along the top and the left, away from the light */
+  const sT=g.createLinearGradient(0,d.y,0,d.y+20);[[0,.5],[.35,.2],[1,0]].forEach(([o,a])=>sT.addColorStop(o,`rgba(40,12,0,${a})`));g.fillStyle=sT;g.fillRect(d.x,d.y,d.w,20);
+  const sL=g.createLinearGradient(d.x,0,d.x+18,0);[[0,.45],[.35,.18],[1,0]].forEach(([o,a])=>sL.addColorStop(o,`rgba(40,12,0,${a})`));g.fillStyle=sL;g.fillRect(d.x,d.y,18,d.h);
+  g.restore();
+  window.__inside={zs,zo,outTop:b0+gap,outBottom:b0+gap+Math.round(mo.actualBoundingBoxAscent),bot,w:d.w,h:d.h};}
+/* the window's edge: the board's core shows where it faces the light (the right side and the bottom); the ties
+   that held the doors shut left fibres along the top and the bottom; the outer sides are the doors' folds */
+function windowEdge(g){const d=D23,s0=seed;seed=31;
+  g.strokeStyle='rgba(8,8,12,.9)';g.lineWidth=1.2;g.strokeRect(d.x+.5,d.y+.5,d.w-1,d.h-1);
+  g.strokeStyle='rgba(190,184,174,.5)';g.lineWidth=1.4;g.beginPath();g.moveTo(d.x+2,d.y+d.h-.7);g.lineTo(d.x+d.w-2,d.y+d.h-.7);g.stroke();
+  for(const [x0,y0,x1,y1] of [[d.x,d.y,d.x+d.w,d.y],[d.x,d.y+d.h,d.x+d.w,d.y+d.h]]){const L=x1-x0;
+    for(let s=13.25;s<L;s+=14.5){const x=x0+s,y=y0;for(let j=0;j<3;j++){g.strokeStyle=`rgba(230,222,208,${.25+rnd()*.3})`;g.lineWidth=.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*3,y+(rnd()-.5)*3);g.stroke();}}}
+  seed=s0;}
+
+/* the small print, either side of the trunk: when on the left (the date in foil, the time to come), where on the right */
+function footer(g){const b2=BL,b1=b2-32;
+  stamp(g,(k,c)=>{k.fillStyle=c;k.font=`${NS}px "${NF}"`;k.fillText('23.12.2026',M-2,b2-40);},{relief:1.2});
+  g.fillStyle=PAPER;g.font='700 26px Montserrat';g.fillText('time to be announced',M,b2);
+  g.textAlign='right';g.fillText('venue revealed',W-M,b1);g.fillText('close to the night',W-M,b2);g.textAlign='left';
+  window.__footer={b1,b2};}
+
+/* ---------- door 23: a pair of doors ---------- */
+const HW=D23.w/2,FL={x:D23.x,y:D23.y,w:HW,h:D23.h},FR={x:D23.x+HW,y:D23.y,w:HW,h:D23.h};
+function flapFaces(){
+  for(const [id,r,side] of [['L',FL,'l'],['R',FR,'r']]){
+    const f=document.getElementById('c'+id+'f');f.width=r.w;f.height=r.h;const g=f.getContext('2d');
+    g.drawImage(SHEET,r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+    if(id==='L')number(g,23,{x:0,y:0},NS*2,20);
+    /* closed: cut along the top, the bottom and the split (drawn on the left door), scored along the outer fold */
+    cut(g,{x:.8,y:.8,w:r.w-1.6,h:r.h-1.6},id==='L'?'trbl':'trb');
+    /* the reverse: the same black board, unprinted; along the free edge the cut shows the foil and the board's grey
+       core as one thin lit line */
+    const b=document.getElementById('c'+id+'b');b.width=r.w;b.height=r.h;const k=b.getContext('2d');
+    const t=document.createElement('canvas');t.width=W;t.height=H;cardTexture(t.getContext('2d'),0,0,[44,42,45],id==='L'?4321:8765);
+    k.drawImage(t,0,0,r.w,r.h,0,0,r.w,r.h);
+    k.fillStyle='rgba(206,200,190,.6)';k.fillRect(id==='L'?0:r.w-2,0,2,r.h);}}
+
+const PERS=2600,K=.25;   /* PERS: the camera's distance; K: how far a shadow falls per pixel of height */
+function placeFlaps(){for(const [id,r] of [['L',FL],['R',FR]])Object.assign(document.getElementById('h'+id).style,
+  {left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',perspective:PERS+'px',perspectiveOrigin:`${W/2-r.x}px ${H/2-r.y}px`});}
+/* the key light, from the top left and in front: L points toward it; Hh is halfway between it and the viewer */
+const LK=[-.5,-.5,.7],HH=[-.27,-.27,.92];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function setFlaps(thL,thR){
+  document.getElementById('fL').style.transform=`rotateY(${-thL}deg)`;document.getElementById('fR').style.transform=`rotateY(${thR}deg)`;
+  for(const [id,th,sx] of [['L',thL,-1],['R',thR,1]]){const a=th*Math.PI/180,n=[sx*Math.sin(a),0,Math.cos(a)],nb=n.map(v=>-v);
+    /* foil is a mirror: a door flashes as it turns through the angle that bounces the key light at the viewer,
+       then darkens as it comes to reflect the dark room */
+    const spec=Math.max(0,Math.min(.35,1.8*(Math.pow(Math.max(0,dot(n,HH)),40)-Math.pow(HH[2],40)))),dark=Math.min(1,Math.max(0,(th-25)/55));
+    document.getElementById('t'+id+'f').style.background=`linear-gradient(rgba(255,255,250,${spec}),rgba(255,255,250,${spec})),rgba(8,8,12,${.5*dark})`;
+    /* the reverse: lit by the key where it faces it (the right door), in shade where it faces away (the left);
+       both are warmed along the fold by the orange they face */
+    const lit=dot(nb,LK)/LK[2],shade=Math.min(.55,Math.max(0,(1-lit)*.32)),glow=Math.min(1,Math.max(0,(th-60)/50));
+    const warm=`rgba(236,122,63,${.09*glow})`;
+    document.getElementById('t'+id+'b').style.background=(id==='L'?
+      `linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 45%,${warm} 90%,rgba(0,0,0,.45) 100%)`:
+      `linear-gradient(90deg,rgba(0,0,0,.45) 0%,${warm} 10%,rgba(0,0,0,0) 55%,rgba(0,0,0,0) 100%)`)+`,rgba(0,0,0,${shade})`;}
+  shadows(thL,thR);}
+/* each door's shadow on the sheet: a point at height z falls K·z down and to the right; darkest by the fold */
+function shadows(thL,thR){const c=document.getElementById('shade');c.width=W;c.height=H;const g=c.getContext('2d');
+  for(const [th,hx,dir] of [[thL,FL.x,1],[thR,FR.x+FR.w,-1]]){const a=th*Math.PI/180,X=hx+dir*HW*Math.cos(a),Z=HW*Math.sin(a),o=Math.min(1,Z/40);if(o<=0)continue;
+    const kz=K*Z,y0=FL.y,y1=FL.y+FL.h,gr=g.createLinearGradient(hx,0,X+kz,0);
+    gr.addColorStop(0,`rgba(0,0,0,${.5*o})`);gr.addColorStop(1,`rgba(0,0,0,${.14*o})`);
+    g.filter=`blur(${3+8*Math.min(1,Z/150)}px)`;g.fillStyle=gr;
+    g.beginPath();g.moveTo(hx,y0);g.lineTo(X+kz,y0+kz);g.lineTo(X+kz,y1+kz);g.lineTo(hx,y1);g.closePath();g.fill();
+    g.filter='blur(1.5px)';g.fillStyle=`rgba(0,0,0,${.45*o})`;g.fillRect(hx-1.5,y0,3,FL.h);g.filter='none';}}
+
+/* ---------- the video: one moment, door 23 opens early ---------- */
+const bez=(x1,y1,x2,y2)=>t=>{if(t<=0)return 0;if(t>=1)return 1;let lo=0,hi=1,u=t;for(let k=0;k<40;k++){u=(lo+hi)/2;const x=3*x1*u*(1-u)**2+3*x2*u*u*(1-u)+u**3;if(x<t)lo=u;else hi=u;}return 3*y1*u*(1-u)**2+3*y2*u*u*(1-u)+u**3;};
+/* a door swings with momentum and slows into its rest (ease-out quart); the settle eases in and out */
+const easeOut=bez(.25,1,.5,1),easeIO=bez(.77,0,.175,1);
+/* 0–0.7 s every door shut; the doors catch (anticipation); they swing out past their rest and settle, the right a
+   beat after the left; then everything holds still so the door can be read */
+const TL={catch:.7,catchD:.2,swing:.98,swingD:1.4,settleD:.65,lag:.08,caught:5,open:129,rest:125,end:8};
+window.TL=TL;
+const leaf=t=>{if(t<TL.catch)return 0;if(t<TL.swing)return TL.caught*easeOut(Math.min(1,(t-TL.catch)/TL.catchD));
+  const u=(t-TL.swing)/TL.swingD;if(u<=1)return TL.caught+(TL.open-TL.caught)*easeOut(u);
+  return TL.open-(TL.open-TL.rest)*easeIO(Math.min(1,(t-TL.swing-TL.swingD)/TL.settleD));};
+window.frame=t=>setFlaps(leaf(t),leaf(t-TL.lag));
+const REST=+(Q.get('th')||TL.rest);
+
+Promise.all(['700','800'].map(w=>document.fonts.load(`${w} 40px Montserrat`)).concat([document.fonts.load(`80px "${NF}"`)])).then(()=>document.fonts.ready).then(()=>{
+  card();flapFaces();placeFlaps();
+  if(ANIM)window.frame(0);else setFlaps(REST,REST);
+  document.body.dataset.ready=1;});
+</script>
+</body>
+</html>
