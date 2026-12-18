@@ -3,3 +3,4 @@ out/
 audio/*.wav
 audio/vo_kokoro/
 audio/vo/*.mp3
+audio/vo/*.wav

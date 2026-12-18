@@ -64,6 +64,35 @@ export function faceTex(kind) {
         eye(94, 92, 15, 26); eye(162, 92, 15, 26); shine(98, 82); shine(166, 82);
         g.beginPath(); g.ellipse(128, 170, 18, 24, 0, 0, Math.PI * 2); g.fill();
         break;
+      case 'stern': // the warden: heavy brows, flat mouth (the moustache sits on top)
+        eye(94, 106, 12, 15); eye(162, 106, 12, 15);
+        g.lineWidth = 14; g.beginPath(); g.moveTo(70, 80); g.lineTo(114, 96); g.moveTo(142, 96); g.lineTo(186, 80); g.stroke();
+        g.lineWidth = 9; g.beginPath(); g.moveTo(102, 196); g.lineTo(154, 196); g.stroke();
+        break;
+      case 'party': // the warden at the party
+        g.lineWidth = 11;
+        g.beginPath(); g.arc(94, 104, 16, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
+        g.beginPath(); g.arc(162, 104, 16, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
+        g.beginPath(); g.moveTo(86, 176); g.quadraticCurveTo(128, 230, 170, 176); g.closePath(); g.fill();
+        break;
+      case 'soot': { // after experiment #22: blackened face, white blinking eyes
+        g.fillStyle = 'rgba(20,16,14,0.88)';
+        for (const [x, y, r] of [[128, 120, 118], [60, 70, 50], [200, 190, 60], [80, 200, 46]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = '#fff';
+        g.beginPath(); g.ellipse(94, 104, 17, 15, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(162, 104, 17, 15, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = ink; g.beginPath(); g.arc(96, 106, 6, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(160, 106, 6, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#e9e1d6'; g.lineWidth = 8; g.beginPath(); g.moveTo(106, 178); g.lineTo(150, 178); g.stroke();
+        break;
+      }
+      case 'mk': case 'mkO': case 'mkgrin': { // monkey: close-set eyes, nostrils, mouth
+        eye(104, 92, 11, 14); eye(152, 92, 11, 14); shine(107, 86); shine(155, 86);
+        g.beginPath(); g.ellipse(118, 140, 5, 7, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(138, 140, 5, 7, 0, 0, Math.PI * 2); g.fill();
+        if (kind === 'mkO') { g.beginPath(); g.ellipse(128, 190, 26, 30, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.fillRect(108, 166, 40, 9); g.fillRect(108, 205, 40, 9); }
+        else if (kind === 'mkgrin') { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 222, 164, 178); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(98, 180, 60, 10); }
+        else { g.lineWidth = 8; g.beginPath(); g.moveTo(108, 186); g.quadraticCurveTo(128, 194, 148, 186); g.stroke(); }
+        break;
+      }
     }
   });
   return FACE[kind];
@@ -121,6 +150,17 @@ function torsoTex(kind, base, accent, extra = '') {
         for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(i * 52, 0); g.lineTo(i * 52 + 52, 0); g.lineTo(i * 52 + 26, 52); g.closePath(); g.fill(); }
         g.fillStyle = '#3a2412'; g.fillRect(0, 170, w, 30);
         g.fillStyle = '#f2c230'; g.fillRect(108, 166, 40, 38);
+        break;
+      }
+      case 'labcoat': { // white coat open over a red tee, pocket with pens, buttons
+        g.fillStyle = accent;
+        g.beginPath(); g.moveTo(86, 0); g.lineTo(170, 0); g.lineTo(150, 120); g.lineTo(106, 120); g.closePath(); g.fill();
+        g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 6;
+        g.beginPath(); g.moveTo(86, 0); g.lineTo(118, 132); g.lineTo(118, h); g.moveTo(170, 0); g.lineTo(138, 132); g.lineTo(138, h); g.stroke();
+        g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(118, 132, 20, h - 132);
+        g.fillStyle = '#b9c0c9'; [150, 190, 230].forEach((y) => { g.beginPath(); g.arc(150, y, 7, 0, Math.PI * 2); g.fill(); });
+        g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 4; g.strokeRect(176, 64, 54, 50);
+        g.fillStyle = '#2f6bff'; g.fillRect(186, 40, 9, 34); g.fillStyle = '#d7263d'; g.fillRect(202, 46, 9, 28); g.fillStyle = '#222'; g.fillRect(216, 42, 7, 32);
         break;
       }
       case 'sparkle': {
@@ -228,6 +268,148 @@ export function shades() {
   g.position.copy(g.userData.rest);
   return g;
 }
+export function wardenCap() {
+  const g = new THREE.Group();
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.7, 0.5, 24), plastic('#24304a', { rough: 0.7 }));
+  crown.position.y = 1.42;
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.715, 0.715, 0.14, 24), plastic('#111318', { rough: 0.5 }));
+  band.position.y = 1.24;
+  const visor = new THREE.Mesh(rbox(1.0, 0.07, 0.5, 0.03), plastic('#0c0d10', { rough: 0.25 }));
+  visor.position.set(0, 1.2, 0.72); visor.rotation.x = 0.22;
+  const badge = new THREE.Mesh(new THREE.CircleGeometry(0.11, 14), plastic('#d4af37', { rough: 0.3, metal: 0.8 }));
+  badge.position.set(0, 1.45, 0.745);
+  g.add(crown, band, visor, badge);
+  return g;
+}
+// Lab goggles: set k = 0 for pushed up on the forehead, 1 for over the eyes.
+export function goggles() {
+  const g = new THREE.Group();
+  const rub = plastic('#26303d', { rough: 0.5 });
+  const band = new THREE.Mesh(rbox(1.35, 0.17, 1.35, 0.32, 4), rub);
+  g.add(band);
+  const lensM = new THREE.MeshStandardMaterial({ color: '#a8dcff', roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.5 });
+  for (const sx of [-1, 1]) {
+    const fr = new THREE.Mesh(rbox(0.5, 0.38, 0.17, 0.1), rub); fr.position.set(sx * 0.27, 0, 0.67);
+    const lens = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.28), lensM); lens.position.set(sx * 0.27, 0, 0.758);
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.035), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.4, 2.4) }));
+    gl.position.set(sx * 0.27 + 0.08, 0.07, 0.762); gl.rotation.z = 0.5;
+    g.add(fr, lens, gl);
+  }
+  g.userData.lensM = lensM;
+  return g;
+}
+export function setGoggles(gg, k) {
+  gg.position.set(0, lerpN(1.14, 0.72, k), lerpN(-0.04, 0, k));
+  gg.rotation.x = lerpN(-0.42, 0, k);
+}
+const lerpN = (a, b, t) => a + (b - a) * t;
+export function binoculars() {
+  const g = new THREE.Group();
+  const m = plastic('#17191e', { rough: 0.45 });
+  const trim = plastic('#5b616b', { rough: 0.3, metal: 0.6 });
+  const glass = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.18, 0.32, 0.55) });
+  for (const sx of [-1, 1]) {
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.78, 16), m); barrel.rotation.x = Math.PI / 2; barrel.position.set(sx * 0.27, 0, 0.1);
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.265, 0.08, 16), trim); ring.rotation.x = Math.PI / 2; ring.position.set(sx * 0.27, 0, 0.47);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.2, 16), glass); lens.position.set(sx * 0.27, 0, 0.515);
+    const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.18, 12), m); eye.rotation.x = Math.PI / 2; eye.position.set(sx * 0.27, 0, -0.36);
+    g.add(barrel, ring, lens, eye);
+  }
+  const bridge = new THREE.Mesh(rbox(0.34, 0.16, 0.5, 0.05), m); bridge.position.set(0, 0.04, 0.05);
+  g.add(bridge);
+  return g;
+}
+export function clipboard() {
+  const g = new THREE.Group();
+  const board = new THREE.Mesh(rbox(0.95, 1.25, 0.06, 0.03), plastic('#8a5a2b', { rough: 0.7 }));
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 1.02), new THREE.MeshStandardMaterial({ map: canvasTexture(128, 160, (c, w, h) => {
+    c.fillStyle = '#f7f4ea'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#7aa0d8'; c.lineWidth = 2; for (let y = 30; y < h; y += 14) { c.beginPath(); c.moveTo(8, y); c.lineTo(w - 8, y); c.stroke(); }
+    c.strokeStyle = '#1b1b1b'; c.lineWidth = 3; for (let y = 30; y < h - 20; y += 28) { c.beginPath(); c.moveTo(14, y - 3); c.lineTo(14 + 40 + ((y * 7) % 50), y - 3); c.stroke(); }
+    c.strokeStyle = '#d7263d'; c.lineWidth = 4; c.beginPath(); c.moveTo(80, 120); c.lineTo(110, 150); c.moveTo(110, 120); c.lineTo(80, 150); c.stroke();
+  }), roughness: 0.8 }));
+  paper.position.set(0, -0.08, 0.035);
+  const clip = new THREE.Mesh(rbox(0.42, 0.14, 0.1, 0.03), plastic('#c9ced6', { rough: 0.25, metal: 0.8 })); clip.position.set(0, 0.56, 0.05);
+  g.add(board, paper, clip);
+  return g;
+}
+export function whistle() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.34, 12), plastic('#cfd5dd', { rough: 0.15, metal: 0.9 }));
+  body.rotation.x = Math.PI / 2;
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), plastic('#cfd5dd', { rough: 0.15, metal: 0.9 })); ball.position.set(0, -0.04, 0.12);
+  const cord = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.025, 6, 24), plastic('#d7263d', { rough: 0.6 })); cord.rotation.x = Math.PI / 2 - 0.25; cord.position.set(0, -0.42, -0.42);
+  g.add(body, ball, cord);
+  return g;
+}
+
+// ---------- monkeys (the roof thieves, later the DJ) ----------
+export function makeMonkey(o = {}) {
+  const opt = Object.assign({ fur: '#8b6d50', face: '#e3a38c', belly: '#bfa284', scale: 0.85, face0: 'mk' }, o);
+  const root = new THREE.Group(); const body = new THREE.Group(); root.add(body);
+  const furM = plastic(opt.fur, { rough: 0.85 }), faceM = plastic(opt.face, { rough: 0.6 });
+  const torso = new THREE.Mesh(rbox(1.18, 1.4, 0.98, 0.3, 3), furM); torso.position.y = 1.85; torso.rotation.x = 0.18;
+  const belly = new THREE.Mesh(rbox(0.78, 0.95, 0.1, 0.2, 3), plastic(opt.belly, { rough: 0.8 })); belly.position.set(0, 1.78, 0.5); belly.rotation.x = 0.18;
+  body.add(torso, belly);
+  const neck = new THREE.Group(); neck.position.set(0, 2.55, 0.22); body.add(neck);
+  const head = new THREE.Mesh(rbox(1.02, 0.94, 0.92, 0.34, 4), furM); head.position.y = 0.44;
+  const muzzle = new THREE.Mesh(rbox(0.8, 0.66, 0.3, 0.24, 3), faceM); muzzle.position.set(0, 0.36, 0.42);
+  const faceMat = new THREE.MeshStandardMaterial({ map: faceTex(opt.face0), transparent: true, alphaTest: 0.04, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.66), faceMat); face.position.set(0, 0.38, 0.575);
+  neck.add(head, muzzle, face);
+  for (const sx of [-1, 1]) { const ear = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), faceM); ear.position.set(sx * 0.56, 0.52, 0); ear.scale.set(0.6, 1, 1); neck.add(ear); }
+  const mkArm = (x) => {
+    const piv = new THREE.Group(); piv.position.set(x, 2.35, 0.1);
+    const a = new THREE.Mesh(rbox(0.36, 1.5, 0.36, 0.12, 2), furM); a.position.y = -0.7;
+    const hd = new THREE.Mesh(rbox(0.34, 0.26, 0.38, 0.1, 2), faceM); hd.position.y = -1.48;
+    piv.add(a, hd); body.add(piv); return piv;
+  };
+  const armL = mkArm(0.74), armR = mkArm(-0.74);
+  const mkLeg = (x) => {
+    const piv = new THREE.Group(); piv.position.set(x, 1.15, 0);
+    const l = new THREE.Mesh(rbox(0.44, 1.0, 0.44, 0.14, 2), furM); l.position.y = -0.5;
+    const ft = new THREE.Mesh(rbox(0.42, 0.18, 0.62, 0.07, 2), faceM); ft.position.set(0, -1.02, 0.12);
+    piv.add(l, ft); body.add(piv); return piv;
+  };
+  const legL = mkLeg(0.34), legR = mkLeg(-0.34);
+  const tailCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.25, -0.45), new THREE.Vector3(0, 0.9, -1.1), new THREE.Vector3(0, 1.3, -1.7), new THREE.Vector3(0, 2.1, -1.75), new THREE.Vector3(0, 2.4, -1.35)]);
+  const tail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 20, 0.09, 6), furM); body.add(tail);
+  const acc = { shades: shades() }; acc.shades.scale.setScalar(0.8); acc.shades.userData.rest = new THREE.Vector3(0, 0.56, 0.6); acc.shades.position.copy(acc.shades.userData.rest); acc.shades.visible = false; neck.add(acc.shades);
+  if (opt.headphones) { acc.headphones = headphones(); acc.headphones.scale.setScalar(0.8); acc.headphones.position.y = -0.08; neck.add(acc.headphones); }
+  root.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  face.castShadow = false;
+  root.scale.setScalar(opt.scale);
+  return { root, body, neck, head, face, faceMat, armL, armR, legL, legR, tail, acc, monkey: true,
+    setFace(kind) { if (faceMat.map !== faceTex(kind)) faceMat.map = faceTex(kind); } };
+}
+export function monkeyPose(m, mode, ph = 0) {
+  m.body.position.set(0, 0, 0); m.body.rotation.set(0, 0, 0);
+  for (const p of [m.armL, m.armR, m.legL, m.legR, m.neck]) p.rotation.set(0, 0, 0);
+  const s = Math.sin(ph);
+  if (mode === 'sit') {
+    m.legL.rotation.x = -1.3; m.legR.rotation.x = -1.3; m.body.position.y = -0.85;
+    m.armL.rotation.x = -0.5; m.armR.rotation.x = -0.5;
+  } else if (mode === 'run') { // knuckle-run on all fours
+    m.body.rotation.x = 0.95; m.body.position.y = -0.55 + 0.18 * Math.abs(s); m.body.position.z = 0.2;
+    m.neck.rotation.x = -0.85;
+    m.armL.rotation.x = -0.75 + 0.6 * s; m.armR.rotation.x = -0.75 - 0.6 * s;
+    m.legL.rotation.x = -0.6 - 0.5 * s; m.legR.rotation.x = -0.6 + 0.5 * s;
+  } else if (mode === 'hop') {
+    const k = Math.abs(Math.sin(ph));
+    m.body.position.y = 1.1 * k; m.armL.rotation.x = -2.6 * k; m.armR.rotation.x = -2.6 * k;
+    m.armL.rotation.z = 0.5; m.armR.rotation.z = -0.5; m.legL.rotation.x = -0.5 * k; m.legR.rotation.x = -0.5 * k;
+  } else if (mode === 'carry') { // upright, both arms up holding something overhead
+    m.armL.rotation.x = -2.85; m.armR.rotation.x = -2.85; m.armL.rotation.z = -0.2; m.armR.rotation.z = 0.2;
+    m.legL.rotation.x = 0.45 * s; m.legR.rotation.x = -0.45 * s; m.body.position.y = 0.12 * Math.abs(s);
+  } else if (mode === 'dj') {
+    m.armR.rotation.x = -2.7 + 0.35 * Math.cos(ph); m.armL.rotation.x = -1.2; m.armL.rotation.z = -0.3 + 0.1 * Math.sin(ph * 2);
+    m.neck.rotation.x = -0.2 * Math.cos(ph); m.body.position.y = 0.16 * Math.abs(Math.sin(ph / 2));
+  } else if (mode === 'eat') {
+    m.legL.rotation.x = -1.3; m.legR.rotation.x = -1.3; m.body.position.y = -0.85;
+    m.armR.rotation.x = -2.0 + 0.25 * Math.max(0, Math.sin(ph * 3)); m.armL.rotation.x = -1.4;
+  }
+}
+
 export function headphones() {
   const g = new THREE.Group();
   const m = plastic('#16161a', { rough: 0.35 });
@@ -250,6 +432,7 @@ export function makeCharacter(o = {}) {
     skin: '#e0ac7e', shirt: '#2c3e70', pants: '#22222a', shoes: '#f2f2f2', sleeves: 'shirt',
     torso: 'plain', accent: '#ffffff', extra: '', hat: null, face: 'smile', scale: 1,
     shorts: false, beard: false, torsoW: 2, shades: false, headband: false, headphones: false,
+    hair: null, coat: null, moustache: null,
   }, o);
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -279,6 +462,10 @@ export function makeCharacter(o = {}) {
     }
     const shoe = new THREE.Mesh(rbox(1.04, 0.36, 1.16, 0.08), shoeM); shoe.position.set(0, -1.82, 0.07);
     piv.add(shoe);
+    if (opt.coat) { // coat tails ride on the legs so they never clip
+      const tail = new THREE.Mesh(rbox(1.06, 1.05, 1.06, 0.06), plastic(opt.coat, { rough: 0.6 })); tail.position.y = -0.5;
+      piv.add(tail);
+    }
     body.add(piv);
     return piv;
   };
@@ -312,6 +499,22 @@ export function makeCharacter(o = {}) {
   neck.add(head, face);
 
   const acc = {};
+  if (opt.hair) {
+    const hm = plastic(opt.hair, { rough: 0.8 });
+    const top = new THREE.Mesh(rbox(1.33, 0.34, 1.33, 0.16), hm); top.position.y = 1.2;
+    const fr = new THREE.Mesh(rbox(1.33, 0.26, 0.24, 0.08), hm); fr.position.set(0, 1.06, 0.57); fr.rotation.z = 0.06;
+    const bk = new THREE.Mesh(rbox(1.33, 0.75, 0.26, 0.1), hm); bk.position.set(0, 0.86, -0.56);
+    const sdL = new THREE.Mesh(rbox(0.22, 0.5, 1.0, 0.06), hm); sdL.position.set(0.58, 0.98, -0.08);
+    const sdR = sdL.clone(); sdR.position.x = -0.58;
+    acc.hair = new THREE.Group(); acc.hair.add(top, fr, bk, sdL, sdR); neck.add(acc.hair);
+  }
+  if (opt.moustache) {
+    const mm = plastic(opt.moustache, { rough: 0.85 });
+    const mus = new THREE.Mesh(rbox(0.74, 0.2, 0.16, 0.07), mm); mus.position.set(0, 0.38, 0.66);
+    const tipL = new THREE.Mesh(rbox(0.2, 0.14, 0.14, 0.05), mm); tipL.position.set(0.41, 0.33, 0.64); tipL.rotation.z = -0.5;
+    const tipR = tipL.clone(); tipR.position.x = -0.41; tipR.rotation.z = 0.5;
+    neck.add(mus, tipL, tipR);
+  }
   if (opt.beard) {
     const fur = plastic('#f4f4f4', { rough: 0.95 });
     const beard = new THREE.Mesh(rbox(1.2, 0.95, 0.42, 0.18), fur); beard.position.set(0, 0.25, 0.52);
@@ -325,6 +528,7 @@ export function makeCharacter(o = {}) {
     else if (kind === 'party') h = partyHat(opt.hat2 || '#ff3d8b', opt.hat3 || '#ffd23f');
     else if (kind === 'elf') h = elfHat();
     else if (kind === 'antlers') h = antlers();
+    else if (kind === 'cap') h = wardenCap();
     if (h) {
       h.traverse((m) => { if (m.userData && m.userData.skinEar) m.material = skinM; });
       neck.add(h);

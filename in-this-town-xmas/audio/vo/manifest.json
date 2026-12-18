@@ -1,15 +1,77 @@
 {
- "voice": "Chris (vidIQ voiceover, id iP95p4xoKVk53GoZ742B)",
+ "voice": "Liam (vidIQ voiceover, id TX3LPaxmHKxFdv7VOQHJ)",
+ "job": "job_fcff1e23-8b87-422c-aeb6-5a74a94b3a70",
+ "full": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/5dc2ee0d-07f2-4157-af51-df8049d6c6e8.mp3",
  "lines": {
-  "l1": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/56e1841f-a6ad-4568-a25f-9c8aaa69da1c.mp3",
-  "l2": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/112bf83b-29d9-4099-9a5f-35d77798dbce.mp3",
-  "l3": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/92135c74-562b-4503-9173-968c57935618.mp3",
-  "l4": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/571dedfe-f7a9-4354-895a-30e20ef4070e.mp3",
-  "l5": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/6e8d69d4-79b4-48c5-a7f5-1c034ba1adcf.mp3",
-  "l6": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/0b4b18d5-454c-4a8b-982b-e47d125a22f4.mp3",
-  "l7": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/bacae500-5944-485d-827b-fc7c9d86c68a.mp3",
-  "l8": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/6047227d-7883-47a7-ac15-34c6eebd9760.mp3",
-  "l9": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/4bdf17ce-eb99-401c-849b-4366a5bc0dda.mp3",
-  "l10": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/16349bb2-71a7-4bcd-a4f5-57293ae47f04.mp3"
+  "l1": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/abd2a1d0-30f0-4c7e-988b-ba811cbd57a7.mp3",
+   "dur": 2.847347,
+   "say": "In this town, everybody goes out partying."
+  },
+  "l2": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/302413f7-9227-4acc-8637-d698163d88e9.mp3",
+   "dur": 2.194286,
+   "say": "[sighs] Except me."
+  },
+  "l3": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/3c963fbc-2f5b-4cf4-962d-5b519603abcd.mp3",
+   "dur": 2.847347,
+   "say": "[excited] So I did what any science student would do."
+  },
+  "e1": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/2c7f4f9b-41ba-4613-979d-3f2f8ee90627.mp3",
+   "dur": 2.76898,
+   "say": "[excited] Experiment one: a party in my room!"
+  },
+  "r1": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/da27076c-67d0-46ee-b7e5-e45272aa0ce8.mp3",
+   "dur": 2.507755,
+   "say": "Result… [sad] the warden."
+  },
+  "e2": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/3f6896be-0c6a-48c3-ae9f-1e30acaed900.mp3",
+   "dur": 2.194286,
+   "say": "[excited] Experiment two: the roof!"
+  },
+  "r2": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/146530b2-290b-47a9-ba18-6a440d712ba2.mp3",
+   "dur": 2.76898,
+   "say": "Result… [sighs] the monkeys."
+  },
+  "e3": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/9a21af0e-1681-49df-a542-ae2e2bd04b70.mp3",
+   "dur": 2.76898,
+   "say": "[curious] Experiment three: wait for snow."
+  },
+  "r3": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/9664afd5-820f-4ac8-a5ad-870b3940c81d.mp3",
+   "dur": 3.082449,
+   "say": "Result… [laughs] it never snows here."
+  },
+  "m1": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/81750685-610e-403c-8e61-d45433176cb4.mp3",
+   "dur": 2.35102,
+   "say": "Experiments four to twenty-two…"
+  },
+  "m2": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/d18faf92-a73a-4ff0-aa43-351e347b0d8e.mp3",
+   "dur": 2.037551,
+   "say": "[sighs] Don't ask."
+  },
+  "f1": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/6e7c20ac-6aa1-479b-81e9-0b2028543e4a.mp3",
+   "dur": 3.082449,
+   "say": "[whispers] Experiment twenty-three. Final attempt."
+  },
+  "c1": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/e319fb1c-29f9-4dd9-875b-e216671f4b06.mp3",
+   "dur": 4.675918,
+   "say": "[excited] Conclusion: in this town, everybody goes out partying… even me!"
+  },
+  "h1": {
+   "url": "https://assets.vidiq.com/voiceovers/5646274e-589e-4c33-88c9-efbd781fda37/81b2654e-b6b1-4a61-9fd7-1b90da77c815.mp3",
+   "dur": 2.847347,
+   "say": "[excited] Huss, huss, huss! Huss, huss, huss!"
+  }
  }
 }

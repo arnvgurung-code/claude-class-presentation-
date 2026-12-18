@@ -16,7 +16,7 @@ cfg = sherpa_onnx.OfflineTtsConfig(
         kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
             model=f"{M}/model.onnx", voices=f"{M}/voices.bin", tokens=f"{M}/tokens.txt",
             data_dir=f"{M}/espeak-ng-data", dict_dir=f"{M}/dict",
-            lexicon=f"{M}/lexicon-us-en.txt,{M}/lexicon-zh.txt"),
+            lexicon=",".join([os.path.join(ROOT, "audio", "lexicon_extra.txt"), f"{M}/lexicon-us-en.txt", f"{M}/lexicon-zh.txt"])),
         num_threads=2),
     max_num_sentences=1)
 tts = sherpa_onnx.OfflineTts(cfg)
