@@ -1,0 +1,177 @@
+{
+ "fps": 30,
+ "bpm": 124,
+ "dropTime": 18.75,
+ "duration": 29.395,
+ "dribblePeriod": 0.6,
+ "hussTimes": [
+  4.45,
+  5.05,
+  5.65
+ ],
+ "extraPuffs": [
+  3.25,
+  3.85,
+  6.25,
+  6.85,
+  15.62
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "start": 0.05,
+   "end": 2.8,
+   "say": "In this town, everybody goes out partying.",
+   "cap": "in this town, everybody goes out partying\u2026",
+   "hl": [
+    "town,",
+    "partying\u2026"
+   ],
+   "y": 430,
+   "slot": 2.55
+  },
+  {
+   "id": "l2",
+   "start": 2.85,
+   "end": 4.15,
+   "say": "Except me.",
+   "cap": "\u2026except me.",
+   "hl": [
+    "\u2026except",
+    "me."
+   ],
+   "y": 430,
+   "slot": 0.8
+  },
+  {
+   "id": "l3",
+   "start": 4.3,
+   "end": 6.18,
+   "say": "Huss. Huss. Huss.",
+   "cap": "huss. huss. huss.",
+   "words": [
+    4.4,
+    5.0,
+    5.6
+   ],
+   "y": 430,
+   "slot": 1.7
+  },
+  {
+   "id": "l4",
+   "start": 6.35,
+   "end": 8.18,
+   "say": "My friends? Partying.",
+   "cap": "my friends? partying.",
+   "hl": [
+    "partying."
+   ],
+   "y": 430,
+   "slot": 1.75
+  },
+  {
+   "id": "l5",
+   "start": 8.35,
+   "end": 10.18,
+   "say": "The elves? Partying.",
+   "cap": "the elves? partying.",
+   "hl": [
+    "partying."
+   ],
+   "y": 430,
+   "slot": 1.7
+  },
+  {
+   "id": "l6",
+   "start": 10.5,
+   "end": 12.55,
+   "say": "Even my snowman.",
+   "cap": "even my snowman.",
+   "hl": [
+    "snowman."
+   ],
+   "y": 430,
+   "slot": 1.15
+  },
+  {
+   "id": "l7",
+   "start": 12.9,
+   "end": 14.75,
+   "say": "Even Santa.",
+   "cap": "even santa.",
+   "hl": [
+    "santa."
+   ],
+   "y": 430,
+   "slot": 0.95
+  },
+  {
+   "id": "l8",
+   "start": 15.55,
+   "end": 16.6,
+   "say": "[whispers] huss.",
+   "cap": "\u2026huss.",
+   "y": 430,
+   "small": true,
+   "slot": 0.85
+  },
+  {
+   "id": "l9",
+   "start": 16.7,
+   "end": 18.35,
+   "say": "Fine. One party.",
+   "cap": "fine. one party.",
+   "hl": [
+    "one",
+    "party."
+   ],
+   "y": 430,
+   "slot": 1.6
+  },
+  {
+   "id": "l10",
+   "start": 19.9,
+   "end": 23.5,
+   "say": "In this town, everybody goes out partying. Even me.",
+   "cap": "in this town, everybody goes out partying\u2026 even me.",
+   "hl": [
+    "even",
+    "me."
+   ],
+   "y": 1270,
+   "slot": 3.45
+  },
+  {
+   "id": "c3",
+   "start": 24.053,
+   "end": 24.517,
+   "cap": "3",
+   "hl": [],
+   "y": 520,
+   "size": 260
+  },
+  {
+   "id": "c2",
+   "start": 24.537,
+   "end": 25.001,
+   "cap": "2",
+   "hl": [],
+   "y": 520,
+   "size": 260
+  },
+  {
+   "id": "c1",
+   "start": 25.021,
+   "end": 25.494,
+   "cap": "1",
+   "hl": [
+    "1"
+   ],
+   "y": 520,
+   "size": 260
+  }
+ ],
+ "buildTime": 23.589,
+ "revealTime": 25.524,
+ "ctaTime": 26.492
+}
