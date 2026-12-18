@@ -92,7 +92,7 @@ R = round(b['silence'] + 0.24, 3)
 b['reveal'] = R
 b['success'] = round(R + 0.42, 3)
 b['club'] = round(R + 1.20, 3)
-t = put('c1', R + 0.62, y=500)
+t = put('c1', R + 0.62, y=450, size=80)
 b['cta'] = round(t - 0.30, 3)
 b['loop'] = round(b['cta'] + 2.95, 3)
 DUR = round(b['loop'] + 0.50, 3)
