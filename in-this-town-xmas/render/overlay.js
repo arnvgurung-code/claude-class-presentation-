@@ -279,43 +279,102 @@ export function drawCard(ctx, card, t) {
 // Progress HUD: 23 boxes. Grey = still to try, white = trying it now, red = failed,
 // green = it worked. It loses power with the town and comes back with the sign.
 export function drawHud(ctx, t, TL) {
-  const B = TL.beats, M = TL.montage;
+  // the case file: how many are missing, then the clues, then FOUND
+  const B = TL.beats;
   const S = Object.fromEntries(TL.lines.map((l) => [l.id, l]));
-  if (t < B.title + 0.2 || t >= B.loop) return;
+  if (t < B.bed + 0.25 || t >= B.loop) return;
   if (t >= B.cut0 + 0.25 && t < B.success) return;
   if (t >= B.success + 1.2) return;
-  const fails = { 1: B.fail1, 2: B.fail2, 3: B.fail3 };
-  M.forEach((c) => (fails[c.n] = c.t0 + Math.min(0.05, (c.t1 - c.t0) * 0.5)));
-  let cur = 0;
-  if (t >= S.e1.start) cur = 1; if (t >= S.e2.start) cur = 2; if (t >= S.e3.start) cur = 3;
-  for (const c of M) if (t >= c.t0) cur = c.n;
-  if (t >= S.f1.start) cur = 23;
-  const won = t >= B.success;
-  const nFail = Object.values(fails).filter((ft) => t >= ft).length;
-  const a = seg(t, B.title + 0.2, B.title + 0.45) * (1 - seg(t, B.success + 1.0, B.success + 1.2)) * (t >= B.cut0 ? (t < B.cut0 + 0.25 ? (Math.floor(t * 30) % 2 ? 0.3 : 1) : 1) : 1);
+  const found = t >= B.success;
+  const a = seg(t, B.bed + 0.25, B.bed + 0.45) * (1 - seg(t, B.success + 1.0, B.success + 1.2)) * (t >= B.cut0 && t < B.cut0 + 0.25 ? (Math.floor(t * 30) % 2 ? 0.3 : 1) : 1);
+  let n = 1, pop = Math.exp(-Math.max(0, t - B.missing1) * 9) * (t >= B.missing1 ? 1 : 0);
+  if (t >= B.corridor) { const u = seg(t, B.corridor + 0.35, B.corridor + 1.15); n = Math.round(1 + 46 * u * u); pop = u > 0 && u < 1 ? 0.35 : 0; }
+  if (t >= B.missing2) { n = 48; pop = Math.exp(-(t - B.missing2) * 9); }
   ctx.save();
   ctx.globalAlpha = a;
-  const x0 = 64, y0 = 268, bw = 26, gap = 4.6;
-  // label
-  ctx.font = '900 36px "InterX"'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-  ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(0,0,0,0.85)';
-  const lab = `EXPERIMENT ${String(Math.max(1, cur)).padStart(2, '0')}/23`;
-  ctx.strokeText(lab, x0, y0 - 18); ctx.fillStyle = won ? '#3ee27a' : '#ffffff'; ctx.fillText(lab, x0, y0 - 18);
-  const lw = ctx.measureText(lab).width;
-  const ft = won ? 'IT WORKED' : `FAILS: ${nFail}`;
-  ctx.font = '900 30px "InterX"';
-  ctx.strokeText(ft, x0 + lw + 22, y0 - 18); ctx.fillStyle = won ? '#3ee27a' : '#ff4458'; ctx.fillText(ft, x0 + lw + 22, y0 - 18);
-  for (let n = 1; n <= 23; n++) {
-    const x = x0 + (n - 1) * (bw + gap), y = y0;
-    let col = 'rgba(255,255,255,0.22)', pop = 0, k = 1;
-    if (n === 23 && won) { col = '#3ee27a'; pop = Math.exp(-(t - B.success) * 7); }
-    else if (fails[n] !== undefined && t >= fails[n]) { col = '#ff2e44'; pop = Math.exp(-(t - fails[n]) * 12); }
-    else if (n === cur) { col = '#ffffff'; k = 0.75 + 0.25 * Math.sin(t * 14); }
-    const sz = bw * (1 + 0.7 * pop);
-    ctx.globalAlpha = a * k;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(ctx, x + bw / 2 - sz / 2 - 2, y - 2 + bw / 2 - sz / 2, sz + 4, sz + 4, 7); ctx.fill();
-    ctx.fillStyle = col; roundRect(ctx, x + bw / 2 - sz / 2, y + bw / 2 - sz / 2, sz, sz, 6); ctx.fill();
-    if (n === 23 && !won && cur === 23) { ctx.lineWidth = 3; ctx.strokeStyle = '#ffd23f'; roundRect(ctx, x - 3, y - 3, bw + 6, bw + 6, 8); ctx.stroke(); }
+  ctx.font = '900 40px "InterX"'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+  const x0 = 64, y0 = 250;
+  // quest log panel
+  ctx.save(); ctx.globalAlpha = a * 0.9; ctx.fillStyle = 'rgba(8,16,48,0.62)'; roundRect(ctx, x0 - 22, y0 - 92, 500, t >= B.case + 0.4 ? 172 : 124, 14); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = found ? '#3ee27a' : '#6fd3ff'; roundRect(ctx, x0 - 22, y0 - 92, 500, t >= B.case + 0.4 ? 172 : 124, 14); ctx.stroke();
+  ctx.font = '900 24px "InterX"'; ctx.fillStyle = found ? '#3ee27a' : '#6fd3ff'; ctx.fillText(found ? 'QUEST COMPLETE' : 'QUEST: FIND THE MISSING', x0, y0 - 56); ctx.restore();
+  ctx.font = '900 40px "InterX"'; ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+  const lab = found ? 'FOUND: 48/48' : 'MISSING: ';
+  ctx.strokeText(lab, x0, y0); ctx.fillStyle = found ? '#3ee27a' : '#ffffff'; ctx.fillText(lab, x0, y0);
+  if (!found) {
+    const lw = ctx.measureText(lab).width, s = 1 + 0.6 * pop;
+    ctx.save(); ctx.translate(x0 + lw, y0); ctx.scale(s, s);
+    ctx.strokeText(String(n), 0, 0); ctx.fillStyle = '#ff3b50'; ctx.fillText(String(n), 0, 0); ctx.restore();
+  }
+  // clues 1/3, 2/3, 3/3
+  if (t >= B.case + 0.4) {
+    const ct = [S.clue1.start + 0.45, S.clue2.start + 0.45, S.clue3.start + 0.45];
+    const got = ct.filter((c) => t >= c).length;
+    ctx.globalAlpha = a * seg(t, B.case + 0.4, B.case + 0.6);
+    ctx.font = '900 32px "InterX"';
+    const l2 = `CLUES ${found ? 3 : got}/3`;
+    ctx.strokeText(l2, x0, y0 + 52); ctx.fillStyle = '#ffd23f'; ctx.fillText(l2, x0, y0 + 52);
+    const bx = x0 + ctx.measureText('CLUES 0/3').width + 22;
+    ct.forEach((c, i) => {
+      const on = found || t >= c, p = on && !found ? Math.exp(-(t - c) * 10) : found ? Math.exp(-(t - B.success) * 7) : 0;
+      const sz = 30 * (1 + 0.7 * p), x = bx + i * 42 + 15, y = y0 + 41;
+      ctx.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(ctx, x - sz / 2 - 2, y - sz / 2 - 2, sz + 4, sz + 4, 7); ctx.fill();
+      ctx.fillStyle = found ? '#3ee27a' : on ? '#ffd23f' : 'rgba(255,255,255,0.22)'; roundRect(ctx, x - sz / 2, y - sz / 2, sz, sz, 6); ctx.fill();
+    });
+  }
+  ctx.restore();
+}
+
+// ---------- the superpower layer: isekai status windows and power vision ----------
+// A game-style status window: opens with a snap, holds, closes.
+export function drawStatus(ctx, t, t0, t1, head, body, sub, { y = 1180, color = '#6fd3ff', w = 820 } = {}) {
+  if (t < t0 || t >= t1) return;
+  const o = easeOutBack(seg(t, t0, t0 + 0.16)), c = 1 - seg(t, t1 - 0.12, t1);
+  const k = Math.min(o, c);
+  if (k <= 0.01) return;
+  const h = sub ? 330 : 270, x = (W - w) / 2;
+  ctx.save();
+  ctx.translate(W / 2, y); ctx.scale(1, k); ctx.translate(-W / 2, -y);
+  ctx.globalAlpha = Math.min(1, k * 1.4);
+  ctx.shadowColor = color; ctx.shadowBlur = 40;
+  ctx.fillStyle = 'rgba(8,16,48,0.82)'; roundRect(ctx, x, y - h / 2, w, h, 18); ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = color; roundRect(ctx, x, y - h / 2, w, h, 18); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = color; ctx.globalAlpha *= 0.22; ctx.fillRect(x + 5, y - h / 2 + 5, w - 10, 64); ctx.globalAlpha = Math.min(1, k * 1.4);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 34px "InterX"'; ctx.fillStyle = color; ctx.fillText(`\u25C6 ${head} \u25C6`, W / 2, y - h / 2 + 38);
+  ctx.font = '96px "Lilita One"'; ctx.fillStyle = '#ffffff'; ctx.shadowColor = color; ctx.shadowBlur = 24;
+  ctx.fillText(body, W / 2, y + (sub ? -6 : 22));
+  ctx.shadowBlur = 0;
+  if (sub) { ctx.font = '800 32px "InterX"'; ctx.fillStyle = 'rgba(220,240,255,0.9)'; ctx.fillText(sub, W / 2, y + h / 2 - 48); }
+  ctx.restore();
+}
+// Power vision: glowing edges, scanlines, rising sparks; a shock ring on every clue.
+export function drawPowerVision(ctx, t, k, rings = []) {
+  if (k <= 0) return;
+  ctx.save();
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.62);
+  g.addColorStop(0, 'rgba(60,200,255,0)'); g.addColorStop(0.7, `rgba(70,170,255,${0.3 * k})`); g.addColorStop(1, `rgba(150,80,255,${0.62 * k})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(140,225,255,${0.045 * k})`;
+  const off = (t * 120) % 8;
+  for (let y = off; y < H; y += 8) ctx.fillRect(0, y, W, 2);
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 46; i++) {
+    const s = (i * 0.618) % 1, sp = 0.18 + ((i * 0.37) % 1) * 0.3;
+    const u = (t * sp + s) % 1;
+    const x = ((i * 0.7548) % 1) * W + 30 * Math.sin(t * 2 + i);
+    const y = H * (1 - u);
+    const edge = Math.min(1, Math.abs(x - W / 2) / (W * 0.3));
+    ctx.fillStyle = `rgba(120,220,255,${0.7 * k * edge * Math.sin(Math.PI * u)})`;
+    ctx.beginPath(); ctx.arc(x, y, 3 + (i % 3) * 1.5, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const r0 of rings) {
+    const d = t - r0; if (d < 0 || d > 0.5) continue;
+    const r = 80 + d * 2600, a = (1 - d / 0.5) * k;
+    ctx.lineWidth = 18 * (1 - d / 0.5) + 2; ctx.strokeStyle = `rgba(130,230,255,${0.7 * a})`;
+    ctx.beginPath(); ctx.arc(W / 2, H * 0.55, r, 0, Math.PI * 2); ctx.stroke();
   }
   ctx.restore();
 }

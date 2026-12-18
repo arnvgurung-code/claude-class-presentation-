@@ -1,0 +1,104 @@
+[
+ {
+  "id": "hk1",
+  "say": "In this town, every year on the twenty-third of December...",
+  "cap": "in this town, every year on 23 december…",
+  "hl": [
+   "town,",
+   "23"
+  ]
+ },
+ {
+  "id": "hk2",
+  "say": "[whispers] people disappear.",
+  "cap": "…people disappear.",
+  "hl": [
+   "disappear."
+  ]
+ },
+ {
+  "id": "gone1",
+  "say": "[nervous] First, my roommate. Gone.",
+  "cap": "first, my roommate. gone.",
+  "hl": [
+   "gone."
+  ]
+ },
+ {
+  "id": "gone2",
+  "say": "Then... my whole floor.",
+  "cap": "then… my whole floor.",
+  "hl": [
+   "floor."
+  ]
+ },
+ {
+  "id": "gone3",
+  "say": "[sighs] Then even the warden.",
+  "cap": "then even the warden.",
+  "hl": [
+   "warden."
+  ]
+ },
+ {
+  "id": "inv",
+  "say": "[determined] So I unlocked my power.",
+  "cap": "so i unlocked my power.",
+  "hl": [
+   "power."
+  ]
+ },
+ {
+  "id": "clue1",
+  "say": "Clue one: a wristband. On the roof.",
+  "cap": "clue #1: a wristband. on the roof.",
+  "hl": [
+   "#1:",
+   "wristband."
+  ]
+ },
+ {
+  "id": "clue2",
+  "say": "Clue two: [laughs] the monkeys had party hats.",
+  "cap": "clue #2: the monkeys had party hats.",
+  "hl": [
+   "#2:",
+   "party",
+   "hats."
+  ]
+ },
+ {
+  "id": "clue3",
+  "say": "Clue three... bass. Coming from the hills.",
+  "cap": "clue #3… bass. coming from the hills.",
+  "hl": [
+   "#3…",
+   "bass."
+  ]
+ },
+ {
+  "id": "follow",
+  "say": "[whispers] I followed it.",
+  "cap": "i followed it.",
+  "hl": [
+   "followed"
+  ]
+ },
+ {
+  "id": "found",
+  "say": "[excited] They weren't missing... they just bought early bird!",
+  "cap": "they weren't missing… they just bought early bird!",
+  "hl": [
+   "early",
+   "bird!"
+  ]
+ },
+ {
+  "id": "cta",
+  "say": "Christmas party. December twenty-third. [whispers] Don't be the one who stays behind.",
+  "cap": "don't be the one who stays behind.",
+  "hl": [
+   "behind."
+  ]
+ }
+]

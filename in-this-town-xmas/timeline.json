@@ -1,342 +1,205 @@
 {
  "fps": 30,
  "bpm": 128,
- "duration": 42.343,
+ "duration": 37.048,
  "tempo": 1.07,
  "beats": {
-  "title": 6.838,
-  "grid": 6.838,
-  "room": 7.258,
-  "scratch1": 9.759,
-  "door": 10.709,
-  "fail1": 11.936,
-  "roof": 12.256,
-  "scratch2": 14.22,
-  "monkeys": 14.77,
-  "fail2": 16.641,
-  "road": 16.961,
-  "leaf": 19.812,
-  "fail3": 22.176,
-  "montage0": 23.386,
-  "huss": 24.553,
-  "boom": 26.653,
-  "soot": 26.653,
-  "final": 28.87,
-  "cut0": 31.644,
-  "cut1": 32.644,
+  "hookEnd": 3.813,
+  "disappear": 4.53,
+  "bed": 5.336,
+  "missing1": 6.764,
+  "corridor": 7.244,
+  "chair": 8.84,
+  "missing2": 10.248,
+  "case": 10.698,
+  "grid": 12.775,
+  "casefile": 12.775,
+  "roof": 13.075,
+  "band": 14.125,
+  "monkeys": 15.955,
+  "road": 18.821,
+  "bass": 19.571,
+  "follow": 21.957,
+  "cut0": 23.427,
+  "cut1": 24.427,
   "count": [
-   32.744,
-   33.213,
-   33.681
+   24.527,
+   24.996,
+   25.465
   ],
-  "silence": 34.15,
-  "reveal": 34.39,
-  "success": 34.81,
-  "club": 35.59,
-  "cta": 38.893,
-  "loop": 41.843
+  "silence": 25.934,
+  "reveal": 26.174,
+  "success": 26.594,
+  "club": 27.374,
+  "cta": 30.798,
+  "loop": 36.548
  },
- "montage": [
-  {
-   "n": 4,
-   "label": "party in the library",
-   "result": "shhh.",
-   "t0": 23.386,
-   "t1": 23.553
-  },
-  {
-   "n": 5,
-   "label": "silent disco",
-   "result": "too silent.",
-   "t0": 23.553,
-   "t1": 23.719
-  },
-  {
-   "n": 6,
-   "label": "9 pm party",
-   "result": "curfew.",
-   "t0": 23.719,
-   "t1": 23.886
-  },
-  {
-   "n": 7,
-   "label": "karaoke night",
-   "result": "warden again.",
-   "t0": 23.886,
-   "t1": 24.053
-  },
-  {
-   "n": 8,
-   "label": "mess party",
-   "result": "dal ran out.",
-   "t0": 24.053,
-   "t1": 24.219
-  },
-  {
-   "n": 9,
-   "label": "the roof, again",
-   "result": "monkeys, again.",
-   "t0": 24.219,
-   "t1": 24.386
-  },
-  {
-   "n": 10,
-   "label": "bonfire",
-   "result": "the wind won.",
-   "t0": 24.386,
-   "t1": 24.553
-  },
-  {
-   "n": 11,
-   "label": "huss huss huss",
-   "result": "no.",
-   "t0": 24.553,
-   "t1": 25.353
-  },
-  {
-   "n": 12,
-   "label": "invited everyone",
-   "result": "1 came. it was me.",
-   "t0": 25.353,
-   "t1": 25.453
-  },
-  {
-   "n": 13,
-   "label": "party on the bus",
-   "result": "missed the bus.",
-   "t0": 25.453,
-   "t1": 25.553
-  },
-  {
-   "n": 14,
-   "label": "zoom party",
-   "result": "you're on mute.",
-   "t0": 25.553,
-   "t1": 25.653
-  },
-  {
-   "n": 15,
-   "label": "asked santa",
-   "result": "left on read.",
-   "t0": 25.653,
-   "t1": 25.753
-  },
-  {
-   "n": 16,
-   "label": "party before exams",
-   "result": "exams won.",
-   "t0": 25.753,
-   "t1": 25.853
-  },
-  {
-   "n": 17,
-   "label": "dance-off with the warden",
-   "result": "warden won.",
-   "t0": 25.853,
-   "t1": 25.953
-  },
-  {
-   "n": 18,
-   "label": "maggi party",
-   "result": "the monkeys ate it.",
-   "t0": 25.953,
-   "t1": 26.053
-  },
-  {
-   "n": 19,
-   "label": "fake snow",
-   "result": "it was flour.",
-   "t0": 26.053,
-   "t1": 26.153
-  },
-  {
-   "n": 20,
-   "label": "party playlist",
-   "result": "aux got stolen.",
-   "t0": 26.153,
-   "t1": 26.253
-  },
-  {
-   "n": 21,
-   "label": "said “i don't party”",
-   "result": "they believed me.",
-   "t0": 26.253,
-   "t1": 26.353
-  },
-  {
-   "n": 22,
-   "label": "chemistry party",
-   "result": "BOOM",
-   "t0": 26.353,
-   "t1": 26.653
-  }
- ],
+ "montage": [],
  "lines": [
   {
-   "id": "l1",
+   "id": "hk1",
    "start": 0.08,
-   "dur": 2.474,
-   "end": 2.804,
-   "say": "In this town, everybody goes out partying.",
-   "cap": "in this town, everybody goes out partying…",
+   "dur": 3.613,
+   "end": 3.943,
+   "say": "In this town, every year on the twenty-third of December...",
+   "cap": "in this town, every year on 23 december…",
    "hl": [
     "town,",
-    "partying…"
+    "23"
    ],
    "y": 430
   },
   {
-   "id": "l2",
-   "start": 2.694,
-   "dur": 1.864,
-   "end": 4.808,
-   "say": "[sighs] Except me.",
-   "cap": "…except me.",
+   "id": "hk2",
+   "start": 3.813,
+   "dur": 1.303,
+   "end": 5.366,
+   "say": "[whispers] people disappear.",
+   "cap": "…people disappear.",
    "hl": [
-    "me."
+    "disappear."
    ],
    "y": 430
   },
   {
-   "id": "l3",
-   "start": 4.678,
-   "dur": 2.1,
-   "end": 7.028,
-   "say": "[excited] So I did what any student would do.",
-   "cap": "so i did what any student would do.",
+   "id": "gone1",
+   "start": 5.336,
+   "dur": 1.728,
+   "end": 7.314,
+   "say": "[nervous] First, my roommate. Gone.",
+   "cap": "first, my roommate. gone.",
    "hl": [
-    "student"
+    "gone."
    ],
    "y": 430
   },
   {
-   "id": "e1",
-   "start": 7.258,
-   "dur": 2.401,
-   "end": 9.909,
-   "say": "[excited] Experiment one: a party in my room!",
-   "cap": "experiment #1: a party in my room!",
+   "id": "gone2",
+   "start": 7.244,
+   "dur": 1.476,
+   "end": 8.97,
+   "say": "Then... my whole floor.",
+   "cap": "then… my whole floor.",
    "hl": [
-    "#1:"
+    "floor."
    ],
    "y": 430
   },
   {
-   "id": "r1",
-   "start": 9.759,
-   "dur": 2.157,
-   "end": 12.166,
-   "say": "Result… [sad] the warden.",
-   "cap": "result… the warden.",
+   "id": "gone3",
+   "start": 8.84,
+   "dur": 1.658,
+   "end": 10.748,
+   "say": "[sighs] Then even the warden.",
+   "cap": "then even the warden.",
    "hl": [
     "warden."
    ],
    "y": 430
   },
   {
-   "id": "e2",
-   "start": 12.256,
-   "dur": 1.864,
-   "end": 14.37,
-   "say": "[excited] Experiment two: the roof!",
-   "cap": "experiment #2: the roof!",
+   "id": "inv",
+   "start": 10.698,
+   "dur": 2.037,
+   "end": 12.985,
+   "say": "[determined] So I unlocked my power.",
+   "cap": "so i unlocked my power.",
    "hl": [
-    "#2:"
+    "power."
    ],
    "y": 430
   },
   {
-   "id": "r2",
-   "start": 14.22,
-   "dur": 2.401,
-   "end": 16.871,
-   "say": "Result… [sighs] the monkeys.",
-   "cap": "result… the monkeys.",
+   "id": "clue1",
+   "start": 13.075,
+   "dur": 2.72,
+   "end": 16.045,
+   "say": "Clue one: a wristband. On the roof.",
+   "cap": "clue #1: a wristband. on the roof.",
    "hl": [
-    "monkeys."
+    "#1:",
+    "wristband."
    ],
    "y": 430
   },
   {
-   "id": "e3",
-   "start": 16.961,
-   "dur": 2.401,
-   "end": 19.612,
-   "say": "[curious] Experiment three: wait for snow.",
-   "cap": "experiment #3: wait for snow.",
+   "id": "clue2",
+   "start": 15.955,
+   "dur": 2.706,
+   "end": 18.911,
+   "say": "Clue two: [laughs] the monkeys had party hats.",
+   "cap": "clue #2: the monkeys had party hats.",
    "hl": [
-    "#3:",
-    "snow."
+    "#2:",
+    "party",
+    "hats."
    ],
    "y": 430
   },
   {
-   "id": "r3",
-   "start": 19.462,
-   "dur": 2.694,
-   "end": 22.406,
-   "say": "Result… [laughs] it never snows here.",
-   "cap": "result… it never snows here.",
+   "id": "clue3",
+   "start": 18.821,
+   "dur": 2.996,
+   "end": 22.067,
+   "say": "Clue three... bass. Coming from the hills.",
+   "cap": "clue #3… bass. coming from the hills.",
    "hl": [
-    "never"
+    "#3…",
+    "bass."
    ],
    "y": 430
   },
   {
-   "id": "m1",
-   "start": 22.506,
-   "dur": 2.01,
-   "end": 24.766,
-   "say": "Experiments four to twenty-two…",
-   "cap": "experiments #4 to #22…",
+   "id": "follow",
+   "start": 21.957,
+   "dur": 1.17,
+   "end": 23.377,
+   "say": "[whispers] I followed it.",
+   "cap": "i followed it.",
    "hl": [
-    "#4",
-    "#22…"
+    "followed"
    ],
    "y": 430
   },
   {
-   "id": "m2",
-   "start": 26.953,
-   "dur": 1.717,
-   "end": 28.92,
-   "say": "[sighs] Don't ask.",
-   "cap": "don't ask.",
+   "id": "found",
+   "start": 27.474,
+   "dur": 3.144,
+   "end": 30.868,
+   "say": "[excited] They weren't missing... they just bought early bird!",
+   "cap": "they weren't missing… they just bought early bird!",
    "hl": [
-    "ask."
+    "early",
+    "bird!"
    ],
    "y": 430
   },
   {
-   "id": "f1",
-   "start": 28.87,
-   "dur": 2.694,
-   "end": 31.814,
-   "say": "[whispers] Experiment twenty-three. Final attempt.",
-   "cap": "experiment #23. final attempt.",
+   "id": "cta",
+   "start": 30.798,
+   "dur": 5.05,
+   "end": 36.098,
+   "say": "Christmas party. December twenty-third. [whispers] Don't be the one who stays behind.",
+   "cap": "don't be the one who stays behind.",
    "hl": [
-    "#23."
-   ],
-   "y": 430
-  },
-  {
-   "id": "c1",
-   "start": 35.01,
-   "dur": 4.183,
-   "end": 39.443,
-   "say": "[excited] Conclusion: in this town, everybody goes out partying… even me!",
-   "cap": "conclusion: in this town, everybody goes out partying… even me!",
-   "hl": [
-    "even",
-    "me!"
+    "behind."
    ],
    "y": 450,
-   "size": 80
+   "size": 84,
+   "words": [
+    33.323,
+    33.626,
+    33.929,
+    34.232,
+    34.535,
+    34.838,
+    35.141
+   ]
   },
   {
    "id": "c3n",
-   "start": 32.744,
-   "end": 33.193,
+   "start": 24.527,
+   "end": 24.976,
    "cap": "3",
    "hl": [],
    "y": 560,
@@ -344,8 +207,8 @@
   },
   {
    "id": "c2n",
-   "start": 33.213,
-   "end": 33.662,
+   "start": 24.996,
+   "end": 25.445,
    "cap": "2",
    "hl": [],
    "y": 560,
@@ -353,8 +216,8 @@
   },
   {
    "id": "c1n",
-   "start": 33.681,
-   "end": 34.13,
+   "start": 25.465,
+   "end": 25.914,
    "cap": "1",
    "hl": [
     "1"
@@ -363,7 +226,7 @@
    "size": 280
   }
  ],
- "revealTime": 34.39,
- "ctaTime": 38.893,
- "dropTime": 34.39
+ "revealTime": 26.174,
+ "ctaTime": 30.798,
+ "dropTime": 26.174
 }

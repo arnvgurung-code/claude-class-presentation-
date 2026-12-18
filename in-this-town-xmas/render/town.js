@@ -476,7 +476,7 @@ export function buildTown(cfg, TL) {
     // ---- crowd ----
     crowd.forEach((o) => {
       const c = o.c; resetPose(c);
-      const hook = tt < 2.8;
+      const hook = tt < (Bt.hookEnd ?? 2.8);
       c.root.visible = hook || (revealed && o.queue);
       if (!c.root.visible) return;
       if (o.queue) {

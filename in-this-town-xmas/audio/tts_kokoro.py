@@ -20,11 +20,9 @@ cfg = sherpa_onnx.OfflineTtsConfig(
         num_threads=2),
     max_num_sentences=1)
 tts = sherpa_onnx.OfflineTts(cfg)
-TL = json.load(open(os.path.join(ROOT, 'timeline.json')))
+LINES = json.load(open(os.path.join(ROOT, 'script.json')))
 out = os.path.join(ROOT, 'audio', 'vo_kokoro'); os.makedirs(out, exist_ok=True)
-for line in TL['lines']:
-    if 'say' not in line:
-        continue
+for line in LINES:
     text = re.sub(r'\[[^\]]*\]\s*', '', line['say']).replace('Santa', 'san ta')
     a = tts.generate(text, sid=SID, speed=1.0)
     x = np.asarray(a.samples, dtype=np.float32)

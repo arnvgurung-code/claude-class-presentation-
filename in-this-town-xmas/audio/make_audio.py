@@ -1,26 +1,20 @@
-"""Soundtrack for "The party experiment": an original 128 BPM track built on the
-public-domain "Shchedryk" (Carol of the Bells) ostinato, dense sound design, and
-the narrator.
+"""Soundtrack for "The disappearances": an original 128 BPM track built on the
+public-domain "Shchedryk" (Carol of the Bells) ostinato, sound design, and the narrator.
 
   python3 audio/make_audio.py      -> audio/mix_vo.wav, audio/mix_novo.wav, out/vo_timing.json
 
 Every hit is placed from timeline.json:
-  hook         the party heard far off (muffled), crickets; it cuts on "...except me."
-  l3           a sneaky pizzicato plan
-  title        stamp + the theme
-  #1, #2       party -> record scratch -> silence -> the punchline -> FAILED buzzer
-  #2           monkeys: screeches, the stolen speaker warbles away
-  #3           wind, sleigh bells, a hopeful shimmer, one dry leaf, FAILED
-  #4..#22      riser, double-time beat, a flip per card, the huss chant, bomb whistle
-  boom         explosion, ringing ears, "don't ask"
-  #23          heartbeat and drone under the whisper
+  hook         the party heard far off behind the walls (the answer, playing all along)
+  disappear    tape stop, a low boom, then a drone
+  gone 1-3     heartbeat, creeping pizzicato, a hit on each MISSING, the counter ticking up
+  investigate  riser, CASE FILE stamp, the groove; a chime on every clue; monkeys
+  bass         the groove heard only as bass from the valley, opening up as he follows it
   power cut    the town powers down light by light, 3-2-1, half a beat of silence
-  reveal       neon buzz, the drop, crowd, cannons, horn, level-up on SUCCESS
+  reveal       neon buzz, the drop, crowd, horns, level-up on FOUND
   loop         the music sinks back behind the walls, into the first frame
 
-Narrator lines: audio/vo/<id>.mp3 (vidIQ, Liam) when present, l3 from
-audio/vo/l3_student.wav (the take with "science" cut out) when present, else the
-local Kokoro fallback in audio/vo_kokoro/<id>.wav.
+Narrator lines: audio/vo/<id>.mp3 (vidIQ, Liam) when present, else the local
+Kokoro placeholder in audio/vo_kokoro/<id>.wav.
 """
 import json, os, subprocess
 import numpy as np
@@ -364,93 +358,56 @@ def lowpass_sweep(x, a, b, f0, f1):
 music = np.zeros(N)
 sfx = np.zeros(N)
 amb = np.zeros(N)
-L2 = LINES['l2']['start']
+L2 = B['hookEnd']
+S = LINES
 
-# ---- the hook: the party far away, behind the hostel walls ----
+# ---- the hook: a party far away (the answer, already playing) ----
 # the hook's track is the club track one reel length earlier, so the loop point
 # (the club track, sinking behind the walls) runs straight back into the first frame
 far = filt(track(0, L2 + 0.3, R - DUR, energy=1.4), 'low', 360, 4) * 0.55
 music[secs(0, L2 - 0.02)] += far[secs(0, L2 - 0.02)]
-# tape stop on "...except me."
+# tape stop into "...people disappear."
 TS = 0.28; n = int(TS * SR); tau = tt(n); i0 = int((L2 - 0.02) * SR)
 pos = i0 + (tau - tau ** 2 / (2 * TS)) * SR
 music[i0:i0 + n] += np.interp(pos, np.arange(N), far) * np.linspace(1, 0.1, n)
 add(amb, murmur(L2 + 0.2) * np.linspace(1, 0, int((L2 + 0.2) * SR)) ** 0.3, 0, 1.0)
 add(amb, crickets(DUR, 3), 0, 1.0)
 add(sfx, whoosh(0.3, False), L2 - 0.16, 0.25)
+add(sfx, boom(dec=2.4), B['disappear'], 0.6)
+add(sfx, chirp_noise(0.5, 300, 2400, bw=500, curve=1.0) * np.linspace(0, 1, int(0.5 * SR)) ** 2, B['disappear'] - 0.5, 0.18)
 
-# ---- l3: the sneaky plan (pizzicato) ----
-L3 = LINES['l3']['start']
-plan = [62, 65, 69, 65, 62, 65, 69, 72, 64, 67, 70, 67, 64, 67, 70, 74, 74, 77]
-for k, mn in enumerate(plan):
-    tk = L3 - 0.05 + k * BT / 2
-    if tk > B['title'] - 0.15: break
-    add(music, pluck(mn, 0.3), tk, 0.55 + 0.02 * k)
-    if k % 2 == 0: add(music, pluck(mn - 24, 0.4, 0.3), tk, 0.45)
+# ---- the disappearances: drone, heartbeat, creeping pizzicato ----
+add(music, drone(B['grid'] - L2), L2 + 0.05, 1.3)
+for tb in heartbeat(B['bed'], B['case'], 66, 92): add(sfx, lubdub(), tb, 0.75)
+creep = [50, 53, 50, 54, 50, 53, 49, 50]
+k = 0; tk = B['bed']
+while tk < B['case'] - 0.1:
+    add(music, pluck(creep[k % len(creep)], 0.35, 0.4), tk, 0.55); k += 1; tk += BT
+for tm in (B['missing1'], B['missing2']):
+    add(sfx, stamp(), tm + 0.1, 1.0); add(sfx, boom(dec=4.0), tm + 0.1, 0.5); add(music, bassnote(31, 0.9), tm + 0.1, 1.4)
+add(sfx, creak_bang(), B['corridor'] - 0.05, 0.5)
+for j in range(22): add(sfx, click(), B['corridor'] + 0.35 + 0.8 * (j / 22) ** 0.7, 0.7)   # the counter running up
+add(sfx, whistle(0.35), B['chair'] + 0.5, 0.25)                                             # a ghost of his whistle
 
-# ---- THE PARTY EXPERIMENT: stamp, then the theme ----
-add(sfx, stamp(), B['title'] + 0.1, 1.0)
-add(sfx, crash(), B['title'] + 0.1, 0.5)
-music += track(B['title'] + 0.1, B['scratch1'], G, energy=1.0)
-add(sfx, whoosh(0.22), 8.35 - 0.12, 0.2)
-# #1 ... the warden
-add(sfx, scratch(), B['scratch1'], 1.0)
-add(sfx, creak_bang(), B['door'], 0.9)
-add(sfx, whistle(0.8), B['door'] + 0.55, 1.0)
-add(sfx, stamp(), B['fail1'] + 0.1, 1.0); add(sfx, buzzer(104), B['fail1'] + 0.12, 1.0)
+# ---- "so I investigated": riser, CASE FILE, the groove ----
+rz = B['grid'] - B['case']
+add(sfx, chirp_noise(rz, 300, 4500, bw=500, curve=1.4) * np.linspace(0, 1, int(rz * SR)) ** 2, B['case'], 0.22)
+add(sfx, stamp(), B['casefile'] + 0.1, 1.0); add(sfx, crash(), B['casefile'] + 0.1, 0.5)
+music += track(B['grid'], B['road'], G, energy=1.0)
+# every clue lands with a chime
+for c in ('clue1', 'clue2', 'clue3'):
+    tc = S[c]['start'] + 0.45
+    add(sfx, pop(), tc, 0.6); add(sfx, bell(91, 0.4, 1.2) * 0.8, tc, 1.0); add(sfx, bell(96, 0.4, 1.2) * 0.6, tc + 0.07, 1.0)
+add(sfx, whoosh(0.28), B['roof'] - 0.16, 0.25)
+add(sfx, shimmer(), B['band'], 0.6)
+for k, o in enumerate((0.25, 0.5, 0.75)): add(sfx, monkey_call(k + 3), B['monkeys'] + o, 0.55 - 0.1 * k)
 
-# ---- #2: the roof ----
-add(sfx, whoosh(0.3), B['roof'] - 0.18, 0.3)
-music += track(B['roof'], B['scratch2'], G, energy=1.2)
-add(sfx, whoosh(0.22), 13.3 - 0.12, 0.2)
-add(sfx, scratch(), B['scratch2'], 1.0)
-for k, o in enumerate((0.0, 0.18, 0.3, 0.42)): add(sfx, monkey_call(k), B['monkeys'] + o + 0.1, 0.85 - 0.12 * k)
-add(sfx, monkey_call(9), B['monkeys'] + 1.15, 0.6)
-# the stolen speaker: the track again, tiny, warbling, carried away
-ss0 = B['monkeys'] + 0.18 + 0.62
-stolen = track(ss0, B['fail2'] - 0.05, G, energy=1.0)
-seg_ = stolen[secs(ss0, B['fail2'] - 0.05)]
-m = len(seg_); u = np.arange(m) / SR
-wob = (0.004 * np.sin(2 * np.pi * 5.5 * u) + 0.002 * np.sin(2 * np.pi * 1.3 * u)) * SR + 0.05 * u * SR
-idx = np.clip(np.arange(m) - wob - 200, 0, m - 1)
-war = filt(np.interp(idx, np.arange(m), seg_), 'band', [450, 3200], 2) * np.exp(-u * 1.6) * 0.5
-add(music, war, ss0, 1.0)
-add(sfx, stamp(), B['fail2'] + 0.1, 1.0); add(sfx, buzzer(98), B['fail2'] + 0.12, 1.0)
-
-# ---- #3: wait for snow ----
+# ---- clue #3: the bass from the hills, then he follows it ----
 add(sfx, whoosh(0.3, False), B['road'] - 0.18, 0.25)
-M1 = LINES['m1']['start']
-amb += 0.12 * wind(N) * np.clip((tt(N) - B['road']) / 0.4, 0, 1) * np.clip((M1 - tt(N)) / 0.4, 0, 1)
-add(sfx, jingle(1.3), B['road'] + 0.3, 0.8)
-for k, mn in enumerate([79, 83, 86, 91, 86, 83]):
-    add(music, bell(mn, 0.4, 1.0) * 0.55, B['road'] + 0.35 + k * BT / 2)
-add(sfx, shimmer(), 18.2, 0.55)
-add(sfx, leaf_skitter(1.7), B['leaf'] - 0.05, 0.9)
-gust = int(1.4 * SR); add(amb, filt(noise(gust), 'low', 700) * np.hanning(gust) * 0.25, B['leaf'] - 0.2)
-add(sfx, stamp(), B['fail3'] + 0.1, 1.0); add(sfx, buzzer(92, 0.5), B['fail3'] + 0.12, 1.0)
-
-# ---- #4..#22: the montage ----
-MON = TL['montage']; m0 = MON[0]['t0']
-rz = m0 - (M1 + 0.1)
-add(sfx, chirp_noise(rz, 400, 5000, bw=600, curve=1.3) * np.linspace(0, 1, int(rz * SR)) ** 2, M1 + 0.1, 0.25)
-huss = next(c for c in MON if c['n'] == 11)
-music += track(m0, huss['t0'], m0, energy=1.2, double=True)
-music += track(huss['t1'], MON[-1]['t0'], m0, energy=1.2, double=True)
-for c in MON:
-    add(sfx, flip(), c['t0'], 0.8)
-    if c['result'] != 'BOOM': add(sfx, thud(0.45), c['t0'] + 0.03, 0.6)
-add(sfx, bomb_whistle(MON[-1]['t1'] - MON[-1]['t0'] + 0.02), MON[-1]['t0'], 1.0)
-
-# ---- BOOM ----
-add(sfx, explosion(), B['boom'], 1.25)
-add(sfx, tinnitus(2.0), B['boom'] + 0.35, 1.0)
-
-# ---- #23: final attempt ----
-F1 = LINES['f1']['start']
-add(music, drone(B['cut0'] - F1 + 0.2), F1 - 0.1, 1.0)
-for tb in heartbeat(F1 + 0.1, B['cut0'] - 0.05): add(sfx, lubdub(), tb, 0.9)
-rz = B['cut0'] - (F1 + 0.6)
-add(sfx, chirp_noise(rz, 200, 1400, bw=300, curve=1.6) * np.linspace(0, 1, int(rz * SR)) ** 3, F1 + 0.6, 0.12)
+amb += 0.10 * wind(N) * np.clip((tt(N) - B['road']) / 0.4, 0, 1) * np.clip((B['cut0'] - tt(N)) / 0.3, 0, 1)
+dist = track(B['road'], B['cut0'], G, energy=1.2)
+music += lowpass_sweep(filt(dist, 'low', 240, 4) * 1.5, B['follow'], B['cut0'], 240, 900) * np.clip((tt(N) - B['bass'] + 0.4) / 0.5, 0.15, 1)
+for tb in np.arange(B['follow'], B['cut0'] - 0.1, BT / 2): add(sfx, thud(0.3), tb, 0.6)     # footsteps
 
 # ---- the power cut, 3-2-1, silence ----
 add(sfx, power_down(), B['cut0'], 1.0)
@@ -468,7 +425,6 @@ for t_ in rolls:
 rz = B['silence'] - B['count'][0]
 riser = chirp_noise(rz, 380, 6500, bw=500, curve=1.4) + 0.6 * chirp_noise(rz, 570, 9000, bw=400, curve=1.4)
 add(sfx, riser * np.linspace(0, 1, int(rz * SR)) ** 2.2, B['count'][0], 0.26)
-# hard silence before the reveal
 for buf in (music, sfx, amb): buf[secs(B['silence'], R)] = 0
 
 # ---- THE REVEAL ----
@@ -517,8 +473,6 @@ def islands(x, gap=0.08, rel=0.04):
     return segs
 
 def source(lid):
-    if lid == 'l3' and os.path.exists(os.path.join(ROOT, 'audio', 'vo', 'l3_student.wav')):
-        return os.path.join(ROOT, 'audio', 'vo', 'l3_student.wav')
     for p in (os.path.join(ROOT, 'audio', 'vo', lid + '.mp3'), os.path.join(ROOT, 'audio', 'vo_kokoro', lid + '.wav')):
         if os.path.exists(p): return p
     return None
@@ -541,17 +495,6 @@ for line in TL['lines']:
     speech = fades(speech, 0.004, 0.03)
     add(vo, speech, line['start'])
     timing[lid] = {'start': line['start'], 'dur': round(len(speech) / SR, 3)}
-
-# the huss card: the chant, chipmunked (only the vidIQ take has it)
-hp = os.path.join(ROOT, 'audio', 'vo', 'h1.mp3')
-if os.path.exists(hp):
-    x = filt(load(hp), 'high', 90); x = x / (np.abs(x).max() + 1e-9) * 0.9
-    segs = islands(x, gap=0.05)
-    first = x[segs[0][0]:segs[min(2, len(segs) - 1)][1]]            # "Huss, huss, huss!"
-    up = 1.35; ch = np.interp(np.arange(0, len(first), up), np.arange(len(first)), first)
-    ch = ch[:int((huss['t1'] - huss['t0'] - 0.04) * SR)]
-    add(vo, fades(ch, 0.003, 0.03), huss['t0'] + 0.02, 0.85)
-    used['h1'] = os.path.relpath(hp, ROOT)
 
 json.dump(timing, open(os.path.join(ROOT, 'out', 'vo_timing.json'), 'w'), indent=1)
 

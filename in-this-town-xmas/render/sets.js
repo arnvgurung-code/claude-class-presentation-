@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import * as U from './lib.js';
 import {
   rbox, makeCharacter, resetPose, dance, idle, walk, santaHat, partyHat, goggles, setGoggles,
-  binoculars, clipboard, whistle, makeMonkey, monkeyPose,
+  binoculars, clipboard, whistle, wardenCap, makeMonkey, monkeyPose,
 } from './characters.js';
 import { nightSky, hills, pine, powerAt, barrier, asphalt, concrete, tex } from './env.js';
 
@@ -205,177 +205,97 @@ export function buildRoom(cfg, TL) {
   const corrFloor = new THREE.Mesh(new THREE.PlaneGeometry(5, 4), U.plastic('#7c8a7a', { rough: 0.6 })); corrFloor.rotation.x = -Math.PI / 2; corrFloor.position.set(9.5, 0.01, 0); scene.add(corrFloor);
   for (const z of [-1.7, 1.7]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(5, 9.5), U.plastic('#cfc6aa', { rough: 0.9 })); s.position.set(9.5, 4.75, z); s.rotation.y = z > 0 ? Math.PI : 0; scene.add(s); }
 
-  // ---- cast ----
+  // ---- cast + the clues ----
   const hero = makeHero();
-  const fa = makeCharacter(FRIEND_A), fb = makeCharacter(FRIEND_B);
-  const warden = makeWarden();
-  [hero, fa, fb, warden].forEach((c) => scene.add(c.root));
+  scene.add(hero.root);
   const party = partyLights(scene, P(0, 6.5, 0), ['#ff2d8b', '#2de0ff', '#ffc43d']);
-  // smoke puffs after the explosion
-  const puffTex = U.cloudTexture();
-  const puffs = Array.from({ length: 6 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, color: new THREE.Color(0.55, 0.55, 0.58) })); s.visible = false; scene.add(s); return s; });
+  disco.visible = false;
+  // the roommate's bed: blanket thrown back, glitter all over the pillow
+  blanket.position.set(0.5, 2.2, 1.2); blanket.rotation.set(0.1, 0.5, 0.35);
+  const gr = mulberry32(31), GN = 260;
+  const glPos = new Float32Array(GN * 3), glCol = new Float32Array(GN * 3), glBase = [], glPh = [];
+  for (let i = 0; i < GN; i++) {
+    const trail = gr() < 0.35;
+    glPos.set([-5.1 + (gr() - 0.5) * (trail ? 2.6 : 2.3), (trail ? 2.37 : 2.49) + gr() * 0.04, trail ? -4.5 + gr() * 2.6 : -5.2 + (gr() - 0.5) * 1.05], i * 3);
+    glBase.push(new THREE.Color(U.XMAS[i % 5]).multiplyScalar(1.6)); glPh.push(gr() * 6.28);
+  }
+  const glGeo = new THREE.BufferGeometry();
+  glGeo.setAttribute('position', new THREE.BufferAttribute(glPos, 3)); glGeo.setAttribute('color', new THREE.BufferAttribute(glCol, 3));
+  const glitter = new THREE.Points(glGeo, new THREE.PointsMaterial({ size: 0.075, vertexColors: true, map: U.softDotTexture(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(glitter);
+  // the corridor: one party hat on the floor
+  const lostHat = new THREE.Group(); { const ph = partyHat(); ph.position.y = -1.85; lostHat.add(ph); } lostHat.scale.setScalar(1.15); scene.add(lostHat);
+  // the warden's chair: cap and whistle left on the seat
+  const chair = new THREE.Group();
+  const chM = U.plastic('#e9e6dc', { rough: 0.45 });
+  const seat = new THREE.Mesh(rbox(1.6, 0.16, 1.5, 0.05), chM); seat.position.y = 1.75; chair.add(seat);
+  const cback = new THREE.Mesh(rbox(1.6, 1.9, 0.16, 0.05), chM); cback.position.set(0, 2.75, -0.7); cback.rotation.x = -0.12; chair.add(cback);
+  for (const [x, z] of [[-0.7, -0.65], [0.7, -0.65], [-0.7, 0.65], [0.7, 0.65]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 1.75, 6), chM); l.position.set(x, 0.87, z); chair.add(l); }
+  const cap = wardenCap(); cap.position.set(0.1, 0.66, 0.15); cap.rotation.set(0, 0.6, 0); chair.add(cap);
+  const wh = whistle(); wh.position.set(-0.45, 1.86, 0.45); wh.rotation.set(0, 1.0, Math.PI / 2); chair.add(wh);
+  chair.position.set(10.3, 0, 0.6); chair.rotation.y = -Math.PI / 2; scene.add(chair);
+  chair.traverse((m) => { if (m.isMesh) m.castShadow = true; });
 
   const BPS = TL.bpm / 60;
-  const MONT = TL.montage;
   function update(t, shot) {
-    const beat = (t - B.grid) * BPS;
-    const pulse = Math.exp(-((((beat % 1) + 1) % 1)) * 5);
-    const dark = t >= B.cut0;                     // the power cut reaches the room
+    const dark = t >= B.cut0;
     const flick = powerAt(t, B.cut0, 0.4);
-    // ---- lights ----
-    const partying = t >= B.title + 0.3 && t < B.scratch1;
-    tube.intensity = 24 * flick * (partying ? 0.15 : 1);
-    tubeM.color.setRGB(1.5, 1.6, 1.7).multiplyScalar(flick * (partying ? 0.2 : 1));
-    party.forEach((L, i) => {
-      const a = t * 1.7 + i * 2.1;
-      L.position.set(Math.cos(a) * 4, 6 + Math.sin(t * 2.3 + i), Math.sin(a) * 3.5 - 1);
-      L.intensity = partying ? 14 + 20 * pulse : 0;
-    });
-    disco.rotation.y = t * 1.6;
-    disco.material.emissive.setScalar(partying ? 0.6 + 0.5 * pulse : dark ? 0.05 : 0.25);
-    ringM.color.setRGB(1, 0.2, 0.7).multiplyScalar(partying ? 1 + 2 * pulse : dark ? 0 : 0.6);
+    tube.intensity = 24 * flick;
+    tubeM.color.setRGB(1.5, 1.6, 1.7).multiplyScalar(flick);
+    party.forEach((L) => (L.intensity = 0));
+    ringM.color.setRGB(1, 0.2, 0.7).multiplyScalar(dark ? 0 : 0.6);
     scrM.color.setRGB(0.35, 0.6, 1.4).multiplyScalar(dark ? 0 : 1);
-    spk.scale.setScalar(partying ? 1 + 0.06 * pulse : 1);
     fan.rotation.y = dark ? 2.0 : t * 4.2;
     hl.update(t, (p) => B.cut0 + 0.6 * clamp((p.z - 90) / 160, 0, 1));
     moon.intensity = dark ? 1.5 : 0.9;
     darkFill.intensity = dark ? 5 : 0;
     hemi.intensity = dark ? 0.3 : 0.5;
-    // montage: a different colour wash per card
-    const card = MONT.find((c) => t >= c.t0 && t < c.t1);
-    if (card) { const L = party[card.n % 3]; L.position.set(-2 + (card.n % 4), 6.5, -1.5); L.intensity = 30; tube.intensity = 8; }
-    // door + corridor
-    const doorOpen = t >= B.door && t < B.roof ? easeOutBack(seg(t, B.door, B.door + 0.32)) : 0;
-    const wardenDark = t >= B.count[0] - 0.3 && t < B.count[1];
-    doorPiv.rotation.y = wardenDark ? 1.45 : 1.62 * doorOpen;
-    corrM.color.setRGB(1.5, 1.4, 1.2).multiplyScalar(wardenDark || dark ? 0 : 1);
-    corridorL.intensity = doorOpen > 0.05 && !dark ? 22 : 0;
-    torch.intensity = wardenDark ? 70 : 0;
+    // glitter twinkle
+    for (let i = 0; i < GN; i++) { const k = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 7 + glPh[i] * 3), 6); glCol[i * 3] = glBase[i].r * k; glCol[i * 3 + 1] = glBase[i].g * k; glCol[i * 3 + 2] = glBase[i].b * k; }
+    glGeo.attributes.color.needsUpdate = true;
+    // the corridor: door wide open, the lost hat rocking on the floor
+    const corrOpen = t >= B.corridor && t < B.case;
+    doorPiv.rotation.y = corrOpen ? 1.62 : 0;
+    corrM.color.setRGB(1.5, 1.4, 1.2).multiplyScalar(dark ? 0 : 1);
+    corridorL.intensity = corrOpen && !dark ? 22 : 0;
+    torch.intensity = 0;
+    const rock = Math.sin((t - B.corridor) * 3.2) * Math.exp(-Math.max(0, t - B.corridor) * 0.6);
+    lostHat.position.set(9.2, 0.55, -0.4); lostHat.rotation.set(0, 0.5 + 0.35 * rock, Math.PI / 2 - 0.12);
 
-    // ---- hero ----
     const h = hero;
     resetPose(h); h.root.visible = true;
     h.setFace('deadpan'); h.binos.visible = false; h.board.visible = false; h.frizz.visible = false; h.hat.visible = false;
     h.head.material.color.copy(h.skin0); h.acc.hair.visible = true;
     setGoggles(h.goggles, 0);
-    if (t < B.title) {
-      if (t < 4.62) {
-        // at the window, watching through binoculars; lowers them on "...except me"
-        h.root.position.set(0, 0, 5.05); h.root.rotation.y = 0;
-        idle(h, t, 0.4);
-        holdBinos(h, 1 - easeInOut(seg(t, 2.95, 3.55)));
-        h.neck.rotation.x = 0.05;
-      } else {
-        // turns round, clipboard, goggles snap down
-        const turn = easeInOut(seg(t, 4.62, 4.95));
-        h.root.position.set(0, 0, 5.05 - 0.6 * turn); h.root.rotation.y = Math.PI * turn;
-        h.board.visible = t > 4.95;
-        h.armL.rotation.x = -1.1 * easeOut(seg(t, 4.95, 5.2));
-        const pull = seg(t, 5.95, 6.2);
-        h.armR.rotation.x = -2.75 * Math.sin(Math.PI * Math.min(1, pull * 1.0)) * (t < 6.35 ? 1 : 0);
-        setGoggles(h.goggles, easeOutBounce(seg(t, 6.12, 6.32)));
-        if (t > 6.2) h.setFace('smirk');
-        idle(h, t);
-      }
-    } else if (t < B.roof) {
-      // EXPERIMENT #1: the room party, then the warden
-      h.root.position.set(0.3, 0, -1.3);
-      setGoggles(h.goggles, 1);
-      if (t < B.scratch1) { h.root.rotation.y = -0.25; dance(h, beat, 'robot', 1); h.setFace('smirk'); }
-      else {
-        const look = easeInOut(seg(t, B.door + 0.05, B.door + 0.3));
-        h.root.rotation.y = lerp(-0.25, -1.25, look);
-        h.armL.rotation.x = -1.57; h.armR.rotation.x = 0;      // frozen mid-robot
-        h.setFace(t > B.door + 0.15 ? 'sad' : 'smirk');
-      }
-    } else if (t < B.road) {
-      h.root.visible = false;
-    } else if (t < B.boom) {
-      // experiments #4..#22: scribbling, then the montage poses
-      h.root.position.set(0, 0, 0.6); h.root.rotation.y = Math.PI;
-      setGoggles(h.goggles, 1);
-      h.board.visible = true;
-      h.armL.rotation.x = -1.15; h.armR.rotation.x = -1.0 + 0.18 * Math.sin(t * 30);
-      h.setFace('deadpan');
-      if (card) {
-        resetPose(h);
-        const k = card.n;
-        h.root.rotation.y = Math.PI + 0.5 * Math.sin(k * 1.7);
-        dance(h, k * 0.37, ['robot', 'hands', 'side', 'jump', 'pump', 'twist'][k % 6], 1.2);
-        h.setFace(['wow', 'sad', 'deadpan', 'grin'][k % 4]);
-        h.hat.visible = k === 15 || k === 19;
-        h.board.visible = false;
-      }
-    } else if (t < B.final) {
-      // after #22: blackened, hair blown up, smoking
-      h.root.position.set(0, 0, 0.6); h.root.rotation.y = Math.PI;
-      setGoggles(h.goggles, 0);
-      h.head.material.color.copy(h.skin0).multiplyScalar(0.45);
-      h.acc.hair.visible = false; h.frizz.visible = true;
-      h.setFace('soot');
-      const blink = ((t - B.boom) % 1.7) < 0.09;
-      if (blink) h.setFace('deadpan');
-      h.body.position.y = -0.03;
-      h.armL.rotation.z = 0.12; h.armR.rotation.z = -0.12;
-      h.neck.rotation.z = 0.04 * Math.sin(t * 2);
-    } else {
-      // EXPERIMENT #23: at the window, goggles up, looks straight at you
-      h.root.position.set(0, 0, 4.6); h.root.rotation.y = Math.PI;
-      setGoggles(h.goggles, 1 - easeInOut(seg(t, B.final + 0.45, B.final + 0.75)));
-      if (t > B.final + 0.42 && t < B.final + 0.78) { h.armR.rotation.x = -2.9; h.armR.rotation.z = 0.2; }
-      h.neck.rotation.x = 0.06;
-      h.setFace(t > B.final + 0.75 ? 'smirk' : 'deadpan');
+    if (t < B.bed) {
+      // at the window with binoculars; lowers them on "...disappear"
+      h.root.position.set(0, 0, 5.05); h.root.rotation.y = 0;
+      idle(h, t, 0.4);
+      holdBinos(h, 1 - easeInOut(seg(t, B.disappear - 0.1, B.disappear + 0.45)));
+      h.neck.rotation.x = 0.05;
+      h.setFace(t > B.disappear + 0.2 ? 'wow' : 'deadpan');
+    } else if (t < B.corridor) {
+      // at the foot of the empty bed, staring at the pillow
+      h.root.position.set(-2.7, 0, 0.9); h.root.rotation.y = -2.75;
       idle(h, t, 0.5);
-      if (t >= B.silence) { h.neck.rotation.x = -0.35; h.setFace('wow'); }
+      h.neck.rotation.x = 0.3;
+      h.setFace(t > B.missing1 - 0.15 ? 'sad' : 'wow');
+      h.armL.rotation.x = -0.25; h.armR.rotation.x = -0.25;
+    } else if (t < B.case) {
+      h.root.visible = false;
+    } else {
+      // back at the window: turns round, clipboard, goggles snap down
+      const o = t - B.case + 4.62;
+      const turn = easeInOut(seg(o, 4.62, 4.95));
+      h.root.position.set(0, 0, 5.05 - 0.6 * turn); h.root.rotation.y = Math.PI * turn;
+      h.board.visible = o > 4.95;
+      h.armL.rotation.x = -1.1 * easeOut(seg(o, 4.95, 5.2));
+      const pull = seg(o, 5.75, 6.0);
+      h.armR.rotation.x = -2.75 * Math.sin(Math.PI * Math.min(1, pull)) * (o < 6.15 ? 1 : 0);
+      setGoggles(h.goggles, easeOutBounce(seg(o, 5.92, 6.12)));
+      h.setFace(o > 6.0 ? 'smirk' : 'deadpan');
+      idle(h, t);
     }
-    // smoke after the boom
-    puffs.forEach((s) => (s.visible = false));
-    if (t >= B.boom && t < B.final) {
-      h.root.updateMatrixWorld(true);
-      puffs.forEach((s, i) => {
-        const a = ((t - B.boom) * 0.8 + i / puffs.length) % 1;
-        const p = h.neck.localToWorld(P(-0.5 + (i % 3) * 0.5, 1.6 + a * 2.6, -0.2 + (i % 2) * 0.3));
-        s.position.copy(p); s.scale.setScalar(0.6 + a * 1.8); s.material.opacity = 0.5 * (1 - a); s.visible = true;
-      });
-    }
-
-    // ---- friends (room party) ----
-    [fa, fb].forEach((f, i) => {
-      resetPose(f);
-      f.root.visible = t >= B.title && t < B.roof;
-      if (!f.root.visible) return;
-      f.root.position.set([-2.1, 2.4][i], 0, [-3.4, -3.0][i]);
-      if (t < B.scratch1) { f.root.rotation.y = [0.5, -0.6][i]; dance(f, beat + i * 0.3, ['hands', 'pump'][i], 1.1); f.setFace(['happy', 'grin'][i]); }
-      else {
-        const look = easeInOut(seg(t, B.door + 0.1, B.door + 0.4));
-        f.root.rotation.y = lerp([0.5, -0.6][i], [-1.1, -1.4][i], look);
-        f.armL.rotation.x = -2.6; f.armR.rotation.x = [-2.6, -0.4][i];
-        f.setFace(t > B.door + 0.2 ? 'wow' : ['happy', 'grin'][i]);
-      }
-    });
-
-    // ---- the warden ----
-    resetPose(warden);
-    warden.root.visible = (t >= B.door - 0.1 && t < B.roof) || wardenDark;
-    if (warden.root.visible) {
-      warden.root.position.set(8.4, 0, 0.1); warden.root.rotation.y = -Math.PI / 2;
-      if (!wardenDark) {
-        const step = easeOut(seg(t, B.door + 0.2, B.door + 0.6));
-        warden.root.position.x = 8.4 - 1.0 * step;
-        warden.armL.rotation.x = -0.3; warden.armR.rotation.x = -0.3;
-        if (t > B.door + 0.55) { warden.armR.rotation.x = -2.3; warden.armR.rotation.z = 0.35; warden.neck.rotation.x = -0.05; } // whistle!
-        warden.setFace('stern');
-      } else {
-        // the blackout: torch under the chin, looking up
-        warden.root.position.set(7.6, 0, 0.1);
-        warden.armR.rotation.x = -1.0; warden.armR.rotation.z = 0.5;
-        warden.neck.rotation.x = -0.42; warden.setFace('wow');
-        warden.root.updateMatrixWorld(true);
-        torch.position.copy(warden.root.localToWorld(P(0.4, 3.1, 1.2)));
-        torch.target.position.copy(warden.root.localToWorld(P(0, 5.0, 0.5)));
-      }
-    }
-    if (shot && shot.shadow) { /* fixed shadow frustum for the room */ }
   }
   return { scene, update, hero };
 }
@@ -441,91 +361,62 @@ export function buildRoof(cfg, TL) {
   const sring = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.42, 24), ringM); sring.position.set(0, -0.15, 0.44);
   spk.add(sbox, sring); spk.position.set(6.2, 3.25, -4.0); scene.add(spk);
 
-  // ---- cast ----
-  const hero = makeHero();
-  const fa = makeCharacter(FRIEND_A), fb = makeCharacter(FRIEND_B);
-  [hero, fa, fb].forEach((c) => scene.add(c.root));
-  const monkeys = [0, 1, 2, 3].map((i) => { const m = makeMonkey({ scale: 0.8 + (i % 2) * 0.08, fur: ['#8b6d50', '#7a5f46', '#94775a', '#6f5640'][i] }); scene.add(m.root); return m; });
-  const chips = new THREE.Mesh(rbox(0.6, 0.85, 0.22, 0.05), U.plastic('#ff6b2d', { rough: 0.4 })); scene.add(chips);
+  // ---- cast + clue #1 (the wristband) + clue #2 (monkeys in party hats) ----
+  const hero = makeHero(); scene.add(hero.root);
+  const monkeys = [0, 1, 2].map((i) => {
+    const m = makeMonkey({ scale: 0.8 + (i % 2) * 0.08, fur: ['#8b6d50', '#7a5f46', '#94775a'][i] }); scene.add(m.root);
+    const ph = partyHat(['#ff3d8b', '#2de0ff', '#ffd23f'][i], ['#ffd23f', '#ff3d8b', '#2de0ff'][i]); ph.scale.setScalar(0.62); ph.position.set(0.05, 0.12, 0); ph.rotation.z = [0.25, -0.2, 0.1][i]; m.neck.add(ph);
+    return m;
+  });
+  const bandTex = tex(512, 64, (g, w, h) => {
+    g.fillStyle = '#ff2d8b'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff2fa'; g.font = '900 40px "InterX"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let k = 0; k < 2; k++) g.fillText('\u2605 23 DEC \u2605', w * (0.25 + 0.5 * k), h / 2 + 2);
+  });
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.2, 40, 1, true), new THREE.MeshStandardMaterial({ map: bandTex, emissiveMap: bandTex, emissive: new THREE.Color(1, 1, 1), emissiveIntensity: 0.3, side: THREE.DoubleSide, roughness: 0.4 }));
+  band.position.set(1.5, 2.32, -12.5); band.rotation.set(0.5, 1.75, 0.08); scene.add(band);
+  const bandGlow = new THREE.PointLight('#ff3d9a', 0, 5, 1.6); bandGlow.position.set(1.5, 2.9, -12.1); scene.add(bandGlow);
 
   const BPS = TL.bpm / 60;
-  // monkey paths: [start x,z] over the back parapet -> target
-  const MK = [
-    { from: P(1.5, 2.2, -13.2), to: P(3.2, 2.6, -3.6), delay: 0.0, act: 'grab' },
-    { from: P(5.5, 2.2, -13.2), to: P(6.1, 2.6, -4.2), delay: 0.18, act: 'speaker' },
-    { from: P(-6.6, 2.2, -13.2), to: P(-6.6, 4.75, -9.4), delay: 0.3, act: 'tank' },
-    { from: P(-3.0, 2.2, -13.2), to: P(-1.6, 0, -1.2), delay: 0.42, act: 'screech' },
-  ];
   function update(t, shot) {
     const beat = (t - B.grid) * BPS;
     const pulse = Math.exp(-((((beat % 1) + 1) % 1)) * 5);
     const dark = t >= B.cut0;
-    const partying = t < B.scratch2;
-    for (let i = 0; i < bulbs.length; i++) { const k = 0.75 + 0.25 * Math.sin(t * 3 + i * 1.3); cc.copy(base[i]).multiplyScalar((dark ? 0 : 1.9) * k); bulbMesh.setColorAt(i, cc); }
+    // the party up here is over: the lights were left on
+    for (let i = 0; i < bulbs.length; i++) { const k = 0.75 + 0.25 * Math.sin(t * 3 + i * 1.3); cc.copy(base[i]).multiplyScalar((dark ? 0 : 1.3) * k); bulbMesh.setColorAt(i, cc); }
     bulbMesh.instanceColor.needsUpdate = true;
-    warm.intensity = dark ? 0 : 50;
+    warm.intensity = dark ? 0 : 30;
     hemi.intensity = dark ? 0.35 : 0.8;
     hl.update(t, (p) => B.cut0 + 0.6 * clamp((-p.z - 110) / 160, 0, 1)); hl2.update(t, (p) => B.cut0 + 0.3);
-    ringM.color.setRGB(0.2, 0.9, 1).multiplyScalar(partying ? 1 + 2 * pulse : 0.3);
+    ringM.color.setRGB(0.2, 0.9, 1).multiplyScalar(0.3);
+    spk.visible = false;
+    band.material.emissiveIntensity = 0.28 + 0.08 * Math.sin(t * 5);
+    bandGlow.intensity = t >= B.band ? 1.6 : 3;
 
-    // hero + friends: party, then frozen staring at the monkeys
-    const freeze = t >= B.scratch2;
-    [[hero, P(0, 0, 0.2), 'robot', 0.1], [fa, P(-2.8, 0, -1.6), 'hands', 0.35], [fb, P(2.7, 0, -1.3), 'pump', -0.35]].forEach(([c, p, st, ry], i) => {
-      resetPose(c); c.root.position.copy(p);
-      if (c === hero) { setGoggles(hero.goggles, 1); hero.binos.visible = false; hero.board.visible = false; hero.hat.visible = false; hero.frizz.visible = false; }
-      if (!freeze) { c.root.rotation.y = ry; dance(c, beat + i * 0.3, st, 1.1); c.setFace(['smirk', 'happy', 'grin'][i]); }
-      else {
-        // frozen facing us while the raid happens behind them; then the slow head turn
-        c.root.rotation.y = ry;
-        c.armL.rotation.x = -1.4; c.armR.rotation.x = [0, -2.6, -1.4][i];
-        c.setFace(t > B.monkeys + 0.25 ? ['wow', 'wow', 'wow'][i] : ['smirk', 'happy', 'grin'][i]);
-        c.neck.rotation.y = [1.0, -0.9, 0.9][i] * easeInOut(seg(t, B.monkeys + 0.9 + i * 0.12, B.monkeys + 1.25 + i * 0.12));
-      }
-    });
-    // snacks + speaker get stolen
-    const steal = (k) => t >= B.monkeys + MK[k].delay + 0.62;
-    snacks[0].visible = !steal(0); snacks[2].visible = !steal(0);
-    spk.visible = true; chips.visible = false;
-    // monkeys
-    monkeys.forEach((m, i) => {
-      const M = MK[i];
-      const t0 = B.monkeys + M.delay;
-      const countdown = t >= B.count[1] - 0.25 && t < B.count[2];
-      m.root.visible = (t >= t0 && t < B.road) || (countdown && i === 2);
-      if (!m.root.visible) return;
-      m.acc.shades.visible = false;
-      if (countdown) {
-        // the blackout: perched on the tank, a stolen chip packet, looking up
-        m.root.position.set(-6.6, 4.75, -9.2); m.root.rotation.y = 0.15;
-        monkeyPose(m, 'eat', t * 2); m.neck.rotation.x = -0.45; m.setFace('mkO');
-        return;
-      }
-      const u = seg(t, t0, t0 + 0.62);
-      const pos = M.from.clone().lerp(M.to, easeOut(u));
-      pos.y += Math.sin(u * Math.PI) * 1.8;
-      m.root.position.copy(pos);
-      m.root.rotation.y = Math.atan2(M.to.x - M.from.x, M.to.z - M.from.z);
-      if (u < 1) { monkeyPose(m, 'hop', u * Math.PI); m.setFace('mkO'); return; }
-      const dt = t - t0 - 0.62;
-      if (M.act === 'grab') { monkeyPose(m, 'eat', dt * 3); m.setFace('mkgrin'); m.root.rotation.y = 0.3; m.root.position.y = 2.5; }
-      else if (M.act === 'speaker') {
-        // grabs the speaker and runs off along the parapet
-        monkeyPose(m, 'carry', dt * 14); m.setFace('mkO');
-        const run = Math.max(0, dt - 0.15);
-        m.root.position.set(6.1 + run * 6.0, 2.5 + Math.abs(Math.sin(run * 9)) * 0.4, -4.2 + run * 1.5);
-        m.root.rotation.y = 1.3;
-        m.root.updateMatrixWorld(true);
-        spk.position.copy(m.root.localToWorld(P(0, 4.6, 0.3)));
-        spk.rotation.set(0.2 * Math.sin(dt * 10), 1.3, 0.3 * Math.sin(dt * 7));
-      } else if (M.act === 'tank') { monkeyPose(m, 'sit'); m.setFace('mk'); m.root.rotation.y = 0.5; m.neck.rotation.y = 0.4 * Math.sin(dt * 3); }
-      else { monkeyPose(m, 'hop', dt * 9); m.setFace('mkO'); m.root.rotation.y = 0.2; }
-    });
-    if (!(t >= B.monkeys + MK[1].delay + 0.77)) { spk.position.set(6.2, 3.25, -4.0); spk.rotation.set(0, 0, 0); }
-    // the stolen chip packet in the countdown monkey's hand
-    if (t >= B.count[1] - 0.25 && t < B.count[2]) {
-      chips.visible = true; monkeys[2].root.updateMatrixWorld(true);
-      chips.position.copy(monkeys[2].armR.localToWorld(P(0, -1.6, 0.3))); chips.rotation.set(0.4, 0.3, 0.2);
+    const h = hero;
+    resetPose(h); setGoggles(h.goggles, 1); h.binos.visible = false; h.board.visible = false; h.hat.visible = false; h.frizz.visible = false;
+    h.root.visible = true;
+    if (t < B.monkeys) {
+      // walks to the back wall, stops at the wristband
+      const u = seg(t, B.roof, B.band - 0.1);
+      h.root.position.set(lerp(-1.5, -0.6, u), 0, lerp(2.0, -9.0, easeOut(u))); h.root.rotation.y = Math.PI;
+      if (u < 1) walk(h, (t - B.roof) * 9, 0.9); else { idle(h, t, 0.4); h.neck.rotation.x = 0.45; h.setFace('wow'); }
+    } else {
+      // looking up at the water tanks
+      h.root.position.set(-2.8, 0, -6.8); h.root.rotation.y = -2.0;
+      idle(h, t, 0.4); h.neck.rotation.x = -0.42; h.setFace(t > B.monkeys + 0.9 ? 'deadpan' : 'wow');
     }
+    // monkeys on the tanks, party hats on, bobbing to a beat only they can hear
+    const MP = [[-10.2, 4.9, -9.2, 0.25], [-6.6, 4.9, -9.2, -0.2], [-8.4, 1.4, -7.9, 0.05]];
+    monkeys.forEach((m, i) => {
+      m.root.visible = t >= B.monkeys - 0.05 && t < B.road;
+      if (!m.root.visible) return;
+      m.acc.shades.visible = i === 1;
+      m.root.position.set(MP[i][0], MP[i][1], MP[i][2]); m.root.rotation.y = MP[i][3];
+      monkeyPose(m, 'sit');
+      m.neck.rotation.x = 0.18 * pulse - 0.05; m.neck.rotation.z = 0.12 * Math.sin(beat * Math.PI + i);
+      m.setFace(['mkgrin', 'mkgrin', 'mkO'][i]);
+    });
   }
   return { scene, update };
 }
@@ -610,48 +501,37 @@ export function buildRoad(cfg, TL) {
   dust.frustumCulled = false; scene.add(dust);
   const rd = mulberry32(5), dseed = Array.from({ length: 240 }, () => [rd(), rd(), rd()]);
 
+  sled.visible = false; sled2.visible = false; leaf.visible = false; dust.visible = false; santa.root.visible = false;
+  // clue #3: somewhere down in the valley, something is pulsing to a beat
+  const src = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.softDotTexture(), color: new THREE.Color(1.0, 0.25, 0.75), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  src.position.set(-26, -30, 118); scene.add(src);
+  const BPS = TL.bpm / 60;
   function update(t) {
     const dark = t >= B.cut0;
+    const beat = (t - B.grid) * BPS;
+    const pulse = Math.exp(-((((beat % 1) + 1) % 1)) * 6);
     lampL.intensity = dark ? 0 : 60; lampBulbM.color.set('#ffb36b').multiplyScalar(dark ? 0.05 : 5);
     hl.update(t, (p) => B.cut0 + 0.5 * clamp((-p.z - 95) / 160, 0, 1));
     hemi.intensity = dark ? 0.4 : 0.85;
+    const heard = seg(t, B.bass - 0.2, B.bass + 0.3);
+    src.scale.setScalar((22 + 16 * pulse) * (0.4 + 0.6 * heard)); src.material.opacity = dark ? 0 : (0.25 + 0.6 * pulse) * (0.35 + 0.65 * heard);
     const h = hero;
     resetPose(h);
     h.root.visible = t < B.cut0;
-    // sitting on the sled, hat on, waiting for snow
-    h.root.position.set(0, 0.72, 1.55); h.root.rotation.y = Math.PI;
-    h.body.position.y = -1.32; h.legL.rotation.x = -1.48; h.legR.rotation.x = -1.48;
-    h.armL.rotation.x = -0.75; h.armR.rotation.x = -0.75; h.armL.rotation.z = -0.15; h.armR.rotation.z = 0.15;
     h.hat.visible = true; h.binos.visible = false; h.board.visible = false; h.frizz.visible = false;
-    setGoggles(h.goggles, 0);
-    const lookUp = t < B.leaf ? easeInOut(seg(t, B.road + 0.3, B.road + 0.9)) : 1 - easeInOut(seg(t, B.leaf + 0.9, B.leaf + 1.3));
-    h.neck.rotation.x = -0.5 * lookUp;
-    h.setFace(t < B.leaf + 0.9 ? 'smile' : 'deadpan');
-    if (t > B.leaf + 1.6) h.setFace('sad');
-    // the leaf skitters past (no snow, just one dry leaf)
-    const lt = t - B.leaf;
-    leaf.visible = lt > -0.2 && lt < 2.6;
-    if (leaf.visible) {
-      const x = 9 - lt * 7.5;
-      leaf.position.set(x, 0.35 + 0.3 * Math.abs(Math.sin(lt * 7)) + 0.6 * Math.max(0, Math.sin(lt * 2.2)), -1.6 + 0.4 * Math.sin(lt * 3));
-      leaf.rotation.set(lt * 9, lt * 6, lt * 11);
-    }
-    const da = dust.geometry.attributes.position.array;
-    dseed.forEach(([a, b, c], i) => {
-      const u = lt * (1.5 + a) + b * 3;
-      da[i * 3] = 9 - ((u * 5) % 18) + (c - 0.5);
-      da[i * 3 + 1] = 0.05 + 0.6 * a * Math.abs(Math.sin(u * 2 + c * 6));
-      da[i * 3 + 2] = -3.2 + c * 3.5;
-    });
-    dust.geometry.attributes.position.needsUpdate = true;
-    dust.material.opacity = lt > 0 && lt < 2.4 ? 0.6 * Math.sin(Math.PI * lt / 2.4) : 0;
-    // Santa: also waiting for snow (the blackout cut)
-    resetPose(santa);
-    santa.root.visible = t >= B.count[2] - 0.25 && t < B.silence;
-    if (santa.root.visible) {
-      santa.root.position.set(-0.4, 0, 1.0); santa.root.rotation.y = Math.PI - 0.25;
-      santa.neck.rotation.x = -0.45; santa.setFace('santa');
-      santa.armL.rotation.x = -0.4; santa.armR.rotation.x = -0.4;
+    setGoggles(h.goggles, 1);
+    if (t < B.follow) {
+      // at the barrier, looking out over the valley; the head starts going with the bass
+      h.root.position.set(0, 0, 2.6); h.root.rotation.y = 0;
+      idle(h, t, 0.4);
+      h.neck.rotation.x = 0.12 + 0.1 * pulse * heard;
+      h.neck.rotation.y = -0.25 * easeInOut(seg(t, B.bass, B.bass + 0.5));
+      h.setFace(t > B.bass + 0.3 ? 'smirk' : 'deadpan');
+    } else {
+      // follows it along the road
+      const u = t - B.follow;
+      h.root.position.set(3.0 - u * 2.2, 0, 1.0); h.root.rotation.y = -Math.PI / 2;
+      walk(h, u * 9.5, 1.0); h.setFace('smirk');
     }
   }
   return { scene, update, sign };
