@@ -20,8 +20,8 @@ SEQ = [('l1',V+'l1.mp3',0.2,'in this town, every excuse you say comes true.',['e
  ('l10',V+'l10.mp3',0.2,'"I\'m… busy."',['busy."'],430)]
 t, lines, b = 0.0, [], {}
 for i, f, g, cap, hl, y in SEQ:
-    t += g; d = dur(f); lines.append(dict(id=i, file=f, start=round(t,3), dur=round(d,3), end=round(t+d+0.25,3), cap=cap, hl=hl, y=y)); b[i] = round(t,3); t += d
-b['loop'] = DUR = round(t + 0.35, 3)
+    t += g; d = dur(f); lines.append(dict(id=i, say=cap, file=f, start=round(t,3), dur=round(d,3), end=round(t+d+0.25,3), cap=cap, hl=hl, y=y)); b[i] = round(t,3); t += d
+b['loop'] = DUR = round(t + 0.35, 3); b['grid'] = 1e3; b['hookEnd'] = b['l2']
 b['manCrash'] = 0.55; b['bunCrash'] = b['l2'] + 0.35; b['stare'] = b['l2'] + 1.35
 b['hairCrash'] = b['l4'] + 0.75; b['stuff'] = b['l4'] + 1.4; b['back'] = b['l4'] + 2.1
 b['ambStop'] = b['l5'] + 1.1; b['granHand'] = b['l5'] + 2.3

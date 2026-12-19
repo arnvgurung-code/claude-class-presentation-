@@ -103,8 +103,8 @@ export function buildV4Town() {
       heroAt();
     }
     if (m === 'v4stare') {             // "I'm starving!" -> giant burger; the whole town turns to stare at him
-      P(woman, 4.6, -12, -0.4); woman.armL.rotation.x = woman.armR.rotation.x = -2.6;
-      bun.visible = true; const k = seg(t, o.crash - 0.45, o.crash); bun.position.set(4.6, lerp(40, 0, k * k), -12.5); bun.rotation.y = t * 0.6;
+      P(woman, -6.0, -28, 0.4); woman.armL.rotation.x = woman.armR.rotation.x = -2.6;
+      bun.visible = true; const k = seg(t, o.crash - 0.45, o.crash); bun.position.set(-6.0, lerp(40, 0, k * k), -28.5); bun.rotation.y = t * 0.6;
       if (t > o.crash) { woman.root.position.y = -60; bun.scale.set(1 + 0.25 * Math.exp(-(t - o.crash) * 9), 1 - 0.2 * Math.exp(-(t - o.crash) * 9), 1 + 0.25 * Math.exp(-(t - o.crash) * 9)); } else bun.scale.setScalar(1);
       heroAt(); hero.setFace(t > o.stare ? 'smirk' : 'deadpan');
       if (t > o.stare) crowd.concat(watch.map((c) => ({ c }))).forEach((p2, i) => {
@@ -124,6 +124,7 @@ export function buildV4Town() {
     }
     if (m === 'v4hair') {              // "I'm washing my hair." -> a salon chair crashes in. He stuffs the envelope in; it's on the stylist's tray.
       heroAt(); hero.setFace(t < o.crash ? 'smirk' : 'wow');
+      if (hero.acc.hair) hero.acc.hair.position.y = 2.2 * easeOutBack(seg(t, o.crash, o.crash + 0.35));
       chair.visible = true; const k = seg(t, o.crash - 0.4, o.crash); chair.position.set(HERO[0] + 2.8, lerp(30, 0, k * k), HERO[2] - 1.0); chair.rotation.y = -0.6;
       chair.scale.setScalar(1 + 0.2 * Math.exp(-Math.max(0, t - o.crash) * 10) * (t > o.crash ? 1 : 0));
       P(stylist, HERO[0] + 5.6, HERO[2] - 1.2, -1.1); stylist.root.position.y = t < o.crash ? -60 : 0; stylist.armR.rotation.x = -1.4; stylist.setFace('grin');

@@ -19,6 +19,8 @@
   "jake3": 32.418,
   "l10": 33.514,
   "loop": 34.728,
+  "grid": 1000.0,
+  "hookEnd": 3.156,
   "manCrash": 0.55,
   "bunCrash": 3.5060000000000002,
   "stare": 4.506,
@@ -35,6 +37,7 @@
  "lines": [
   {
    "id": "l1",
+   "say": "in this town, every excuse you say comes true.",
    "file": "audio/vo/l1.mp3",
    "start": 0.2,
    "dur": 2.856,
@@ -48,6 +51,7 @@
   },
   {
    "id": "l2",
+   "say": "everyone watches what they say. except me.",
    "file": "audio/vo/l2.mp3",
    "start": 3.156,
    "dur": 2.448,
@@ -60,6 +64,7 @@
   },
   {
    "id": "l3",
+   "say": "because tonight, I'm going to need a lot of excuses.",
    "file": "audio/vo/l3.mp3",
    "start": 5.704,
    "dur": 2.976,
@@ -73,6 +78,7 @@
   },
   {
    "id": "jake1",
+   "say": "\"tonight. you in?\"",
    "file": "audio/vo_kokoro/jake1.wav",
    "start": 8.93,
    "dur": 0.843,
@@ -85,6 +91,7 @@
   },
   {
    "id": "l4",
+   "say": "\"I'm washing my hair.\"",
    "file": "audio/vo/l4.mp3",
    "start": 9.923,
    "dur": 1.272,
@@ -97,6 +104,7 @@
   },
   {
    "id": "l5",
+   "say": "\"my grandma's sick.\"",
    "file": "audio/vo/l5.mp3",
    "start": 12.795,
    "dur": 1.224,
@@ -109,6 +117,7 @@
   },
   {
    "id": "l6",
+   "say": "\"I'm dead.\"",
    "file": "audio/vo/l6.mp3",
    "start": 16.019,
    "dur": 0.864,
@@ -121,6 +130,7 @@
   },
   {
    "id": "l7",
+   "say": "\"I'm on the moon.\"",
    "file": "audio/vo/l7.mp3",
    "start": 18.883,
    "dur": 1.056,
@@ -133,6 +143,7 @@
   },
   {
    "id": "l8",
+   "say": "okay. I'm out of excuses.",
    "file": "audio/vo/l8.mp3",
    "start": 21.939,
    "dur": 1.896,
@@ -145,6 +156,7 @@
   },
   {
    "id": "l9",
+   "say": "\"fine. I have plans.\"",
    "file": "audio/vo/l9.mp3",
    "start": 24.335,
    "dur": 1.368,
@@ -157,6 +169,7 @@
   },
   {
    "id": "jake2",
+   "say": "\"you can't dodge your own plans.\"",
    "file": "audio/vo_kokoro/jake2.wav",
    "start": 26.903,
    "dur": 1.366,
@@ -170,6 +183,7 @@
   },
   {
    "id": "crowd2",
+   "say": "HE'S COMING!!",
    "file": "audio/vo_kokoro/crowd2.wav",
    "start": 28.57,
    "dur": 0.848,
@@ -182,6 +196,7 @@
   },
   {
    "id": "jake3",
+   "say": "\"free next week?\"",
    "file": "audio/vo_kokoro/jake3.wav",
    "start": 32.418,
    "dur": 0.897,
@@ -194,6 +209,7 @@
   },
   {
    "id": "l10",
+   "say": "\"I'm\u2026 busy.\"",
    "file": "audio/vo/l10.mp3",
    "start": 33.514,
    "dur": 0.864,
