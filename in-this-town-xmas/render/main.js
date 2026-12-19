@@ -53,7 +53,7 @@ const DAY = { atmos: 'day' }, NIGHT = { atmos: 'night' };
 const BEDCAM = [[1.2, 4.6, 1.6], [1.6, 4.6, 0.6], [3.9, 4.3, -3], [3.9, 4.3, -3], 46, 40];
 const SHOTS = [
   // everyone lives December 23rd once...
-  [0, B.h1b, 'town', 'town', [0, 30, 46], [0, 17, 25], [0, 0, -14], [0, 2.5, -3], 50, 46, 0.2],
+  [0, B.h1b, 'town', 'town', [0, 34, 52], [0, 9, 16], [0, 0, -16], [0, 4, -2], 56, 44, 0.5],
   // ...except me.
   [B.h1b, B.h2, 'town', 'town', [0, 5.0, 8.6], [0, 4.9, 7.3], [0, 4.5, 0], [0, 4.5, 0], 40, 36, 0.3],
   // say "next time" and you live it again. 46 times.
@@ -129,7 +129,8 @@ function pickShot(t) {
 }
 function setCamera(t) {
   const { s, ts } = pickShot(t);
-  const u = easeInOut(seg(ts, s[0], s[1]));
+  // the opening shot is already moving on frame one (a fast dive that settles); the rest ease in and out
+  const u = s === SHOTS[0] ? easeOut(0.18 + 0.82 * seg(ts, s[0], s[1])) : easeInOut(seg(ts, s[0], s[1]));
   camera.position.lerpVectors(V(s[4]), V(s[5]), u);
   tgt.lerpVectors(V(s[6]), V(s[7]), u);
   let fov = lerp(s[8], s[9], u);
