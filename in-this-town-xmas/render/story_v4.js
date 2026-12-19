@@ -139,7 +139,7 @@ export function buildV4Town() {
       if (t > o.stop) {
         if (t < o.hand) {
           const bob = 0.5 + 0.5 * Math.sin(t * 11);
-          gran.root.position.set(HERO[0] + 2.6, 0.3 + 0.5 * bob, HERO[2] + 3.2); gran.root.rotation.set(Math.PI / 2 - 0.25 - 0.18 * bob, -Math.PI / 2, 0, 'YXZ'); gran.neck.rotation.x = -0.9;
+          gran.root.position.set(HERO[0] + 3.2, 0.3 + 0.5 * bob, HERO[2] - 0.5); gran.root.rotation.set(Math.PI / 2 - 0.25 - 0.18 * bob, -Math.PI / 2, 0, 'YXZ'); gran.neck.rotation.x = -0.9;
           gran.armL.rotation.x = gran.armR.rotation.x = -Math.PI / 2 - 0.2 + 0.25 * bob; gran.setFace('grin');
         } else {
           gran.root.rotation.set(0, 0, 0); P(gran, HERO[0] + 2.2, HERO[2] + 0.2, -Math.PI / 2 + 0.2); gran.setFace('grin'); gran.armR.rotation.x = -1.4;
@@ -152,8 +152,8 @@ export function buildV4Town() {
       hero.root.position.set(HERO[0], 1.6, HERO[2] + 0.5); hero.root.rotation.set(-Math.PI / 2, 0, 0); hero.armL.rotation.z = 0.15; hero.armR.rotation.z = -0.15; hero.setFace('deadpan');
       envAt(HERO[0], 3.0, HERO[2] - 0.6); env.rotation.x = -Math.PI / 2;
       watch.forEach((c, i) => {
-        resetPose(c); const kk = seg(u, i * 0.05, 0.9 + i * 0.05); const side = i % 2 ? 1 : -1;
-        P(c, HERO[0] + side * (3 + (i % 3) * 1.3), lerp(HERO[2] - 18, HERO[2] + 12, kk) - i * 1.5, 0); walk(c, t * 4 + i, 0.6);
+        resetPose(c); const kk = seg(u, i * 0.05, 0.9 + i * 0.05); const side = -1;
+        P(c, HERO[0] + side * (3.2 + (i % 3) * 1.4), lerp(HERO[2] - 18, HERO[2] + 12, kk) - i * 1.5, 0); walk(c, t * 4 + i, 0.6);
         c.setFace(i % 3 ? 'sad' : 'wow'); c.armR.rotation.x = -1.5; trumpets[i].visible = true; c.root.visible = true;
       });
     } else hero.root.rotation.x = 0;
