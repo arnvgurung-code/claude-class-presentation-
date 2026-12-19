@@ -94,8 +94,8 @@ export function buildV4Town() {
     if (m === 'v4hook') {              // 0-1: "I'M DROWNING IN WORK!" -> paper avalanche
       P(man, 3.2, -9, 0.4); man.setFace(t < o.crash ? 'wow' : 'sad'); man.armL.rotation.x = man.armR.rotation.x = -2.8;
       papers.forEach((q, i) => {
-        const k = seg(t, o.crash + q.d * 0.5, o.crash + q.d * 0.5 + 0.55);
-        q.p.visible = t > o.crash - 0.3;
+        const k = seg(t, o.crash - 0.35 + q.d * 0.7, o.crash + q.d * 0.7 + 0.35);
+        q.p.visible = true;
         const y = Math.max(0.05 + (i % 30) * 0.07, lerp(q.h, 0.05 + (i % 30) * 0.07, k * k));
         q.p.position.set(3.2 + q.x * (0.3 + 0.7 * k), y, -9 + q.z * (0.3 + 0.7 * k)); q.p.rotation.set(q.r * (1 - k), q.s * t * (1 - k), q.r * 0.3);
       });
