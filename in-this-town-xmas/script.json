@@ -1,175 +1,163 @@
 [
  {
   "id": "hk1",
-  "say": "In this town, on the twenty third of December... people disappear.",
-  "cap": "in this town, on 23 december… people disappear.",
+  "say": "In this town, December twenty third repeats. Until you get it right.",
+  "cap": "in this town, december 23rd repeats. until you get it right.",
   "hl": [
-   "town,",
-   "23",
-   "disappear."
+   "23rd",
+   "repeats."
   ],
   "sid": 14
  },
  {
   "id": "hk2",
-  "say": "By midnight, everyone is gone. Except me. I'm always the one left behind.",
-  "cap": "by midnight everyone's gone. except me. i'm always the one left behind.",
+  "say": "I've lived this day forty six times.",
+  "cap": "i've lived this day 46 times.",
   "hl": [
-   "me.",
-   "behind."
+   "46"
   ],
   "sid": 14
  },
  {
-  "id": "gone1",
-  "say": "Seven PM. My roommate. Gone. Glitter on his pillow.",
-  "cap": "7 pm. my roommate. gone. glitter on his pillow.",
+  "id": "m1",
+  "say": "Stayed in. Reset.",
+  "cap": "stayed in. reset.",
   "hl": [
-   "gone.",
-   "glitter"
+   "reset."
   ],
   "sid": 14
  },
  {
-  "id": "gone2",
-  "say": "Eight PM. My whole floor. Forty seven doors. Nobody.",
-  "cap": "8 pm. my whole floor. 47 doors. nobody.",
+  "id": "m2",
+  "say": "Slept through it. Reset.",
+  "cap": "slept through it. reset.",
   "hl": [
-   "47",
-   "nobody."
+   "reset."
   ],
   "sid": 14
  },
  {
-  "id": "gone3",
-  "say": "Eight thirty. Even the warden. Just his whistle.",
-  "cap": "8:30. even the warden. just his whistle.",
+  "id": "m3",
+  "say": "Ran. Reset.",
+  "cap": "ran. reset.",
   "hl": [
-   "warden.",
-   "whistle."
+   "reset."
   ],
   "sid": 14
  },
  {
-  "id": "legend",
-  "say": "Legend says the hills take you, if you hear the music. And you never come back the same.",
-  "cap": "legend says the hills take you if you hear the music… and you never come back the same.",
-  "hl": [
-   "hills",
-   "music…"
-  ],
-  "sid": 14
- },
- {
-  "id": "inv",
-  "say": "This year, I wasn't staying behind. So I unlocked a skill.",
-  "cap": "this year, i wasn't staying behind. so i unlocked a skill.",
-  "hl": [
-   "skill."
-  ],
-  "sid": 14
- },
- {
-  "id": "sys_skill",
-  "say": "Skill unlocked. Party Sense.",
+  "id": "sys_warn",
+  "say": "Warning. Two loops remaining. Then you stay here. Forever.",
   "cap": "",
   "hl": [],
   "sid": 21
  },
  {
-  "id": "clue1",
-  "say": "Clue one. A wristband, with the date on it.",
-  "cap": "clue #1: a wristband. with the date on it.",
+  "id": "gone",
+  "say": "Every loop, at nine PM, everyone vanishes.",
+  "cap": "every loop, at 9 pm, everyone vanishes.",
   "hl": [
-   "#1:",
-   "wristband."
+   "vanishes."
   ],
   "sid": 14
  },
  {
-  "id": "clue2",
-  "say": "Clue two... the monkeys had party hats.",
-  "cap": "clue #2: the monkeys had party hats.",
+  "id": "alone",
+  "say": "Every loop, I'm alone at midnight.",
+  "cap": "every loop, i'm alone at midnight.",
   "hl": [
-   "#2:",
-   "party",
-   "hats."
+   "alone"
   ],
   "sid": 14
  },
  {
-  "id": "clue3",
-  "say": "Clue three. Bass. From the hills.",
-  "cap": "clue #3: bass. from the hills.",
+  "id": "c1",
+  "say": "A light from the sky.",
+  "cap": "a light from the sky.",
   "hl": [
-   "#3:",
-   "bass."
+   "light"
+  ],
+  "sid": 14
+ },
+ {
+  "id": "c2",
+  "say": "Figures with pointed ears.",
+  "cap": "figures with pointed ears.",
+  "hl": [
+   "pointed",
+   "ears."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "c3",
+  "say": "Tracks that aren't human.",
+  "cap": "tracks that aren't human.",
+  "hl": [
+   "human."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "c4",
+  "say": "And a hum... in no language I know.",
+  "cap": "and a hum… in no language i know.",
+  "hl": [
+   "hum…"
   ],
   "sid": 14
  },
  {
   "id": "follow",
-  "say": "Eight fifty nine. I followed the music.",
-  "cap": "8:59. i followed the music.",
+  "say": "Last loop. I followed the light.",
+  "cap": "last loop. i followed the light.",
   "hl": [
-   "8:59.",
-   "followed"
+   "last",
+   "loop."
   ],
   "sid": 14
  },
  {
-  "id": "sys_quest",
-  "say": "Quest complete. Forty eight found.",
+  "id": "count",
+  "say": "Three... two... one.",
+  "cap": "",
+  "hl": [],
+  "sid": 14
+ },
+ {
+  "id": "sys_win",
+  "say": "Loop broken.",
   "cap": "",
   "hl": [],
   "sid": 21
  },
  {
   "id": "found",
-  "say": "They weren't missing. They were all here. Even the warden!",
-  "cap": "they weren't missing. they were all here. even the warden!",
+  "say": "They weren't aliens. They were elves. Every single loop.",
+  "cap": "they weren't aliens. they were elves. every single loop.",
   "hl": [
-   "here.",
-   "warden!"
+   "elves."
   ],
   "sid": 14
  },
  {
   "id": "twist",
-  "say": "Nobody disappears on the twenty third. They just buy early bird.",
-  "cap": "nobody disappears on the 23rd. they just buy early bird.",
+  "say": "Forty nine loops... and early bird was there in loop one.",
+  "cap": "49 loops… and early bird was there in loop one.",
   "hl": [
    "early",
-   "bird."
-  ],
-  "sid": 14
- },
- {
-  "id": "reframe",
-  "say": "And I... was the only one who didn't.",
-  "cap": "and i… was the only one who didn't.",
-  "hl": [
-   "didn't."
-  ],
-  "sid": 14
- },
- {
-  "id": "echo",
-  "say": "In this town, on the twenty third, people disappear. This year... so did I.",
-  "cap": "in this town, on the 23rd, people disappear. this year… so did i.",
-  "hl": [
-   "so",
-   "did",
-   "i."
+   "bird",
+   "one."
   ],
   "sid": 14
  },
  {
   "id": "cta",
-  "say": "Don't be the one left behind.",
-  "cap": "don't be the one left behind.",
+  "say": "Don't wait for the next loop.",
+  "cap": "don't wait for the next loop.",
   "hl": [
-   "behind."
+   "next",
+   "loop."
   ],
   "sid": 14
  }

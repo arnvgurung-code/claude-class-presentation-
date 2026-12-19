@@ -35,49 +35,40 @@ def put(i, start, y=430, **kw):
     return start + d
 
 b = {}
-t = put('hk1', 0.08)                    # binocular POV: the crowd heading out (the answer, in plain sight)
-b['hookEnd'] = round(t + 0.12, 3)
-t = put('hk2', b['hookEnd'])            # cut to his window; the far-off party cuts out
-b['disappear'] = round(at['hk2'][0] + 0.55 * (at['hk2'][1] - at['hk2'][0]), 3)
-t = put('gone1', t + 0.22)              # the roommate's empty bed, glitter on the pillow
-b['bed'] = at['gone1'][0]; b['missing1'] = round(t - 0.30, 3)
-t = put('gone2', t + 0.18)              # the empty corridor, one party hat
-b['corridor'] = at['gone2'][0]
-t = put('gone3', t + 0.12)              # the warden's empty chair: his cap and whistle
-b['chair'] = at['gone3'][0]; b['missing2'] = round(t - 0.25, 3)
-t = put('legend', t + 0.25)             # the hills at night: the legend (misdirection)
-b['legend'] = at['legend'][0]
-t = put('inv', t + 0.20)                # turns round, goggles: unlocks a skill
-b['case'] = at['inv'][0]; b['grid'] = round(t + 0.04, 3); b['casefile'] = b['grid']
-put('sys_skill', b['casefile'] + 0.05, y=-999)
-t = put('clue1', b['casefile'] + 1.55)  # the roof: the 23 DEC wristband
-b['roof'] = round(b['casefile'] + 1.35, 3); b['band'] = round(at['clue1'][0] + 0.9, 3)
-t = put('clue2', t + 0.12)
-b['monkeys'] = at['clue2'][0]
-t = put('clue3', t + 0.12)
-b['road'] = at['clue3'][0]; b['bass'] = round(at['clue3'][0] + 0.7, 3)
-t = put('follow', t + 0.12)
-b['follow'] = at['follow'][0]
-b['cut0'] = round(t + 0.25, 3)
-b['cut1'] = round(b['cut0'] + 0.9, 3)
-b['count'] = [round(b['cut1'] + 0.10 + k * BT, 3) for k in range(3)]
-b['silence'] = round(b['count'][2] + BT, 3)
-R = round(b['silence'] + 0.24, 3)
+b['wake'] = 0.0                          # black, a bell, he jolts awake
+t = put('hk1', 0.45)
+b['hookEnd'] = round(t + 0.1, 3)
+t = put('hk2', b['hookEnd'])            # at the window, hollow-eyed
+b['m1'] = round(t + 0.25, 3); t = put('m1', b['m1'] + 0.1)     # LOOP 3: stayed in
+b['m2'] = round(t + 0.35, 3); t = put('m2', b['m2'] + 0.1)     # LOOP 9: slept
+b['m3'] = round(t + 0.35, 3); t = put('m3', b['m3'] + 0.1)     # LOOP 17: ran into the fog
+b['warn'] = round(t + 0.35, 3); t = put('sys_warn', b['warn'] + 0.15, y=-999)
+b['corridor'] = round(t + 0.3, 3); t = put('gone', b['corridor'] + 0.1)
+b['chair'] = round(t + 0.2, 3); t = put('alone', b['chair'] + 0.1)
+b['c1'] = round(t + 0.3, 3); t = put('c1', b['c1'] + 0.15)     # a green beam over the hostel
+b['c2'] = round(t + 0.3, 3); t = put('c2', b['c2'] + 0.15)     # pointed ears in the fog
+b['c3'] = round(t + 0.3, 3); t = put('c3', b['c3'] + 0.15)     # tracks round the road sign
+b['c4'] = round(t + 0.3, 3); t = put('c4', b['c4'] + 0.15)     # the hum
+b['follow'] = round(t + 0.35, 3); t = put('follow', b['follow'] + 0.1)
+b['cut0'] = round(t + 0.2, 3)
+b['count'] = [round(b['cut0'] + 0.5 + k * BT * 1.2, 3) for k in range(3)]
+put('count', b['count'][0] - 0.05, y=-999)
+b['silence'] = round(b['count'][2] + BT * 1.2, 3)
+R = round(b['silence'] + 0.3, 3)
 b['reveal'] = R
-b['success'] = round(R + 0.42, 3)
-put('sys_quest', b['success'] + 0.05, y=-999)
-b['club'] = round(R + 1.9, 3)
+b['success'] = round(R + 0.35, 3)
+put('sys_win', b['success'], y=-999)
+b['club'] = round(R + 1.4, 3)
 t = put('found', b['club'] + 0.05)
-t = put('twist', t + 0.15)
-b['twist'] = at['twist'][0]
-t = put('reframe', t + 0.25)
-b['reframe'] = at['reframe'][0]
-t = put('echo', t + 0.30)
-b['echo'] = at['echo'][0]
-t = put('cta', t + 0.25, y=450, size=84)
-b['cta'] = at['cta'][0]
-b['loop'] = round(t + 1.6, 3)
-DUR = round(b['loop'] + 0.50, 3)
+b['poster'] = round(t + 0.3, 3); t = put('twist', b['poster'] + 0.1)
+b['stamp'] = round(t - 0.6, 3)
+b['loop'] = round(t + 0.6, 3)            # bell: he jolts awake, the first frame again
+t = put('cta', b['loop'] + 0.2, y=450, size=84)
+b['cta'] = round(b['loop'] + 0.1, 3)
+DUR = round(t + 1.4, 3)
+# beats the sets still read, mapped onto this plot (1e3 = never)
+b.update(disappear=b['hookEnd'], bed=b['m1'], case=1e3, missing1=b['corridor'], missing2=b['chair'], grid=b['c1'],
+         casefile=b['c1'], roof=1e3, band=1e3, monkeys=1e3, road=b['c2'], bass=b['c1'], cut1=round(b['cut0'] + 0.5, 3))
 
 # 3-2-1 over the blackout cuts
 for k, n in enumerate(['3', '2', '1']):

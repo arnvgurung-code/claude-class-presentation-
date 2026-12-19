@@ -225,6 +225,10 @@ export function buildRoom(cfg, TL) {
   scene.add(glitter);
   // the corridor: one party hat on the floor
   const lostHat = new THREE.Group(); { const ph = partyHat(); ph.position.y = -1.85; lostHat.add(ph); } lostHat.scale.setScalar(1.15); scene.add(lostHat);
+  glitter.visible = false; lostHat.visible = false;   // Loop 49: no party hints before the drop
+  // the EARLY BIRD poster, on the wall in every loop (rewatchers can find it)
+  const poster = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.6), new THREE.MeshBasicMaterial({ map: labelTex([{ text: 'EARLY' }, { text: 'BIRD' }, { text: '23 DEC', size: 64, color: '#c8102e' }], { w: 380, h: 520, bg: '#ffd23f', fg: '#1b1b1b', size: 92, border: '#c8102e' }), color: new THREE.Color(0.9, 0.9, 0.9) }));
+  poster.position.set(3.4, 5.1, 5.85); poster.rotation.y = Math.PI; scene.add(poster);
   // the warden's chair: cap and whistle left on the seat
   const chair = new THREE.Group();
   const chM = U.plastic('#e9e6dc', { rough: 0.45 });
@@ -505,7 +509,7 @@ export function buildRoad(cfg, TL) {
 
   sled.visible = false; sled2.visible = false; leaf.visible = false; dust.visible = false; santa.root.visible = false;
   // clue #3: somewhere down in the valley, something is pulsing to a beat
-  const src = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.softDotTexture(), color: new THREE.Color(1.0, 0.25, 0.75), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const src = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.softDotTexture(), color: new THREE.Color(0.25, 1.0, 0.45), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   src.position.set(-26, -30, 118); scene.add(src);
   const BPS = TL.bpm / 60;
   function update(t) {

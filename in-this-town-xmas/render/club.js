@@ -126,6 +126,12 @@ export function buildClub(cfg, TL) {
 
   const beatAt = (t) => (t - R) * TL.bpm / 60;
   const pal = [new THREE.Color('#ff2d3d'), new THREE.Color('#2dff6a'), new THREE.Color('#ffc43d'), new THREE.Color('#ff3dd1'), new THREE.Color('#2de0ff')];
+  // Loop 49: everybody inside wears elf ears
+  const elfEars = (c, skin = '#f1c9a5') => {
+    const m = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.7 });
+    for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.62, 10), m); e.position.set(0.6 * sx, 0.62, 0.0); e.rotation.z = -1.05 * sx; c.neck.add(e); }
+  };
+  people.forEach((p) => elfEars(p.c)); elfEars(warden, '#a8754f'); elfEars(hero);
   function update(t, shot) {
     const beat = beatAt(t);
     const bk = shot && shot.opt && shot.opt.beams !== undefined ? shot.opt.beams : 1;
