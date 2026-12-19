@@ -250,7 +250,7 @@ export function buildTownDay() {
       if (m === 'gran' || m === 'chalk') p2.c.root.visible = false;   // nobody walks into the lens
     }
   }
-  return { scene, update, look: [1.0, 0.25, 0.4, 0.92] };
+  return { scene, update, look: [1.0, 0.25, 0.4, 0.92], cast: { hero, jake, gran, warden, crowd, watch, dog } };
 }
 
 // =====================================================================

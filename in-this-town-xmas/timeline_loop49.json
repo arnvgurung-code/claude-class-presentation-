@@ -1,0 +1,462 @@
+{
+ "fps": 30,
+ "bpm": 128,
+ "duration": 69.838,
+ "tempo": 1.0,
+ "beats": {
+  "h1a": 0.0,
+  "yes": 1.468,
+  "h1b": 1.823,
+  "h2a": 2.728,
+  "h2b": 3.791,
+  "h2c": 5.843,
+  "f1": 7.064,
+  "rs1": 9.525,
+  "f2": 10.597,
+  "rs2": 13.686,
+  "f3": 14.759,
+  "rs3": 19.189,
+  "f4": 20.266,
+  "rs4": 24.199,
+  "f5": 25.277,
+  "rs5": 29.132,
+  "sys_warn": 30.16,
+  "gone": 33.894,
+  "rj": 36.492,
+  "rw": 37.596,
+  "rd": 38.364,
+  "knock": 39.84,
+  "c1": 43.456,
+  "c2": 44.768,
+  "c3": 46.344,
+  "c4": 47.824,
+  "last": 50.05,
+  "open": 52.656,
+  "silence": 53.53,
+  "burst": 54.43,
+  "jake": 55.13,
+  "crowd": 56.16,
+  "found": 58.002,
+  "head": 59.838,
+  "card": 61.558,
+  "morn": 64.758,
+  "end": 67.292,
+  "rs6": 68.96,
+  "loop": 69.838,
+  "cta": 61.558,
+  "grid": 1000.0,
+  "hookEnd": 1.823
+ },
+ "montage": [],
+ "lines": [
+  {
+   "id": "h1a",
+   "start": 0.25,
+   "dur": 1.523,
+   "end": 2.023,
+   "say": "In this town, everyone says yes...",
+   "cap": "in this town, everyone says yes…",
+   "hl": [
+    "yes…"
+   ],
+   "y": 430
+  },
+  {
+   "id": "h1b",
+   "start": 1.873,
+   "dur": 0.705,
+   "end": 2.828,
+   "say": "except me.",
+   "cap": "except me.",
+   "hl": [
+    "me."
+   ],
+   "y": 430
+  },
+  {
+   "id": "h2a",
+   "start": 2.808,
+   "dur": 0.933,
+   "end": 3.991,
+   "say": "I say next time.",
+   "cap": "i say \"next time\".",
+   "hl": [
+    "\"next",
+    "time\"."
+   ],
+   "y": 430
+  },
+  {
+   "id": "h2b",
+   "start": 3.841,
+   "dur": 1.952,
+   "end": 6.043,
+   "say": "And every time I do, I relive the day.",
+   "cap": "and every time i do, i relive the day.",
+   "hl": [
+    "relive"
+   ],
+   "y": 430
+  },
+  {
+   "id": "h2c",
+   "start": 5.893,
+   "dur": 0.971,
+   "end": 7.114,
+   "say": "Forty six times.",
+   "cap": "46 times.",
+   "hl": [
+    "46"
+   ],
+   "y": 430
+  },
+  {
+   "id": "f1",
+   "start": 7.144,
+   "dur": 2.181,
+   "end": 9.575,
+   "say": "Loop three. I'm washing my hair. I don't have hair.",
+   "cap": "loop 3. \"i'm washing my hair.\" i don't have hair.",
+   "hl": [
+    "hair."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rs1",
+   "start": 9.645,
+   "dur": 0.652,
+   "end": 10.547,
+   "say": "Reset.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  },
+  {
+   "id": "f2",
+   "start": 10.677,
+   "dur": 2.809,
+   "end": 13.736,
+   "say": "Loop twelve. My grandma's sick. Grandma was doing push ups outside my door.",
+   "cap": "loop 12. \"my grandma's sick.\" grandma was doing push-ups outside my door.",
+   "hl": [
+    "push-ups"
+   ],
+   "y": 430
+  },
+  {
+   "id": "rs2",
+   "start": 13.806,
+   "dur": 0.653,
+   "end": 14.709,
+   "say": "Reset.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  },
+  {
+   "id": "f3",
+   "start": 14.839,
+   "dur": 4.15,
+   "end": 19.239,
+   "say": "Loop seventeen. My cat is sick. I don't have a cat. The warden brought me one.",
+   "cap": "loop 17. \"my cat is sick.\" i don't have a cat. the warden brought me one.",
+   "hl": [
+    "cat.",
+    "one."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rs3",
+   "start": 19.309,
+   "dur": 0.657,
+   "end": 20.216,
+   "say": "Reset.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  },
+  {
+   "id": "f4",
+   "start": 20.346,
+   "dur": 3.653,
+   "end": 24.249,
+   "say": "Loop thirty. I hid in the warden's office. He was already holding a sign... Loop thirty.",
+   "cap": "loop 30. i hid in the warden's office. he was already holding a sign… \"loop 30.\"",
+   "hl": [
+    "sign…",
+    "30.\""
+   ],
+   "y": 430
+  },
+  {
+   "id": "rs4",
+   "start": 24.319,
+   "dur": 0.658,
+   "end": 25.227,
+   "say": "Reset.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  },
+  {
+   "id": "f5",
+   "start": 25.357,
+   "dur": 3.575,
+   "end": 29.182,
+   "say": "Loop forty. I faked my own death. Jake drew a chalk outline... and went anyway.",
+   "cap": "loop 40. i faked my own death. jake drew a chalk outline… and went anyway.",
+   "hl": [
+    "death.",
+    "anyway."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rs5",
+   "start": 29.252,
+   "dur": 0.658,
+   "end": 30.16,
+   "say": "Reset.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  },
+  {
+   "id": "sys_warn",
+   "start": 30.41,
+   "dur": 3.234,
+   "end": 33.894,
+   "say": "Warning. Two loops remaining. Then you stay here. Forever.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  },
+  {
+   "id": "gone",
+   "start": 33.974,
+   "dur": 2.398,
+   "end": 36.622,
+   "say": "Every loop, at nine PM, everyone vanishes.",
+   "cap": "every loop, at 9 pm, everyone vanishes.",
+   "hl": [
+    "vanishes."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rj",
+   "start": 36.542,
+   "dur": 0.934,
+   "end": 37.726,
+   "say": "My roommate Jake.",
+   "cap": "my roommate jake.",
+   "hl": [
+    "jake."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rw",
+   "start": 37.646,
+   "dur": 0.598,
+   "end": 38.494,
+   "say": "The warden.",
+   "cap": "the warden.",
+   "hl": [
+    "warden."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rd",
+   "start": 38.414,
+   "dur": 1.126,
+   "end": 39.79,
+   "say": "Even the warden's dog.",
+   "cap": "even the warden's dog.",
+   "hl": [
+    "dog."
+   ],
+   "y": 430
+  },
+  {
+   "id": "knock",
+   "start": 39.92,
+   "dur": 3.286,
+   "end": 43.456,
+   "say": "Then something knocks on my door. And every time, I say next time.",
+   "cap": "then something knocks on my door. and every time, i say \"next time\".",
+   "hl": [
+    "knocks",
+    "\"next",
+    "time\"."
+   ],
+   "y": 430
+  },
+  {
+   "id": "c1",
+   "start": 43.536,
+   "dur": 0.982,
+   "end": 44.768,
+   "say": "A light in the sky.",
+   "cap": "a light in the sky.",
+   "hl": [
+    "light"
+   ],
+   "y": 430
+  },
+  {
+   "id": "c2",
+   "start": 44.848,
+   "dur": 1.246,
+   "end": 46.344,
+   "say": "Pointed ears at my window.",
+   "cap": "pointed ears at my window.",
+   "hl": [
+    "pointed",
+    "ears"
+   ],
+   "y": 430
+  },
+  {
+   "id": "c3",
+   "start": 46.424,
+   "dur": 1.15,
+   "end": 47.824,
+   "say": "Tracks that aren't human.",
+   "cap": "tracks that aren't human.",
+   "hl": [
+    "human."
+   ],
+   "y": 430
+  },
+  {
+   "id": "c4",
+   "start": 47.904,
+   "dur": 1.846,
+   "end": 50.0,
+   "say": "And a hum... the warden hums it too.",
+   "cap": "and a hum… the warden hums it too.",
+   "hl": [
+    "hum…",
+    "too."
+   ],
+   "y": 430
+  },
+  {
+   "id": "last",
+   "start": 50.13,
+   "dur": 2.326,
+   "end": 52.706,
+   "say": "Last loop. Knock knock. I didn't say it.",
+   "cap": "last loop. knock knock. i didn't say it.",
+   "hl": [
+    "didn't"
+   ],
+   "y": 430
+  },
+  {
+   "id": "open",
+   "start": 52.736,
+   "dur": 0.694,
+   "end": 53.68,
+   "say": "I opened the door.",
+   "cap": "i opened the door.",
+   "hl": [
+    "opened"
+   ],
+   "y": 430
+  },
+  {
+   "id": "jake",
+   "start": 55.18,
+   "dur": 0.9,
+   "end": 56.33,
+   "say": "Wait... he said yes?",
+   "cap": "wait… he said yes?",
+   "hl": [
+    "yes?"
+   ],
+   "y": 430
+  },
+  {
+   "id": "crowd",
+   "start": 56.21,
+   "dur": 1.592,
+   "end": 58.052,
+   "say": "He said yes!",
+   "cap": "HE SAID YES!",
+   "hl": [
+    "YES!"
+   ],
+   "y": 430,
+   "size": 120
+  },
+  {
+   "id": "found",
+   "start": 58.082,
+   "dur": 1.606,
+   "end": 59.938,
+   "say": "They weren't aliens. They were elves.",
+   "cap": "they weren't aliens. they were elves.",
+   "hl": [
+    "elves."
+   ],
+   "y": 430
+  },
+  {
+   "id": "head",
+   "start": 59.918,
+   "dur": 1.39,
+   "end": 61.558,
+   "say": "And the warden? Head elf.",
+   "cap": "and the warden? head elf.",
+   "hl": [
+    "head",
+    "elf."
+   ],
+   "y": 430
+  },
+  {
+   "id": "morn",
+   "start": 64.838,
+   "dur": 2.254,
+   "end": 67.342,
+   "say": "Next morning. December twenty fourth. Finally.",
+   "cap": "next morning. december 24th. finally.",
+   "hl": [
+    "24th.",
+    "finally."
+   ],
+   "y": 430
+  },
+  {
+   "id": "end",
+   "start": 67.372,
+   "dur": 1.438,
+   "end": 69.06,
+   "say": "Then Jake said next time.",
+   "cap": "then jake said \"next time\".",
+   "hl": [
+    "\"next",
+    "time\"."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rs6",
+   "start": 69.06,
+   "dur": 0.658,
+   "end": 69.968,
+   "say": "Reset.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  }
+ ],
+ "revealTime": 54.43,
+ "ctaTime": 61.558,
+ "dropTime": 54.43
+}
