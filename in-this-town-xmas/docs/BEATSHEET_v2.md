@@ -19,3 +19,16 @@
 | 30.0 | TWIST 2 (re-reads the opening) | Warden in elf hat, HEAD ELF stamp; poster SOLD OUT | N: "The warden ran the loop. All forty-six… just to get me out." | — |
 | 33.0 | CTA | End card over the party: CHAPTER 2: ELVES · THE WEEKEND PROJECT · 23 DEC · early bird tickets are live · LINK IN BIO | — | — |
 | 36.5 | LOOP | Jake to camera | JAKE: "Same time… next time?" → RESET → frame 1 | Rewatch: spot the elf clues |
+
+## v3.1 fix (user feedback: every question must be ANSWERED within ~3 s, and the answer opens the next one)
+Not yet approved by the user. Changes vs the table above:
+- After "Jake asks me one thing": answer why he says no -> N: "I don't do crowds. So: next time."
+- Loop 30: warden answers on screen -> WARDEN: "I remember every loop, kid." (opens: why him? answered by HEAD ELF twist)
+- Loop 40: N: "...and stopped asking. Now I want to say yes. Nobody's asking."
+- SYSTEM: "Two loops left. Then December 23rd forever."
+- Jake back at the party answers "did he lose his friend".
+
+## Next session
+1. Get approval for v3.1 (keep replies SHORT, user is low on usage).
+2. Send the final recording list (one short message).
+3. Cut the recording, update script.json/timeline/main.js (B.h2 refs are stale; failed patch anchor near pickShot), storyboard sheet, hook test, full render.
