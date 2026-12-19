@@ -82,8 +82,8 @@ const SHOTS = [
   // clue #2: up on the water tanks
   [B.monkeys, B.road, 'roof', [-2.0, 3.4, -2.6], [-2.7, 3.6, -3.7], [-8.4, 4.8, -9.4], [-8.4, 4.9, -9.4], 50, 46, null, 0.3],
   // clue #3: bass from the valley, then the pull-back finds the road sign
-  [B.road, B.road + 1.6, 'road', [0.5, 4.6, -8.6], [0.4, 4.5, -7.6], [0, 3.7, 1.5], [0, 3.8, 1.5], 48, 46, null, 0.3],
-  [B.road + 1.6, B.follow, 'road', [0.4, 4.5, -7.2], [-2.6, 6.0, -17.5], [0, 3.8, 1.5], [-3.6, 3.6, 3.5], 46, 54, null, 0.3],
+  [B.road, (B.road + 0.55 * (B.follow - B.road)), 'road', [0.5, 4.6, -8.6], [0.4, 4.5, -7.6], [0, 3.7, 1.5], [0, 3.8, 1.5], 48, 46, null, 0.3],
+  [(B.road + 0.55 * (B.follow - B.road)), B.follow, 'road', [0.4, 4.5, -7.2], [-2.6, 6.0, -17.5], [0, 3.8, 1.5], [-3.6, 3.6, 3.5], 46, 54, null, 0.3],
   // "I followed it."
   [B.follow, B.cut0, 'road', [-7.5, 3.2, -2.6], [-6.9, 3.2, -2.3], [1.0, 3.8, 1.0], [0.0, 3.8, 1.0], 46, 44, null, 0.4],
   // the power cut runs down the hills and across the town

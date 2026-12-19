@@ -5,7 +5,7 @@ Writes audio/vo_kokoro/<id>.wav. The mixer uses these only when audio/vo/<id>.mp
 """
 import json, os, re, sys
 import numpy as np
-import sherpa_onnx
+import sherpa_onnx, subprocess
 from scipy.io import wavfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,4 +27,10 @@ for line in LINES:
     a = tts.generate(text, sid=line.get("sid", SID), speed=1.15)
     x = np.asarray(a.samples, dtype=np.float32)
     wavfile.write(os.path.join(out, line['id'] + '.wav'), a.sample_rate, x)
+    if line.get('sid', SID) != 21:
+        # the sped-up, high-pitched narrator (sample "B fenrir high1"): pitch up x1.32, then x1.08 faster
+        w = os.path.join(out, line['id'] + '.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', f'asetrate={a.sample_rate}*1.32,aresample={a.sample_rate},atempo=1.08', w + '.tmp.wav'], check=True)
+        os.replace(w + '.tmp.wav', w)
+        x = x[:int(len(x) / 1.4256)]
     print(line['id'], round(len(x) / a.sample_rate, 2), 's', text)

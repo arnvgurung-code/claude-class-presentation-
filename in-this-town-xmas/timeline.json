@@ -1,50 +1,50 @@
 {
  "fps": 30,
  "bpm": 128,
- "duration": 50.408,
+ "duration": 39.397,
  "tempo": 1.07,
  "beats": {
-  "hookEnd": 3.287,
-  "disappear": 5.124,
-  "bed": 6.847,
-  "missing1": 9.039,
-  "corridor": 9.519,
-  "chair": 12.29,
-  "missing2": 14.21,
-  "legend": 14.71,
-  "case": 18.605,
-  "grid": 21.354,
-  "casefile": 21.354,
-  "roof": 22.704,
-  "band": 23.804,
-  "monkeys": 25.001,
-  "road": 27.149,
-  "bass": 27.849,
-  "follow": 28.906,
-  "cut0": 30.87,
-  "cut1": 31.77,
+  "hookEnd": 2.381,
+  "disappear": 3.725,
+  "bed": 5.044,
+  "missing1": 6.586,
+  "corridor": 7.066,
+  "chair": 9.134,
+  "missing2": 10.451,
+  "legend": 10.951,
+  "case": 13.821,
+  "grid": 15.781,
+  "casefile": 15.781,
+  "roof": 17.131,
+  "band": 18.231,
+  "monkeys": 18.91,
+  "road": 20.445,
+  "bass": 21.145,
+  "follow": 21.733,
+  "cut0": 23.309,
+  "cut1": 24.209,
   "count": [
-   31.87,
-   32.339,
-   32.808
+   24.309,
+   24.778,
+   25.247
   ],
-  "silence": 33.277,
-  "reveal": 33.517,
-  "success": 33.937,
-  "club": 35.417,
-  "twist": 37.9,
-  "reframe": 41.095,
-  "echo": 43.32,
-  "cta": 47.04,
-  "loop": 49.908
+  "silence": 25.716,
+  "reveal": 25.956,
+  "success": 26.376,
+  "club": 27.856,
+  "twist": 29.693,
+  "reframe": 32.075,
+  "echo": 33.718,
+  "cta": 36.392,
+  "loop": 38.897
  },
  "montage": [],
  "lines": [
   {
    "id": "hk1",
    "start": 0.08,
-   "dur": 3.087,
-   "end": 3.417,
+   "dur": 2.181,
+   "end": 2.511,
    "say": "In this town, on the twenty third of December... people disappear.",
    "cap": "in this town, on 23 december… people disappear.",
    "hl": [
@@ -56,9 +56,9 @@
   },
   {
    "id": "hk2",
-   "start": 3.287,
-   "dur": 3.34,
-   "end": 6.877,
+   "start": 2.381,
+   "dur": 2.443,
+   "end": 5.074,
    "say": "By midnight, everyone is gone. Except me. I'm always the one left behind.",
    "cap": "by midnight everyone's gone. except me. i'm always the one left behind.",
    "hl": [
@@ -69,9 +69,9 @@
   },
   {
    "id": "gone1",
-   "start": 6.847,
-   "dur": 2.492,
-   "end": 9.589,
+   "start": 5.044,
+   "dur": 1.842,
+   "end": 7.136,
    "say": "Seven PM. My roommate. Gone. Glitter on his pillow.",
    "cap": "7 pm. my roommate. gone. glitter on his pillow.",
    "hl": [
@@ -82,9 +82,9 @@
   },
   {
    "id": "gone2",
-   "start": 9.519,
-   "dur": 2.651,
-   "end": 12.42,
+   "start": 7.066,
+   "dur": 1.948,
+   "end": 9.264,
    "say": "Eight PM. My whole floor. Forty seven doors. Nobody.",
    "cap": "8 pm. my whole floor. 47 doors. nobody.",
    "hl": [
@@ -95,9 +95,9 @@
   },
   {
    "id": "gone3",
-   "start": 12.29,
-   "dur": 2.17,
-   "end": 14.71,
+   "start": 9.134,
+   "dur": 1.567,
+   "end": 10.951,
    "say": "Eight thirty. Even the warden. Just his whistle.",
    "cap": "8:30. even the warden. just his whistle.",
    "hl": [
@@ -108,9 +108,9 @@
   },
   {
    "id": "legend",
-   "start": 14.71,
-   "dur": 3.695,
-   "end": 18.655,
+   "start": 10.951,
+   "dur": 2.67,
+   "end": 13.871,
    "say": "Legend says the hills take you, if you hear the music. And you never come back the same.",
    "cap": "legend says the hills take you if you hear the music… and you never come back the same.",
    "hl": [
@@ -121,9 +121,9 @@
   },
   {
    "id": "inv",
-   "start": 18.605,
-   "dur": 2.709,
-   "end": 21.564,
+   "start": 13.821,
+   "dur": 1.92,
+   "end": 15.991,
    "say": "This year, I wasn't staying behind. So I unlocked a skill.",
    "cap": "this year, i wasn't staying behind. so i unlocked a skill.",
    "hl": [
@@ -133,9 +133,9 @@
   },
   {
    "id": "sys_skill",
-   "start": 21.404,
+   "start": 15.831,
    "dur": 1.765,
-   "end": 23.419,
+   "end": 17.846,
    "say": "Skill unlocked. Party Sense.",
    "cap": "",
    "hl": [],
@@ -143,9 +143,9 @@
   },
   {
    "id": "clue1",
-   "start": 22.904,
-   "dur": 1.977,
-   "end": 25.131,
+   "start": 17.331,
+   "dur": 1.459,
+   "end": 19.04,
    "say": "Clue one. A wristband, with the date on it.",
    "cap": "clue #1: a wristband. with the date on it.",
    "hl": [
@@ -156,9 +156,9 @@
   },
   {
    "id": "clue2",
-   "start": 25.001,
-   "dur": 2.028,
-   "end": 27.279,
+   "start": 18.91,
+   "dur": 1.415,
+   "end": 20.575,
    "say": "Clue two... the monkeys had party hats.",
    "cap": "clue #2: the monkeys had party hats.",
    "hl": [
@@ -170,9 +170,9 @@
   },
   {
    "id": "clue3",
-   "start": 27.149,
-   "dur": 1.637,
-   "end": 29.036,
+   "start": 20.445,
+   "dur": 1.168,
+   "end": 21.863,
    "say": "Clue three. Bass. From the hills.",
    "cap": "clue #3: bass. from the hills.",
    "hl": [
@@ -183,9 +183,9 @@
   },
   {
    "id": "follow",
-   "start": 28.906,
-   "dur": 1.714,
-   "end": 30.87,
+   "start": 21.733,
+   "dur": 1.326,
+   "end": 23.309,
    "say": "Eight fifty nine. I followed the music.",
    "cap": "8:59. i followed the music.",
    "hl": [
@@ -196,9 +196,9 @@
   },
   {
    "id": "sys_quest",
-   "start": 33.987,
-   "dur": 1.829,
-   "end": 36.066,
+   "start": 26.426,
+   "dur": 1.828,
+   "end": 28.504,
    "say": "Quest complete. Forty eight found.",
    "cap": "",
    "hl": [],
@@ -206,9 +206,9 @@
   },
   {
    "id": "found",
-   "start": 35.467,
-   "dur": 2.283,
-   "end": 38.0,
+   "start": 27.906,
+   "dur": 1.637,
+   "end": 29.793,
    "say": "They weren't missing. They were all here. Even the warden!",
    "cap": "they weren't missing. they were all here. even the warden!",
    "hl": [
@@ -219,9 +219,9 @@
   },
   {
    "id": "twist",
-   "start": 37.9,
-   "dur": 2.945,
-   "end": 41.095,
+   "start": 29.693,
+   "dur": 2.132,
+   "end": 32.075,
    "say": "Nobody disappears on the twenty third. They just buy early bird.",
    "cap": "nobody disappears on the 23rd. they just buy early bird.",
    "hl": [
@@ -232,9 +232,9 @@
   },
   {
    "id": "reframe",
-   "start": 41.095,
-   "dur": 1.925,
-   "end": 43.27,
+   "start": 32.075,
+   "dur": 1.343,
+   "end": 33.668,
    "say": "And I... was the only one who didn't.",
    "cap": "and i… was the only one who didn't.",
    "hl": [
@@ -244,9 +244,9 @@
   },
   {
    "id": "echo",
-   "start": 43.32,
-   "dur": 3.47,
-   "end": 47.04,
+   "start": 33.718,
+   "dur": 2.424,
+   "end": 36.392,
    "say": "In this town, on the twenty third, people disappear. This year... so did I.",
    "cap": "in this town, on the 23rd, people disappear. this year… so did i.",
    "hl": [
@@ -258,9 +258,9 @@
   },
   {
    "id": "cta",
-   "start": 47.04,
-   "dur": 1.268,
-   "end": 48.558,
+   "start": 36.392,
+   "dur": 0.905,
+   "end": 37.547,
    "say": "Don't be the one left behind.",
    "cap": "don't be the one left behind.",
    "hl": [
@@ -271,8 +271,8 @@
   },
   {
    "id": "c3n",
-   "start": 31.87,
-   "end": 32.319,
+   "start": 24.309,
+   "end": 24.758,
    "cap": "3",
    "hl": [],
    "y": 560,
@@ -280,8 +280,8 @@
   },
   {
    "id": "c2n",
-   "start": 32.339,
-   "end": 32.788,
+   "start": 24.778,
+   "end": 25.227,
    "cap": "2",
    "hl": [],
    "y": 560,
@@ -289,8 +289,8 @@
   },
   {
    "id": "c1n",
-   "start": 32.808,
-   "end": 33.257,
+   "start": 25.247,
+   "end": 25.696,
    "cap": "1",
    "hl": [
     "1"
@@ -299,7 +299,7 @@
    "size": 280
   }
  ],
- "revealTime": 33.517,
- "ctaTime": 47.04,
- "dropTime": 33.517
+ "revealTime": 25.956,
+ "ctaTime": 36.392,
+ "dropTime": 25.956
 }
