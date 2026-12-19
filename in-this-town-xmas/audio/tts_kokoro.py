@@ -24,13 +24,13 @@ LINES = json.load(open(os.path.join(ROOT, 'script.json')))
 out = os.path.join(ROOT, 'audio', 'vo_kokoro'); os.makedirs(out, exist_ok=True)
 for line in LINES:
     text = re.sub(r'\[[^\]]*\]\s*', '', line['say']).replace('Santa', 'san ta')
-    a = tts.generate(text, sid=line.get("sid", SID), speed=1.15)
+    a = tts.generate(text, sid=line.get("sid", SID), speed=1.0)
     x = np.asarray(a.samples, dtype=np.float32)
     wavfile.write(os.path.join(out, line['id'] + '.wav'), a.sample_rate, x)
     if line.get('sid', SID) != 21:
         # the sped-up, high-pitched narrator (sample "B fenrir high1"): pitch up x1.32, then x1.08 faster
         w = os.path.join(out, line['id'] + '.wav')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', f'asetrate={a.sample_rate}*1.32,aresample={a.sample_rate},atempo=1.08', w + '.tmp.wav'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', f'asetrate={a.sample_rate}*1.25,aresample={a.sample_rate},atempo=0.92', w + '.tmp.wav'], check=True)
         os.replace(w + '.tmp.wav', w)
-        x = x[:int(len(x) / 1.4256)]
+        x = x[:int(len(x) / 1.15)]
     print(line['id'], round(len(x) / a.sample_rate, 2), 's', text)
