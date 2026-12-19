@@ -27,7 +27,7 @@ for line in LINES:
     a = tts.generate(text, sid=line.get("sid", SID), speed=1.0)
     x = np.asarray(a.samples, dtype=np.float32)
     wavfile.write(os.path.join(out, line['id'] + '.wav'), a.sample_rate, x)
-    if line.get('sid', SID) != 21:
+    if line.get('sid', SID) == 14:
         # the sped-up, high-pitched narrator (sample "B fenrir high1"): pitch up x1.32, then x1.08 faster
         w = os.path.join(out, line['id'] + '.wav')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', f'asetrate={a.sample_rate}*1.25,aresample={a.sample_rate},atempo=0.92', w + '.tmp.wav'], check=True)

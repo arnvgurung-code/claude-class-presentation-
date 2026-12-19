@@ -1,4 +1,4 @@
-"""Lays out the whole reel ("The disappearances") from the narrator line lengths.
+"""Lays out the whole reel ("Loop 49: next time") from the narrator line lengths.
 
   python3 tools/build_timeline.py        -> timeline.json and out/vo_timing.json
 
@@ -35,46 +35,38 @@ def put(i, start, y=430, **kw):
     return start + d
 
 b = {}
-b['wake'] = 0.0                          # black, a bell, he jolts awake
-t = put('hk1', 0.45)
-b['hookEnd'] = round(t + 0.1, 3)
-t = put('hk2', b['hookEnd'])            # at the window, hollow-eyed
-b['m1'] = round(t + 0.25, 3); t = put('m1', b['m1'] + 0.1)     # LOOP 3: stayed in
-b['m2'] = round(t + 0.35, 3); t = put('m2', b['m2'] + 0.1)     # LOOP 9: slept
-b['m3'] = round(t + 0.35, 3); t = put('m3', b['m3'] + 0.1)     # LOOP 17: ran into the fog
-b['warn'] = round(t + 0.35, 3); t = put('sys_warn', b['warn'] + 0.15, y=-999)
-b['corridor'] = round(t + 0.3, 3); t = put('gone', b['corridor'] + 0.1)
-b['chair'] = round(t + 0.2, 3); t = put('alone', b['chair'] + 0.1)
-b['c1'] = round(t + 0.3, 3); t = put('c1', b['c1'] + 0.15)     # a green beam over the hostel
-b['c2'] = round(t + 0.3, 3); t = put('c2', b['c2'] + 0.15)     # pointed ears in the fog
-b['c3'] = round(t + 0.3, 3); t = put('c3', b['c3'] + 0.15)     # tracks round the road sign
-b['c4'] = round(t + 0.3, 3); t = put('c4', b['c4'] + 0.15)     # the hum
-b['follow'] = round(t + 0.35, 3); t = put('follow', b['follow'] + 0.1)
-b['cut0'] = round(t + 0.2, 3)
-b['count'] = [round(b['cut0'] + 0.5 + k * BT * 1.2, 3) for k in range(3)]
-put('count', b['count'][0] - 0.05, y=-999)
-b['silence'] = round(b['count'][2] + BT * 1.2, 3)
-R = round(b['silence'] + 0.3, 3)
-b['reveal'] = R
-b['success'] = round(R + 0.35, 3)
-put('sys_win', b['success'], y=-999)
-b['club'] = round(R + 1.4, 3)
-t = put('found', b['club'] + 0.05)
-b['poster'] = round(t + 0.3, 3); t = put('twist', b['poster'] + 0.1)
-b['stamp'] = round(t - 0.6, 3)
-b['loop'] = round(t + 0.6, 3)            # bell: he jolts awake, the first frame again
-t = put('cta', b['loop'] + 0.2, y=450, size=84)
-b['cta'] = round(b['loop'] + 0.1, 3)
-DUR = round(t + 1.4, 3)
-# beats the sets still read, mapped onto this plot (1e3 = never)
-b.update(disappear=b['hookEnd'], bed=b['m1'], case=1e3, missing1=b['corridor'], missing2=b['chair'], grid=b['c1'],
-         casefile=b['c1'], roof=1e3, band=1e3, monkeys=1e3, road=b['c2'], bass=b['c1'], cut1=round(b['cut0'] + 0.5, 3))
-
-# 3-2-1 over the blackout cuts
-for k, n in enumerate(['3', '2', '1']):
-    t0 = b['count'][k]
-    lines.append(dict(id='c' + n + 'n', start=t0, end=round(t0 + BT - 0.02, 3), cap=n, hl=['1'] if n == '1' else [], y=560, size=280))
-
+def go(i, gap=0.12, lead=0.08, **kw):
+    """a shot cut `gap` after the last line, then line i starting `lead` into the shot"""
+    global t
+    b[i] = round(t + gap, 3); t = put(i, b[i] + lead, **kw); return b[i]
+t = 0.0
+b['h1a'] = 0.0; t = put('h1a', 0.25)                   # day, the whole town, a crowd
+go('h1b', 0.05, 0.05)                                    # hard cut: him, alone, deadpan
+go('h2', 0.25)                                           # his room, the calendar on 23
+for k, f in enumerate(['f1', 'f2', 'f3', 'f4'], 1):
+    go(f, 0.2)
+    b['rs%d' % k] = round(t + 0.2, 3); t = put('rs%d' % k, b['rs%d' % k] + 0.12, y=-999) + 0.1   # RESET: he jolts up in bed
+go('sys_warn', 0.15, 0.25, y=-999)
+go('gone', 0.25)
+for r in ('rj', 'rw', 'rd'): go(r, 0.12, 0.05)            # each one blinks out
+go('knock', 0.3)
+for c in ('c1', 'c2', 'c3', 'c4'): go(c, 0.25)
+go('last', 0.3)
+go('open', 0.2)
+b['silence'] = round(t + 0.1, 3); t = b['silence'] + 0.9   # no RESET. nothing.
+b['burst'] = round(t, 3); t += 0.7                       # the door: elves, light, noise
+go('jake', 0.0, 0.05)
+go('crowd', 0.08, 0.05, size=120)
+go('found', 0.2)
+go('head', 0.15)
+b['card'] = round(t + 0.25, 3); t = b['card'] + 2.8   # end card over the party
+go('morn', 0.4)
+go('end', 0.2)
+b['rs5'] = round(t + 0.15, 3); t = put('rs5', b['rs5'] + 0.1, y=-999)
+DUR = round(t + 0.12, 3)                                 # cut on RESET straight into frame one: it loops
+b['loop'] = DUR; b['cta'] = b['card']
+R = b['burst']
+b.update(grid=1e3, hookEnd=b['h1b'])   # names the old mixer library still reads
 b = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in b.items()}
 TL = dict(fps=FPS, bpm=BPM, duration=DUR, tempo=TEMPO, beats=b, montage=[], lines=lines,
           revealTime=R, ctaTime=b['cta'], dropTime=R)

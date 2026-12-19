@@ -1,47 +1,67 @@
 [
  {
-  "id": "hk1",
-  "say": "In this town, December twenty third repeats. Until you get it right.",
-  "cap": "in this town, december 23rd repeats. until you get it right.",
+  "id": "h1a",
+  "say": "In this town, everyone lives December twenty third once...",
+  "cap": "in this town, everyone lives december 23rd once…",
   "hl": [
-   "23rd",
-   "repeats."
+   "once…"
   ],
   "sid": 14
  },
  {
-  "id": "hk2",
-  "say": "I've lived this day forty six times.",
-  "cap": "i've lived this day 46 times.",
+  "id": "h1b",
+  "say": "except me.",
+  "cap": "except me.",
   "hl": [
+   "me."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "h2",
+  "say": "Say next time, and you live it again. I've said it forty six times.",
+  "cap": "say \"next time\", and you live it again. i've said it 46 times.",
+  "hl": [
+   "\"next",
+   "time\",",
    "46"
   ],
   "sid": 14
  },
  {
-  "id": "m1",
-  "say": "Stayed in. Reset.",
-  "cap": "stayed in. reset.",
+  "id": "f1",
+  "say": "Loop three. Assignment due. It was due in March.",
+  "cap": "loop 3. \"assignment due.\" it was due in march.",
   "hl": [
-   "reset."
+   "march."
   ],
   "sid": 14
  },
  {
-  "id": "m2",
-  "say": "Slept through it. Reset.",
-  "cap": "slept through it. reset.",
+  "id": "f2",
+  "say": "Loop nine. I'm sleepy. Slept fourteen hours. Woke up... on the twenty third.",
+  "cap": "loop 9. \"i'm sleepy.\" slept 14 hours. woke up… on the 23rd.",
   "hl": [
-   "reset."
+   "23rd."
   ],
   "sid": 14
  },
  {
-  "id": "m3",
-  "say": "Ran. Reset.",
-  "cap": "ran. reset.",
+  "id": "f3",
+  "say": "Loop seventeen. My cat is sick. I don't have a cat. The warden brought me one.",
+  "cap": "loop 17. \"my cat is sick.\" i don't have a cat. the warden brought me one.",
   "hl": [
-   "reset."
+   "cat.",
+   "one."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "f4",
+  "say": "Loop thirty. I asked the warden for help. He just sighed... Again?",
+  "cap": "loop 30. i asked the warden for help. he just sighed… \"again?\"",
+  "hl": [
+   "\"again?\""
   ],
   "sid": 14
  },
@@ -62,18 +82,47 @@
   "sid": 14
  },
  {
-  "id": "alone",
-  "say": "Every loop, I'm alone at midnight.",
-  "cap": "every loop, i'm alone at midnight.",
+  "id": "rj",
+  "say": "My roommate Jake.",
+  "cap": "my roommate jake.",
   "hl": [
-   "alone"
+   "jake."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "rw",
+  "say": "The warden.",
+  "cap": "the warden.",
+  "hl": [
+   "warden."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "rd",
+  "say": "Even the warden's dog.",
+  "cap": "even the warden's dog.",
+  "hl": [
+   "dog."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "knock",
+  "say": "Then something knocks on my door. And every time, I say next time.",
+  "cap": "then something knocks on my door. and every time, i say \"next time\".",
+  "hl": [
+   "knocks",
+   "\"next",
+   "time\"."
   ],
   "sid": 14
  },
  {
   "id": "c1",
-  "say": "A light from the sky.",
-  "cap": "a light from the sky.",
+  "say": "A light in the sky.",
+  "cap": "a light in the sky.",
   "hl": [
    "light"
   ],
@@ -81,11 +130,11 @@
  },
  {
   "id": "c2",
-  "say": "Figures with pointed ears.",
-  "cap": "figures with pointed ears.",
+  "say": "Pointed ears at my window.",
+  "cap": "pointed ears at my window.",
   "hl": [
    "pointed",
-   "ears."
+   "ears"
   ],
   "sid": 14
  },
@@ -100,65 +149,122 @@
  },
  {
   "id": "c4",
-  "say": "And a hum... in no language I know.",
-  "cap": "and a hum… in no language i know.",
+  "say": "And a hum... the warden hums it too.",
+  "cap": "and a hum… the warden hums it too.",
   "hl": [
-   "hum…"
+   "hum…",
+   "too."
   ],
   "sid": 14
  },
  {
-  "id": "follow",
-  "say": "Last loop. I followed the light.",
-  "cap": "last loop. i followed the light.",
+  "id": "last",
+  "say": "Last loop. Knock knock. I didn't say it.",
+  "cap": "last loop. knock knock. i didn't say it.",
   "hl": [
-   "last",
-   "loop."
+   "didn't"
   ],
   "sid": 14
  },
  {
-  "id": "count",
-  "say": "Three... two... one.",
-  "cap": "",
-  "hl": [],
+  "id": "open",
+  "say": "I opened the door.",
+  "cap": "i opened the door.",
+  "hl": [
+   "opened"
+  ],
   "sid": 14
  },
  {
-  "id": "sys_win",
-  "say": "Loop broken.",
-  "cap": "",
-  "hl": [],
-  "sid": 21
+  "id": "jake",
+  "say": "Wait... he said yes?",
+  "cap": "wait… he said yes?",
+  "hl": [
+   "yes?"
+  ],
+  "sid": 18
+ },
+ {
+  "id": "crowd",
+  "say": "He said yes!",
+  "cap": "HE SAID YES!",
+  "hl": [
+   "YES!"
+  ],
+  "sid": 26
  },
  {
   "id": "found",
-  "say": "They weren't aliens. They were elves. Every single loop.",
-  "cap": "they weren't aliens. they were elves. every single loop.",
+  "say": "They weren't aliens. They were elves.",
+  "cap": "they weren't aliens. they were elves.",
   "hl": [
    "elves."
   ],
   "sid": 14
  },
  {
-  "id": "twist",
-  "say": "Forty nine loops... and early bird was there in loop one.",
-  "cap": "49 loops… and early bird was there in loop one.",
+  "id": "head",
+  "say": "And the warden? Head elf.",
+  "cap": "and the warden? head elf.",
   "hl": [
-   "early",
-   "bird",
-   "one."
+   "head",
+   "elf."
   ],
   "sid": 14
  },
  {
-  "id": "cta",
-  "say": "Don't wait for the next loop.",
-  "cap": "don't wait for the next loop.",
+  "id": "morn",
+  "say": "Next morning. December twenty fourth. Finally.",
+  "cap": "next morning. december 24th. finally.",
   "hl": [
-   "next",
-   "loop."
+   "24th.",
+   "finally."
   ],
   "sid": 14
+ },
+ {
+  "id": "end",
+  "say": "Then Jake said next time.",
+  "cap": "then jake said \"next time\".",
+  "hl": [
+   "\"next",
+   "time\"."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "rs1",
+  "say": "Reset.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
+ },
+ {
+  "id": "rs2",
+  "say": "Reset.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
+ },
+ {
+  "id": "rs3",
+  "say": "Reset.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
+ },
+ {
+  "id": "rs4",
+  "say": "Reset.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
+ },
+ {
+  "id": "rs5",
+  "say": "Reset.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
  }
 ]
