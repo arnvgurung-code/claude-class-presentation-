@@ -1,44 +1,46 @@
 {
  "fps": 30,
  "bpm": 128,
- "duration": 65.929,
+ "duration": 70.296,
  "tempo": 1.0,
  "beats": {
   "h1a": 0.0,
   "h1b": 3.034,
   "h2": 3.98,
   "f1": 7.522,
-  "rs1": 10.32,
-  "f2": 11.392,
-  "rs2": 15.798,
-  "f3": 16.871,
-  "rs3": 21.301,
-  "f4": 22.378,
-  "rs4": 25.896,
-  "sys_warn": 26.924,
-  "gone": 30.658,
-  "rj": 33.256,
-  "rw": 34.36,
-  "rd": 35.128,
-  "knock": 36.604,
-  "c1": 40.22,
-  "c2": 41.532,
-  "c3": 43.108,
-  "c4": 44.588,
-  "last": 46.814,
-  "open": 49.42,
-  "silence": 50.294,
-  "burst": 51.194,
-  "jake": 51.894,
-  "crowd": 52.973,
-  "found": 54.093,
-  "head": 55.929,
-  "card": 57.649,
-  "morn": 60.849,
-  "end": 63.383,
-  "rs5": 65.051,
-  "loop": 65.929,
-  "cta": 57.649,
+  "rs1": 9.983,
+  "f2": 11.055,
+  "rs2": 14.144,
+  "f3": 15.217,
+  "rs3": 19.647,
+  "f4": 20.724,
+  "rs4": 24.657,
+  "f5": 25.735,
+  "rs5": 29.59,
+  "sys_warn": 30.618,
+  "gone": 34.352,
+  "rj": 36.95,
+  "rw": 38.054,
+  "rd": 38.822,
+  "knock": 40.298,
+  "c1": 43.914,
+  "c2": 45.226,
+  "c3": 46.802,
+  "c4": 48.282,
+  "last": 50.508,
+  "open": 53.114,
+  "silence": 53.988,
+  "burst": 54.888,
+  "jake": 55.588,
+  "crowd": 56.618,
+  "found": 58.46,
+  "head": 60.296,
+  "card": 62.016,
+  "morn": 65.216,
+  "end": 67.75,
+  "rs6": 69.418,
+  "loop": 70.296,
+  "cta": 62.016,
   "grid": 1000.0,
   "hookEnd": 3.034
  },
@@ -85,20 +87,20 @@
   {
    "id": "f1",
    "start": 7.602,
-   "dur": 2.518,
-   "end": 10.37,
-   "say": "Loop three. Assignment due. It was due in March.",
-   "cap": "loop 3. \"assignment due.\" it was due in march.",
+   "dur": 2.181,
+   "end": 10.033,
+   "say": "Loop three. I'm washing my hair. I don't have hair.",
+   "cap": "loop 3. \"i'm washing my hair.\" i don't have hair.",
    "hl": [
-    "march."
+    "hair."
    ],
    "y": 430
   },
   {
    "id": "rs1",
-   "start": 10.44,
+   "start": 10.103,
    "dur": 0.652,
-   "end": 11.342,
+   "end": 11.005,
    "say": "Reset.",
    "cap": "",
    "hl": [],
@@ -106,21 +108,21 @@
   },
   {
    "id": "f2",
-   "start": 11.472,
-   "dur": 4.126,
-   "end": 15.848,
-   "say": "Loop nine. I'm sleepy. Slept fourteen hours. Woke up... on the twenty third.",
-   "cap": "loop 9. \"i'm sleepy.\" slept 14 hours. woke up… on the 23rd.",
+   "start": 11.135,
+   "dur": 2.809,
+   "end": 14.194,
+   "say": "Loop twelve. My grandma's sick. Grandma was doing push ups outside my door.",
+   "cap": "loop 12. \"my grandma's sick.\" grandma was doing push-ups outside my door.",
    "hl": [
-    "23rd."
+    "push-ups"
    ],
    "y": 430
   },
   {
    "id": "rs2",
-   "start": 15.918,
+   "start": 14.264,
    "dur": 0.653,
-   "end": 16.821,
+   "end": 15.167,
    "say": "Reset.",
    "cap": "",
    "hl": [],
@@ -128,9 +130,9 @@
   },
   {
    "id": "f3",
-   "start": 16.951,
+   "start": 15.297,
    "dur": 4.15,
-   "end": 21.351,
+   "end": 19.697,
    "say": "Loop seventeen. My cat is sick. I don't have a cat. The warden brought me one.",
    "cap": "loop 17. \"my cat is sick.\" i don't have a cat. the warden brought me one.",
    "hl": [
@@ -141,9 +143,9 @@
   },
   {
    "id": "rs3",
-   "start": 21.421,
+   "start": 19.767,
    "dur": 0.657,
-   "end": 22.328,
+   "end": 20.674,
    "say": "Reset.",
    "cap": "",
    "hl": [],
@@ -151,21 +153,45 @@
   },
   {
    "id": "f4",
-   "start": 22.458,
-   "dur": 3.238,
-   "end": 25.946,
-   "say": "Loop thirty. I asked the warden for help. He just sighed... Again?",
-   "cap": "loop 30. i asked the warden for help. he just sighed… \"again?\"",
+   "start": 20.804,
+   "dur": 3.653,
+   "end": 24.707,
+   "say": "Loop thirty. I hid in the warden's office. He was already holding a sign... Loop thirty.",
+   "cap": "loop 30. i hid in the warden's office. he was already holding a sign… \"loop 30.\"",
    "hl": [
-    "\"again?\""
+    "sign…",
+    "30.\""
    ],
    "y": 430
   },
   {
    "id": "rs4",
-   "start": 26.016,
+   "start": 24.777,
    "dur": 0.658,
-   "end": 26.924,
+   "end": 25.685,
+   "say": "Reset.",
+   "cap": "",
+   "hl": [],
+   "y": -999
+  },
+  {
+   "id": "f5",
+   "start": 25.815,
+   "dur": 3.575,
+   "end": 29.64,
+   "say": "Loop forty. I faked my own death. Jake drew a chalk outline... and went anyway.",
+   "cap": "loop 40. i faked my own death. jake drew a chalk outline… and went anyway.",
+   "hl": [
+    "death.",
+    "anyway."
+   ],
+   "y": 430
+  },
+  {
+   "id": "rs5",
+   "start": 29.71,
+   "dur": 0.658,
+   "end": 30.618,
    "say": "Reset.",
    "cap": "",
    "hl": [],
@@ -173,9 +199,9 @@
   },
   {
    "id": "sys_warn",
-   "start": 27.174,
+   "start": 30.868,
    "dur": 3.234,
-   "end": 30.658,
+   "end": 34.352,
    "say": "Warning. Two loops remaining. Then you stay here. Forever.",
    "cap": "",
    "hl": [],
@@ -183,9 +209,9 @@
   },
   {
    "id": "gone",
-   "start": 30.738,
+   "start": 34.432,
    "dur": 2.398,
-   "end": 33.386,
+   "end": 37.08,
    "say": "Every loop, at nine PM, everyone vanishes.",
    "cap": "every loop, at 9 pm, everyone vanishes.",
    "hl": [
@@ -195,9 +221,9 @@
   },
   {
    "id": "rj",
-   "start": 33.306,
+   "start": 37.0,
    "dur": 0.934,
-   "end": 34.49,
+   "end": 38.184,
    "say": "My roommate Jake.",
    "cap": "my roommate jake.",
    "hl": [
@@ -207,9 +233,9 @@
   },
   {
    "id": "rw",
-   "start": 34.41,
+   "start": 38.104,
    "dur": 0.598,
-   "end": 35.258,
+   "end": 38.952,
    "say": "The warden.",
    "cap": "the warden.",
    "hl": [
@@ -219,9 +245,9 @@
   },
   {
    "id": "rd",
-   "start": 35.178,
+   "start": 38.872,
    "dur": 1.126,
-   "end": 36.554,
+   "end": 40.248,
    "say": "Even the warden's dog.",
    "cap": "even the warden's dog.",
    "hl": [
@@ -231,9 +257,9 @@
   },
   {
    "id": "knock",
-   "start": 36.684,
+   "start": 40.378,
    "dur": 3.286,
-   "end": 40.22,
+   "end": 43.914,
    "say": "Then something knocks on my door. And every time, I say next time.",
    "cap": "then something knocks on my door. and every time, i say \"next time\".",
    "hl": [
@@ -245,9 +271,9 @@
   },
   {
    "id": "c1",
-   "start": 40.3,
+   "start": 43.994,
    "dur": 0.982,
-   "end": 41.532,
+   "end": 45.226,
    "say": "A light in the sky.",
    "cap": "a light in the sky.",
    "hl": [
@@ -257,9 +283,9 @@
   },
   {
    "id": "c2",
-   "start": 41.612,
+   "start": 45.306,
    "dur": 1.246,
-   "end": 43.108,
+   "end": 46.802,
    "say": "Pointed ears at my window.",
    "cap": "pointed ears at my window.",
    "hl": [
@@ -270,9 +296,9 @@
   },
   {
    "id": "c3",
-   "start": 43.188,
+   "start": 46.882,
    "dur": 1.15,
-   "end": 44.588,
+   "end": 48.282,
    "say": "Tracks that aren't human.",
    "cap": "tracks that aren't human.",
    "hl": [
@@ -282,9 +308,9 @@
   },
   {
    "id": "c4",
-   "start": 44.668,
+   "start": 48.362,
    "dur": 1.846,
-   "end": 46.764,
+   "end": 50.458,
    "say": "And a hum... the warden hums it too.",
    "cap": "and a hum… the warden hums it too.",
    "hl": [
@@ -295,9 +321,9 @@
   },
   {
    "id": "last",
-   "start": 46.894,
+   "start": 50.588,
    "dur": 2.326,
-   "end": 49.47,
+   "end": 53.164,
    "say": "Last loop. Knock knock. I didn't say it.",
    "cap": "last loop. knock knock. i didn't say it.",
    "hl": [
@@ -307,9 +333,9 @@
   },
   {
    "id": "open",
-   "start": 49.5,
+   "start": 53.194,
    "dur": 0.694,
-   "end": 50.444,
+   "end": 54.138,
    "say": "I opened the door.",
    "cap": "i opened the door.",
    "hl": [
@@ -319,9 +345,9 @@
   },
   {
    "id": "jake",
-   "start": 51.944,
-   "dur": 0.949,
-   "end": 53.143,
+   "start": 55.638,
+   "dur": 0.9,
+   "end": 56.788,
    "say": "Wait... he said yes?",
    "cap": "wait… he said yes?",
    "hl": [
@@ -331,9 +357,9 @@
   },
   {
    "id": "crowd",
-   "start": 53.023,
-   "dur": 0.87,
-   "end": 54.143,
+   "start": 56.668,
+   "dur": 1.592,
+   "end": 58.51,
    "say": "He said yes!",
    "cap": "HE SAID YES!",
    "hl": [
@@ -344,9 +370,9 @@
   },
   {
    "id": "found",
-   "start": 54.173,
+   "start": 58.54,
    "dur": 1.606,
-   "end": 56.029,
+   "end": 60.396,
    "say": "They weren't aliens. They were elves.",
    "cap": "they weren't aliens. they were elves.",
    "hl": [
@@ -356,9 +382,9 @@
   },
   {
    "id": "head",
-   "start": 56.009,
+   "start": 60.376,
    "dur": 1.39,
-   "end": 57.649,
+   "end": 62.016,
    "say": "And the warden? Head elf.",
    "cap": "and the warden? head elf.",
    "hl": [
@@ -369,9 +395,9 @@
   },
   {
    "id": "morn",
-   "start": 60.929,
+   "start": 65.296,
    "dur": 2.254,
-   "end": 63.433,
+   "end": 67.8,
    "say": "Next morning. December twenty fourth. Finally.",
    "cap": "next morning. december 24th. finally.",
    "hl": [
@@ -382,9 +408,9 @@
   },
   {
    "id": "end",
-   "start": 63.463,
+   "start": 67.83,
    "dur": 1.438,
-   "end": 65.151,
+   "end": 69.518,
    "say": "Then Jake said next time.",
    "cap": "then jake said \"next time\".",
    "hl": [
@@ -394,17 +420,17 @@
    "y": 430
   },
   {
-   "id": "rs5",
-   "start": 65.151,
+   "id": "rs6",
+   "start": 69.518,
    "dur": 0.658,
-   "end": 66.059,
+   "end": 70.426,
    "say": "Reset.",
    "cap": "",
    "hl": [],
    "y": -999
   }
  ],
- "revealTime": 51.194,
- "ctaTime": 57.649,
- "dropTime": 51.194
+ "revealTime": 54.888,
+ "ctaTime": 62.016,
+ "dropTime": 54.888
 }

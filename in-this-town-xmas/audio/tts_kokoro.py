@@ -1,6 +1,6 @@
 """Fallback narrator: voices every timeline line locally with Kokoro (sherpa-onnx).
 
-Usage: python3 audio/tts_kokoro.py <kokoro-multi-lang-v1_0 dir>
+Usage: python3 audio/tts_kokoro.py <kokoro-multi-lang-v1_0 dir> [line ids...]
 Writes audio/vo_kokoro/<id>.wav. The mixer uses these only when audio/vo/<id>.mp3 is missing.
 """
 import json, os, re, sys
@@ -22,7 +22,9 @@ cfg = sherpa_onnx.OfflineTtsConfig(
 tts = sherpa_onnx.OfflineTts(cfg)
 LINES = json.load(open(os.path.join(ROOT, 'script.json')))
 out = os.path.join(ROOT, 'audio', 'vo_kokoro'); os.makedirs(out, exist_ok=True)
+ONLY = set(sys.argv[2:])   # optional: voice only these line ids
 for line in LINES:
+    if ONLY and line['id'] not in ONLY: continue
     text = re.sub(r'\[[^\]]*\]\s*', '', line['say']).replace('Santa', 'san ta')
     a = tts.generate(text, sid=line.get("sid", SID), speed=1.0)
     x = np.asarray(a.samples, dtype=np.float32)

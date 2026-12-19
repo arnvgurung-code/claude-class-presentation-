@@ -30,19 +30,19 @@
  },
  {
   "id": "f1",
-  "say": "Loop three. Assignment due. It was due in March.",
-  "cap": "loop 3. \"assignment due.\" it was due in march.",
+  "say": "Loop three. I'm washing my hair. I don't have hair.",
+  "cap": "loop 3. \"i'm washing my hair.\" i don't have hair.",
   "hl": [
-   "march."
+   "hair."
   ],
   "sid": 14
  },
  {
   "id": "f2",
-  "say": "Loop nine. I'm sleepy. Slept fourteen hours. Woke up... on the twenty third.",
-  "cap": "loop 9. \"i'm sleepy.\" slept 14 hours. woke up… on the 23rd.",
+  "say": "Loop twelve. My grandma's sick. Grandma was doing push ups outside my door.",
+  "cap": "loop 12. \"my grandma's sick.\" grandma was doing push-ups outside my door.",
   "hl": [
-   "23rd."
+   "push-ups"
   ],
   "sid": 14
  },
@@ -58,10 +58,21 @@
  },
  {
   "id": "f4",
-  "say": "Loop thirty. I asked the warden for help. He just sighed... Again?",
-  "cap": "loop 30. i asked the warden for help. he just sighed… \"again?\"",
+  "say": "Loop thirty. I hid in the warden's office. He was already holding a sign... Loop thirty.",
+  "cap": "loop 30. i hid in the warden's office. he was already holding a sign… \"loop 30.\"",
   "hl": [
-   "\"again?\""
+   "sign…",
+   "30.\""
+  ],
+  "sid": 14
+ },
+ {
+  "id": "f5",
+  "say": "Loop forty. I faked my own death. Jake drew a chalk outline... and went anyway.",
+  "cap": "loop 40. i faked my own death. jake drew a chalk outline… and went anyway.",
+  "hl": [
+   "death.",
+   "anyway."
   ],
   "sid": 14
  },
@@ -262,6 +273,13 @@
  },
  {
   "id": "rs5",
+  "say": "Reset.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
+ },
+ {
+  "id": "rs6",
   "say": "Reset.",
   "cap": "",
   "hl": [],

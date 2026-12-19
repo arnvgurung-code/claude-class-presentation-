@@ -43,7 +43,7 @@ t = 0.0
 b['h1a'] = 0.0; t = put('h1a', 0.25)                   # day, the whole town, a crowd
 go('h1b', 0.05, 0.05)                                    # hard cut: him, alone, deadpan
 go('h2', 0.25)                                           # his room, the calendar on 23
-for k, f in enumerate(['f1', 'f2', 'f3', 'f4'], 1):
+for k, f in enumerate(['f1', 'f2', 'f3', 'f4', 'f5'], 1):
     go(f, 0.2)
     b['rs%d' % k] = round(t + 0.2, 3); t = put('rs%d' % k, b['rs%d' % k] + 0.12, y=-999) + 0.1   # RESET: he jolts up in bed
 go('sys_warn', 0.15, 0.25, y=-999)
@@ -62,7 +62,7 @@ go('head', 0.15)
 b['card'] = round(t + 0.25, 3); t = b['card'] + 2.8   # end card over the party
 go('morn', 0.4)
 go('end', 0.2)
-b['rs5'] = round(t + 0.15, 3); t = put('rs5', b['rs5'] + 0.1, y=-999)
+b['rs6'] = round(t + 0.15, 3); t = put('rs6', b['rs6'] + 0.1, y=-999)
 DUR = round(t + 0.12, 3)                                 # cut on RESET straight into frame one: it loops
 b['loop'] = DUR; b['cta'] = b['card']
 R = b['burst']

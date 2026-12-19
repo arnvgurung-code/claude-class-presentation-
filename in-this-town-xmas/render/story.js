@@ -101,22 +101,131 @@ export function buildTownDay() {
   for (let i = 0; i < 9; i++) { const hl = new THREE.Mesh(new THREE.SphereGeometry(40 + r() * 30, 16, 10), pl(['#6aa84f', '#7fb36a', '#5b9446'][i % 3])); hl.scale.y = 0.45; hl.position.set(-200 + i * 50, -5, -230 - r() * 40); scene.add(hl); }
   const poster = makePoster(1.6); poster.position.set(-12.4, 4.2, 4); poster.rotation.y = Math.PI / 2; scene.add(poster);   // hidden EARLY BIRD, for rewatchers
 
-  const hero = makeHero(); shadowed(hero.root); scene.add(hero.root);
-  const crowd = [];
-  for (let i = 0; i < 46; i++) {
-    const c = townsfolk(r); shadowed(c.root); scene.add(c.root);
-    const lane = (r() < 0.5 ? -1 : 1);
-    crowd.push({ c, x: lane * (1.8 + r() * 7.5), z0: -150 + r() * 170, dir: r() < 0.5 ? 1 : -1, sp: 2.2 + r() * 1.6, ph: r() * 10 });
+  // signs on posts, facing the road
+  const sign = (text, x, z, bg = '#1f3b70', fg = '#ffffff', w = 7) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    for (const dz of [-w / 2 + 0.4, w / 2 - 0.4]) { const p2 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 8, 0.3), pl('#3a3a3a')); p2.position.set(0, 4, dz); g.add(p2); }
+    const b = plane(w, 1.8, label([{ text, y: 128, size: 120, color: fg }], { w: 1024, h: 256, bg, border: fg }), { emissive: '#ffffff', emissiveIntensity: 0.12 });
+    b.position.set(0.2, 7.4, 0); b.rotation.y = Math.PI / 2; g.add(b); shadowed(g); scene.add(g); return g;
+  };
+  sign('HOSTEL', -10.6, 0, '#7a1f17'); sign('BAKERY', -10.6, -14, '#b5651d'); sign("WARDEN'S OFFICE", -10.6, -28, '#2c3e50', '#ffd23f', 9);
+  sign('BUS STOP', -10.6, -42, '#1f8a3b');
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(2, 1.2, 5), pl('#8a5a3a')); bench.position.set(-8.6, 0.6, -42); shadowed(bench); scene.add(bench);
+  // chalk outline in the road (loop 40)
+  const chalk = new THREE.Mesh(new THREE.PlaneGeometry(6, 7), new THREE.MeshBasicMaterial({ transparent: true, map: U.canvasTexture(512, 600, (g) => {
+    g.clearRect(0, 0, 512, 600); g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(206, 40); g.lineTo(306, 40); g.lineTo(306, 130); g.lineTo(400, 120); g.lineTo(470, 200); g.lineTo(440, 230); g.lineTo(370, 175); g.lineTo(340, 330);
+    g.lineTo(340, 560); g.lineTo(270, 560); g.lineTo(256, 360); g.lineTo(242, 560); g.lineTo(172, 560); g.lineTo(172, 330); g.lineTo(142, 175); g.lineTo(72, 230); g.lineTo(42, 200); g.lineTo(112, 120); g.lineTo(206, 130); g.closePath(); g.stroke();
+  }) }));
+  chalk.rotation.x = -Math.PI / 2; chalk.position.set(0, 0.06, -61.3); scene.add(chalk);
+  // dusk: lamps, glowing windows, the beam and the rooftop figure
+  const lamps = [];
+  for (const s2 of [-1, 1]) for (let z = -70; z < 30; z += 18) {
+    const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 9, 8), pl('#2d2d33')); p2.position.set(s2 * 6.6, 4.5, z); scene.add(p2);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 8), basic('#ffd88a')); bulb.position.set(s2 * 6.6, 9.1, z); scene.add(bulb); lamps.push(bulb);
   }
-  function update(t) {
-    resetPose(hero); hero.root.position.set(0, 0, 0); hero.root.rotation.y = 0; idle(hero, t, 0.6); hero.setFace('deadpan');
-    for (const p of crowd) {
-      resetPose(p.c);
-      let z = p.z0 + p.dir * p.sp * t; z = ((z + 150) % 170 + 170) % 170 - 150;
-      // the crowd parts around him
-      let x = p.x; if (Math.abs(z) < 4 && Math.abs(x) < 2.6) x = Math.sign(x || 1) * 2.6;
-      p.c.root.position.set(x, 0, z); p.c.root.rotation.y = p.dir > 0 ? 0 : Math.PI;
-      walk(p.c, (t * p.sp * 1.6 + p.ph), 1);
+  const lampL = [-1, 1].flatMap((s2) => [-56, -28, 0].map((z) => { const L = new THREE.PointLight('#ffcf7a', 0, 26, 1.4); L.position.set(s2 * 6, 8.5, z); scene.add(L); return L; }));
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(2, 9, 70, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#5dff9a', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  beam.position.set(-24, 35, -90); scene.add(beam);
+  const ufo = new THREE.Mesh(new THREE.SphereGeometry(7, 24, 12), basic('#c8ffe0')); ufo.scale.y = 0.28; ufo.position.set(-24, 70, -90); ufo.visible = false; scene.add(ufo);
+  const roofFig = makeCharacter({ face: 'deadpan' }); roofFig.root.traverse((m) => { if (m.isMesh) m.material = basic('#05070c'); });
+  for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.4, 8), basic('#05070c')); e.position.set(0.78 * sx, 0.75, 0); e.rotation.z = -1.0 * sx; roofFig.neck.add(e); }
+  roofFig.root.position.set(-10.6, 8.35, -14); roofFig.root.rotation.y = Math.PI / 2; roofFig.root.visible = false; scene.add(roofFig.root);
+  const fm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.6, 2.6, 1.1), transparent: true });
+  const fsh = new THREE.Shape(); fsh.moveTo(0, 0.5); fsh.quadraticCurveTo(0.26, 0.1, 0.18, -0.35); fsh.lineTo(-0.18, -0.35); fsh.quadraticCurveTo(-0.26, 0.1, 0, 0.5);
+  const tracks = [];
+  for (let i = 0; i < 22; i++) { const f = new THREE.Mesh(new THREE.ShapeGeometry(fsh), fm); f.rotation.x = -Math.PI / 2; f.rotation.z = Math.PI; f.scale.setScalar(1.3); f.position.set((i % 2 ? 0.45 : -0.45) + 0.6 * Math.sin(i * 0.4), 0.05, 4 - i * 2.2); f.visible = false; scene.add(f); tracks.push(f); }
+  const pop = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.softDotTexture('rgba(200,255,220,1)', 'rgba(120,255,170,0)'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); pop.visible = false; scene.add(pop);
+  const hemi = scene.children.find((o) => o.isHemisphereLight);
+
+  // cast
+  const hero = makeHero(); shadowed(hero.root); scene.add(hero.root);
+  const jake = makeJake(); shadowed(jake.root); scene.add(jake.root);
+  const warden = makeWarden(); shadowed(warden.root); scene.add(warden.root);
+  const cat = makeCat(); cat.position.set(0, 3.3, 1.25); warden.root.add(cat);
+  const dog = makeDog(); dog.root.scale.setScalar(0.9); scene.add(dog.root);
+  const board = plane(3.6, 2.0, label([{ text: 'LOOP 30', y: 128, size: 150, color: '#c8102e' }], { w: 1024, h: 512, bg: '#ffffff', border: '#1b1b1b' })); board.position.set(0, 7.0, 1.1); board.visible = false; warden.root.add(board);
+  const gran = makeCharacter({ skin: '#e0ac7e', shirt: '#8e44ad', torso: 'puffer', accent: '#ffffff', pants: '#5a4632', shoes: '#f2f2f2', face: 'grin', hair: '#dcdcdc', scale: 0.92 }); shadowed(gran.root); scene.add(gran.root);
+  const crowd = [];
+  for (let i = 0; i < 40; i++) {
+    const c = townsfolk(r); shadowed(c.root); scene.add(c.root);
+    crowd.push({ c, x: 1.8 + r() * 7.5, z0: -150 + r() * 170, dir: r() < 0.5 ? 1 : -1, sp: 2.2 + r() * 1.6, ph: r() * 10 });
+  }
+  // watchers: a ring around grandma, then the town stepping over him
+  const watch = [];
+  for (let i = 0; i < 9; i++) { const c = townsfolk(r); shadowed(c.root); scene.add(c.root); watch.push(c); }
+  const DAYL = { bg: '#8ccbff', fog: '#bfe1ff', hemi: 1.25, hc: '#fff6e6', sun: 2.4, lamp: 0 };
+  const DUSK = { bg: '#22305e', fog: '#2a3a6e', hemi: 0.75, hc: '#8fa4ff', sun: 0.25, lamp: 9 };
+  const P = (o, x, z, ry) => { o.root.position.set(x, 0, z); o.root.rotation.y = ry; };
+  function blink(o, t0, t, pos) {
+    const k = seg(t, t0, t0 + 0.25);
+    if (t >= t0) { o.visible = k < 1; o.scale.set(1 - k * 0.9, 1 + k * 0.8, 1 - k * 0.9); }
+    if (t >= t0 && t < t0 + 0.4) { pop.visible = true; pop.position.copy(pos); const s2 = 3 * Math.sin(Math.PI * seg(t, t0, t0 + 0.4)); pop.scale.set(s2, s2, 1); }
+  }
+  function update(t, shot = { mode: 'town', opt: {} }) {
+    const m = shot.mode, o = shot.opt || {}, u = shot.u || 0, t0 = shot.t0 || 0, t1 = shot.t1 || 1;
+    const A = o.atmos === 'dusk' ? DUSK : DAYL;
+    scene.background.set(A.bg); scene.fog.color.set(A.fog); hemi.intensity = A.hemi; hemi.color.set(A.hc); sun.intensity = A.sun;
+    lampL.forEach((L) => { L.intensity = A.lamp; }); lamps.forEach((b) => b.material.color.set(A.lamp ? '#ffe2a0' : '#bbbbbb'));
+    beam.material.opacity = m === 'beam' ? 0.7 * seg(t, t0, t0 + 0.3) * (0.85 + 0.15 * Math.sin(t * 13)) : 0; ufo.visible = m === 'beam';
+    roofFig.root.visible = m === 'roof'; if (m === 'roof') { resetPose(roofFig); roofFig.neck.rotation.y = 0.3 * Math.sin(t * 1.2); }
+    tracks.forEach((f, i) => { f.visible = m === 'tracks' && u * 1.25 > i / tracks.length; });
+    chalk.visible = m === 'chalk';
+    pop.visible = false;
+    for (const c of [hero, jake, warden, gran]) { resetPose(c); c.root.visible = true; c.root.scale.setScalar(c === gran ? 0.92 : 1); c.root.position.set(0, -60, 0); }
+    dog.root.visible = false; cat.visible = false; board.visible = false; if (hero.acc.hair) hero.acc.hair.position.set(0, 0, 0);
+    watch.forEach((c) => { resetPose(c); c.root.position.set(0, -60, 0); c.root.visible = true; });
+    hero.setFace('deadpan'); jake.setFace('smile'); warden.setFace('stern');
+    if (m === 'town') { P(hero, 0, 0, 0); idle(hero, t, 0.6); }
+    if (m === 'hair') {        // "I'm washing my hair." I don't have hair.
+      P(hero, -4, 0, Math.PI / 2 - 0.5); P(jake, -0.6, 1.2, -Math.PI / 2 + 0.3); jake.armR.rotation.x = -1.2; jake.setFace(u > 0.55 ? 'wow' : 'grin');
+      const k = easeOutBack(seg(u, 0.5, 0.68));
+      hero.armR.rotation.x = -2.9 * Math.min(1, seg(u, 0.42, 0.55) * 1.2); if (hero.acc.hair) hero.acc.hair.position.y = 1.4 * k;
+    }
+    if (m === 'gran') {        // grandma's "sick": push-ups by the bakery
+      P(hero, -5.8, -11.2, Math.PI / 2 + 0.5); hero.setFace('deadpan');
+      const bob = 0.5 + 0.5 * Math.sin(t * 9);
+      gran.root.position.set(-0.4, 0.3 + 0.5 * bob, -15.6); gran.root.rotation.set(Math.PI / 2 - 0.25 - 0.18 * bob, -Math.PI / 2, 0, 'YXZ'); gran.neck.rotation.x = -0.9;
+      gran.armL.rotation.x = gran.armR.rotation.x = -Math.PI / 2 - 0.2 + 0.25 * bob; gran.setFace('grin');
+      watch.forEach((c, i) => { const a = Math.PI + 0.35 + i * 0.3; const wx = -2.8 + Math.cos(a) * 6.4, wz = -15.6 + Math.sin(a) * 5.2; P(c, wx, wz, Math.atan2(-2.8 - wx, -15.6 - wz)); c.setFace(i % 2 ? 'wow' : 'happy'); if (i % 3 === 0) { c.armL.rotation.x = c.armR.rotation.x = -2.8 + 0.3 * Math.sin(t * 10 + i); } });
+    }
+    if (m === 'gran') { gran.root.rotation.order = 'YXZ'; } else { gran.root.rotation.set(0, 0, 0); }
+    if (m === 'catAsk' || m === 'cat') { // "my cat is sick." / the warden brought me one.
+      P(hero, -5.8, -41, Math.PI / 2 - 0.3); hero.setFace('deadpan');
+      if (m === 'cat') { const k = easeOut(seg(u, 0, 0.6)); P(warden, lerp(6, -2.6, k), lerp(-37, -40.6, k), -Math.PI / 2 + 0.2); walk(warden, t * 6, 1 - seg(u, 0.5, 0.6)); cat.visible = true; warden.armL.rotation.x = warden.armR.rotation.x = -1.25; warden.armL.rotation.z = -0.35; warden.armR.rotation.z = 0.35; }
+    }
+    if (m === 'sneak' || m === 'board') { // hid in the warden's office... he was holding a sign
+      if (m === 'sneak') { const k = seg(u, 0, 0.9); P(hero, lerp(-1.5, -6.2, k), lerp(-24.5, -27.2, k), -Math.PI / 2 - 0.5); walk(hero, t * 5, 0.45); hero.body.position.y -= 0.35; hero.setFace('smirk'); }
+      else { P(hero, -6.2, -27.2, -Math.PI / 2 - 0.5 + Math.PI * easeOutBack(seg(u, 0, 0.18))); hero.setFace('wow'); }
+      P(warden, -8.6, -30.2, 0.6); warden.setFace('deadpan');
+      board.visible = true; warden.armL.rotation.x = warden.armR.rotation.x = -2.5; warden.armL.rotation.z = -0.25; warden.armR.rotation.z = 0.25;
+    }
+    if (m === 'chalk') {       // faked my own death. Jake drew the outline... and went anyway.
+      hero.root.position.set(0, 0.55, -58.6); hero.root.rotation.set(-Math.PI / 2, 0, 0); hero.armL.rotation.z = 0.7; hero.armR.rotation.z = -0.7; hero.setFace('deadpan');
+      const k = seg(u, 0.45, 0.85);
+      P(jake, lerp(-7, 7, k), -61.0, Math.PI / 2); if (k > 0 && k < 1) { walk(jake, t * 9, 1); jake.root.position.y = 1.3 * Math.max(0, Math.sin(Math.PI * seg(k, 0.4, 0.6))); }
+      watch.forEach((c, i) => { const kk = seg(u, 0.6 + i * 0.045, 0.95 + i * 0.045); P(c, lerp(-7, 7, kk), -59.8 - (i % 3) * 1.3, Math.PI / 2); walk(c, t * 9 + i, 1); c.root.position.y = 1.3 * Math.max(0, Math.sin(Math.PI * seg(kk, 0.4, 0.6))); c.root.visible = kk > 0 && kk < 1; c.setFace('deadpan'); });
+      hero.root.rotation.order = 'XYZ';
+    } else hero.root.rotation.x = 0;
+    if (m === 'rollJake' || m === 'rollWarden' || m === 'rollDog' || m === 'gone') {
+      P(jake, -2.2, 2.0, 0.2); P(warden, 1.6, -0.5, -0.2); dog.root.visible = true; dog.root.position.set(4.4, 0, 1.4); dog.root.rotation.y = -0.5; dog.tail.rotation.y = 0.5 * Math.sin(t * 14);
+      idle(jake, t); idle(warden, t, 0.5);
+      if (m === 'gone') crowd.forEach((p2, i) => { p2.c.root.visible = t < t0 + 0.3 + i * 0.05; });
+      if (m === 'rollJake') blink(jake.root, t0 + 0.55, t, new THREE.Vector3(-2.2, 3.5, 2.0));
+      if (m === 'rollWarden') { jake.root.visible = false; blink(warden.root, t0 + 0.45, t, new THREE.Vector3(1.6, 3.8, -0.5)); }
+      if (m === 'rollDog') { jake.root.visible = false; warden.root.visible = false; blink(dog.root, t0 + 0.6, t, new THREE.Vector3(4.4, 2, 1.4)); }
+    } else { jake.root.scale.setScalar(1); warden.root.scale.setScalar(1); dog.root.scale.setScalar(0.9); }
+    if (m === 'hum') { P(warden, -1.0, 0, 0.3); warden.setFace('deadpan'); warden.neck.rotation.z = 0.12 * Math.sin(t * 5); warden.body.rotation.y = 0.08 * Math.sin(t * 2.5); }
+    // the crowd: about town by day, gone at dusk
+    const night = o.atmos === 'dusk';
+    for (const p2 of crowd) {
+      resetPose(p2.c);
+      if (m !== 'gone') p2.c.root.visible = !night;
+      let z = p2.z0 + p2.dir * p2.sp * t; z = ((z + 150) % 170 + 170) % 170 - 150;
+      p2.c.root.position.set(p2.x, 0, z); p2.c.root.rotation.y = p2.dir > 0 ? 0 : Math.PI;
+      walk(p2.c, (t * p2.sp * 1.6 + p2.ph), 1);
+      if (shot.cam && p2.c.root.position.distanceTo(shot.cam) < 7) p2.c.root.visible = false;
+      if (m === 'gran' || m === 'chalk') p2.c.root.visible = false;   // nobody walks into the lens
     }
   }
   return { scene, update, look: [1.0, 0.25, 0.4, 0.92] };

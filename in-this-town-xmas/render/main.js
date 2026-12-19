@@ -47,7 +47,7 @@ const ctx = out.getContext('2d');
 const V = (a) => new THREE.Vector3(...a);
 const B = TL.beats, C = TL.ctaTime, DUR = TL.duration, R = B.burst;
 const at = (a, b, f) => a + (b - a) * f;
-const RS = [B.rs1, B.rs2, B.rs3, B.rs4, B.rs5];
+const RS = [B.rs1, B.rs2, B.rs3, B.rs4, B.rs5, B.rs6];
 const DAY = { atmos: 'day' }, NIGHT = { atmos: 'night' };
 // [start, end, set, mode, cam0, cam1, tgt0, tgt1, fov0, fov1, shake, opt]
 const BEDCAM = [[1.2, 4.6, 1.6], [1.6, 4.6, 0.6], [3.9, 4.3, -3], [3.9, 4.3, -3], 46, 40];
@@ -58,37 +58,41 @@ const SHOTS = [
   [B.h1b, B.h2, 'town', 'town', [0, 5.0, 8.6], [0, 4.9, 7.3], [0, 4.5, 0], [0, 4.5, 0], 40, 36, 0.3],
   // say "next time" and you live it again. 46 times.
   [B.h2, B.f1, 'room', 'bedSit', [-1.5, 6.8, 7.5], [-0.8, 6.2, 5.6], [3, 4, -2.5], [3.2, 4.2, -2.8], 52, 46, 0.3, DAY],
-  // LOOP 3: "assignment due." / due in March
-  [B.f1, at(B.f1, B.rs1, 0.42), 'room', 'atDoor', [-0.5, 5.3, 6.6], [-1.1, 5.1, 5.8], [-3.6, 4.3, 2.4], [-3.6, 4.3, 2.4], 46, 42, 0.3, DAY],
-  [at(B.f1, B.rs1, 0.42), B.rs1, 'room', 'desk', [-0.3, 6.6, -2.2], [-0.35, 5.6, -3.0], [-0.4, 3.0, -4.5], [-0.4, 3.0, -4.5], 44, 38, 0.2, DAY],
+  // LOOP 3: "I'm washing my hair." I don't have hair. (at the HOSTEL gate)
+  [B.f1, at(B.f1, B.rs1, 0.45), 'town', 'hair', [4.5, 5.6, 7.5], [3.6, 5.4, 6.2], [-3.4, 5.0, 0], [-3.4, 5.0, 0], 52, 48, 0.3],
+  [at(B.f1, B.rs1, 0.45), B.rs1, 'town', 'hair', [-0.4, 5.4, 4.6], [-0.8, 5.4, 4.0], [-4, 5.2, 0], [-4, 5.4, 0], 42, 38, 0.3],
   [B.rs1, B.f2, 'room', 'reset', ...BEDCAM, 0.6, DAY],
-  // LOOP 9: "I'm sleepy." 14 hours on the clock... still the 23rd
-  [B.f2, at(B.f2, B.rs2, 0.62), 'room', 'clock', [2.5, 8.5, -2.6], [2.9, 8.6, -3.6], [3.6, 8.6, -5.75], [3.6, 8.6, -5.75], 44, 40, 0.2, DAY],
-  [at(B.f2, B.rs2, 0.62), B.rs2, 'room', 'bedSit', [3.0, 6.0, -0.6], [3.5, 6.0, -0.6], [5.78, 6.0, -0.6], [5.78, 6.0, -0.6], 50, 42, 0.3, DAY],
+  // LOOP 12: "my grandma's sick." grandma doing push-ups by the BAKERY, the town watching
+  [B.f2, at(B.f2, B.rs2, 0.38), 'town', 'gran', [-2.0, 5.2, -7.2], [-2.3, 5.1, -7.8], [-5.8, 4.6, -11.2], [-5.8, 4.6, -11.2], 42, 38, 0.2],
+  [at(B.f2, B.rs2, 0.38), B.rs2, 'town', 'gran', [1.0, 8.5, -3.0], [0.4, 7.6, -5.0], [-2.8, 1.4, -15.6], [-2.8, 1.4, -15.6], 46, 42, 0.3],
   [B.rs2, B.f3, 'room', 'reset', ...BEDCAM, 0.6, DAY],
-  // LOOP 17: "my cat is sick." / I don't have a cat. / the warden brought me one.
-  [B.f3, at(B.f3, B.rs3, 0.33), 'room', 'atDoor', [-5.4, 5.1, 5.7], [-5.2, 5.0, 5.0], [-3, 4.3, 2.5], [-3, 4.3, 2.5], 52, 48, 0.3, DAY],
-  [at(B.f3, B.rs3, 0.33), at(B.f3, B.rs3, 0.6), 'room', 'atDoor', [-5.2, 4.9, 3.4], [-5.0, 4.9, 3.2], [-3, 4.5, 2.5], [-3, 4.5, 2.5], 42, 38, 0.1, DAY],
-  [at(B.f3, B.rs3, 0.6), B.rs3, 'room', 'cat', [-1.6, 5.4, 5.6], [-2.4, 5.2, 4.6], [-7, 4.3, 2.5], [-7.2, 4.3, 2.5], 44, 38, 0.3, { atmos: 'day', door: 1.2, warden: 'door' }],
+  // LOOP 17: "my cat is sick." / I don't have a cat. / the warden brought me one. (BUS STOP)
+  [B.f3, at(B.f3, B.rs3, 0.33), 'town', 'catAsk', [-1.4, 5.1, -37.2], [-1.7, 5.0, -37.8], [-5.8, 4.5, -41], [-5.8, 4.5, -41], 46, 42, 0.2],
+  [at(B.f3, B.rs3, 0.33), at(B.f3, B.rs3, 0.6), 'town', 'catAsk', [-3.0, 4.9, -38.6], [-3.1, 4.9, -38.9], [-5.8, 4.6, -41], [-5.8, 4.6, -41], 36, 32, 0.1],
+  [at(B.f3, B.rs3, 0.6), B.rs3, 'town', 'cat', [4.5, 5.8, -32.5], [3.2, 5.4, -34.0], [-3.5, 4.0, -40], [-3.5, 4.0, -40.5], 50, 46, 0.3],
   [B.rs3, B.f4, 'room', 'reset', ...BEDCAM, 0.6, DAY],
-  // LOOP 30: the warden sighs. "again?"
-  [B.f4, B.rs4, 'room', 'sigh', [-2.4, 5.6, 5.0], [-3.4, 5.4, 4.0], [-7.2, 4.8, 2.5], [-7.2, 4.8, 2.5], 42, 34, 0.2, { atmos: 'day', door: 1.2, warden: 'door' }],
-  [B.rs4, B.sys_warn, 'room', 'reset', ...BEDCAM, 0.6, DAY],
+  // LOOP 30: hid in the WARDEN'S OFFICE... he was already holding a sign
+  [B.f4, at(B.f4, B.rs4, 0.6), 'town', 'sneak', [3.5, 6.2, -18.5], [2.4, 5.8, -20.0], [-4.5, 4.0, -27], [-5.5, 4.0, -27.5], 52, 48, 0.2],
+  [at(B.f4, B.rs4, 0.6), B.rs4, 'town', 'board', [-1.6, 6.6, -23.6], [-2.2, 6.6, -24.4], [-8.2, 6.4, -30.0], [-8.2, 6.6, -30.0], 50, 44, 0.4],
+  [B.rs4, B.f5, 'room', 'reset', ...BEDCAM, 0.6, DAY],
+  // LOOP 40: faked my own death. Jake drew the outline... and the whole town steps over him
+  [B.f5, B.rs5, 'town', 'chalk', [6.5, 12.5, -49], [4.5, 10.5, -52], [0, 0.5, -60.5], [0, 0.5, -61], 50, 48, 0.3],
+  [B.rs5, B.sys_warn, 'room', 'reset', ...BEDCAM, 0.6, DAY],
   // SYSTEM WARNING: two loops left
   [B.sys_warn, B.gone, 'room', 'warn', [0, 7.5, 9.5], [1.0, 6.4, 6.0], [3, 3.6, -3], [3.4, 4.0, -3], 52, 44, 0.5, NIGHT],
-  // at nine, everyone vanishes
-  [B.gone, B.rj, 'room', 'gone', [3.0, 6.8, 8.5], [2.4, 6.5, 7.6], [-3.5, 3.4, -0.5], [-3.5, 3.4, -0.5], 54, 52, 0.2, { atmos: 'night', door: 1.2, warden: 'corr', dog: true, jakeUp: 1 }],
-  [B.rj, B.rw, 'room', 'rollJake', [-1.0, 5.0, 1.2], [-1.3, 5.0, 0.8], [-3.9, 4.0, -3], [-3.9, 4.0, -3], 42, 38, 0.1, { atmos: 'night', door: 1.2, warden: 'corr', dog: true, jakeUp: 1 }],
-  [B.rw, B.rd, 'room', 'rollWarden', [-3.4, 5.3, 3.2], [-3.8, 5.3, 2.9], [-9.5, 4.2, 1.4], [-9.5, 4.2, 1.4], 40, 36, 0.1, { atmos: 'night', door: 1.2, warden: 'corr', dog: true, jakeGone: true }],
-  [B.rd, B.knock, 'room', 'rollDog', [-3.6, 3.6, 3.2], [-4.2, 3.5, 3.0], [-9.8, 2.0, 2.9], [-9.8, 2.0, 2.9], 40, 36, 0.1, { atmos: 'night', door: 1.2, dog: true, jakeGone: true, wardenGone: true }],
+  // at nine, everyone vanishes: the street at dusk
+  [B.gone, B.rj, 'town', 'gone', [0, 15, 26], [0, 12, 20], [0, 3, -12], [0, 3, -10], 52, 50, 0.2, { atmos: 'dusk' }],
+  [B.rj, B.rw, 'town', 'rollJake', [0.4, 5.0, 8.0], [0.1, 5.0, 7.4], [-2.2, 4.6, 2.0], [-2.2, 4.6, 2.0], 36, 34, 0.1, { atmos: 'dusk' }],
+  [B.rw, B.rd, 'town', 'rollWarden', [3.6, 5.5, 5.2], [3.4, 5.5, 4.8], [1.6, 4.9, -0.5], [1.6, 4.9, -0.5], 36, 34, 0.1, { atmos: 'dusk' }],
+  [B.rd, B.knock, 'town', 'rollDog', [6.6, 3.1, 6.6], [6.4, 3.0, 6.2], [4.4, 2.0, 1.4], [4.4, 2.0, 1.4], 38, 35, 0.1, { atmos: 'dusk' }],
   // then something knocks. every time: "next time".
   [B.knock, at(B.knock, B.c1, 0.5), 'room', 'knock', [-0.6, 4.4, 5.4], [-1.6, 4.2, 4.6], [-6, 3.4, 2.5], [-6, 3.4, 2.5], 48, 42, 0.2, { atmos: 'night', jakeGone: true, knocks: [B.knock + 0.75, B.knock + 0.98, B.knock + 1.21] }],
   [at(B.knock, B.c1, 0.5), B.c1, 'room', 'closeHero', [1.6, 4.7, 0.4], [2.0, 4.6, -0.2], [3.9, 4.4, -3], [3.9, 4.4, -3], 40, 34, 0.1, { atmos: 'night', jakeGone: true }],
-  // the clues
-  [B.c1, B.c2, 'room', 'beam', [1.8, 5.4, 3.0], [1.2, 5.6, 2.2], [0.5, 7.5, -10], [0.5, 8.0, -10], 50, 46, 0.2, { atmos: 'night', jakeGone: true, green: true }],
+  // the clues, outside at dusk
+  [B.c1, B.c2, 'town', 'beam', [2, 2.6, 10], [2, 2.4, 8.5], [-8, 22, -60], [-9, 26, -60], 62, 58, 0.2, { atmos: 'dusk', green: true }],
   [B.c2, B.c3, 'room', 'ears', [0.3, 5.6, 1.6], [0.3, 5.8, 0.2], [0.4, 6.3, -6.5], [0.4, 6.4, -6.5], 46, 40, 0.2, { atmos: 'night', jakeGone: true, green: true }],
-  [B.c3, B.c4, 'room', 'tracks', [2.6, 7.2, 5.4], [2.0, 6.2, 4.4], [-0.8, 0, -1.6], [-1.8, 0, 0.8], 54, 50, 0.2, { atmos: 'night', jakeGone: true, green: true }],
-  [B.c4, B.last, 'room', 'hum', [-2.4, 5.6, 5.0], [-3.4, 5.4, 4.0], [-7.2, 4.8, 2.5], [-7.2, 4.8, 2.5], 42, 34, 0.3, { atmos: 'night', jakeGone: true, green: true, door: 1.2, warden: 'door' }],
+  [B.c3, B.c4, 'town', 'tracks', [2.5, 6.8, 10], [1.8, 6.0, 7.5], [0, 0, -10], [0, 0, -16], 52, 50, 0.2, { atmos: 'dusk', green: true }],
+  [B.c4, B.last, 'town', 'hum', [1.8, 5.4, 4.6], [1.2, 5.3, 3.8], [-1.0, 5.0, 0], [-1.0, 5.0, 0], 42, 36, 0.3, { atmos: 'dusk', green: true }],
   // LOOP 49. knock knock. I didn't say it.
   [B.last, B.open, 'room', 'last', [1.4, 5.4, 5.2], [0.4, 5.2, 4.6], [-6, 4.0, 2.5], [-6, 4.0, 2.5], 50, 44, 0.3, { atmos: 'night', jakeGone: true, knocks: [B.last + 0.9, B.last + 1.2] }],
   // I opened the door. ...no reset.
@@ -104,8 +108,8 @@ const SHOTS = [
   [B.morn, at(B.morn, B.end, 0.5), 'room', 'morning', [-1.4, 6.1, 1.0], [-0.6, 6.1, 1.0], [5.78, 6.1, 1.0], [5.78, 6.1, 1.0], 64, 60, 0.2, { atmos: 'morning', cal24: true }],
   [at(B.morn, B.end, 0.5), B.end, 'room', 'morning', ...BEDCAM, 0.3, { atmos: 'morning', cal24: true }],
   // then Jake said "next time".
-  [B.end, B.rs5, 'room', 'jakeYawn', [-1.2, 4.7, 1.6], [-1.6, 4.6, 0.6], [-3.9, 4.3, -3], [-3.9, 4.3, -3], 46, 40, 0.2, { atmos: 'morning', cal24: true }],
-  [B.rs5, DUR + 1, 'room', 'jakeReset', [-1.2, 4.7, 1.6], [-1.6, 4.6, 0.6], [-3.9, 4.3, -3], [-3.9, 4.3, -3], 46, 40, 0.6, { atmos: 'day' }],
+  [B.end, B.rs6, 'room', 'jakeYawn', [-1.2, 4.7, 1.6], [-1.6, 4.6, 0.6], [-3.9, 4.3, -3], [-3.9, 4.3, -3], 46, 40, 0.2, { atmos: 'morning', cal24: true }],
+  [B.rs6, DUR + 1, 'room', 'jakeReset', [-1.2, 4.7, 1.6], [-1.6, 4.6, 0.6], [-3.9, 4.3, -3], [-3.9, 4.3, -3], 46, 40, 0.6, { atmos: 'day' }],
 ];
 const tgt = new THREE.Vector3();
 const BPS = TL.bpm / 60;
@@ -136,7 +140,7 @@ function setCamera(t) {
   if (s[2] === 'party') { const bf = ((((t - R) * BPS) % 1) + 1) % 1; fov -= 2.4 * Math.exp(-bf * 7); }
   for (const [tp, amt] of PUNCH) { const d = t - tp; if (d >= 0 && d < 0.45) fov -= amt * Math.exp(-d * 11); }
   camera.fov = fov; camera.aspect = W / H; camera.updateProjectionMatrix();
-  return { scene: s[2], mode: s[3], opt: s[11] || {}, t0: s[0], t1: s[1], u: seg(ts, s[0], s[1]), age: ts - s[0], ts, first: s === SHOTS[0] };
+  return { cam: camera.position.clone(), scene: s[2], mode: s[3], opt: s[11] || {}, t0: s[0], t1: s[1], u: seg(ts, s[0], s[1]), age: ts - s[0], ts, first: s === SHOTS[0] };
 }
 
 window.renderFrame = (t) => {
@@ -145,7 +149,7 @@ window.renderFrame = (t) => {
   set.update(shot.scene === 'town' ? shot.ts : t, shot);
   renderPass.scene = set.scene;
   const [ex, bs, br, bth] = set.look;
-  renderer.toneMappingExposure = shot.opt.atmos === 'night' ? 1.45 : ex; bloom.strength = bs; bloom.radius = br; bloom.threshold = bth;
+  renderer.toneMappingExposure = shot.opt.atmos === 'night' ? 1.45 : shot.opt.atmos === 'dusk' ? 1.25 : ex; bloom.strength = bs; bloom.radius = br; bloom.threshold = bth;
   if (shot.mode === 'open') { bloom.strength = 0.4 + 1.2 * seg(t, B.open + 0.3, R); bloom.threshold = 0.6; }
   composer.render();
 
@@ -178,9 +182,9 @@ window.renderFrame = (t) => {
   if (!NOCAP) {
     const red = '#ff2e44';
     drawStamp(ctx, t, B.h2 + 0.1, B.f1, ['7:00 AM \u00B7 23 DEC'], '#ffffff', { y: 1660, rot: -0.04, scale: 0.7 });
-    [['LOOP 47', B.h2, B.f1], ['LOOP 3', B.f1, B.rs1], ['LOOP 9', B.f2, B.rs2], ['LOOP 17', B.f3, B.rs3], ['LOOP 30', B.f4, B.rs4], ['LOOP 49 \u00B7 FINAL', B.last, B.open]]
+    [['LOOP 47', B.h2, B.f1], ['LOOP 3', B.f1, B.rs1], ['LOOP 12', B.f2, B.rs2], ['LOOP 17', B.f3, B.rs3], ['LOOP 30', B.f4, at(B.f4, B.rs4, 0.6)], ['LOOP 40', B.f5, B.rs5], ['LOOP 49 \u00B7 FINAL', B.last, B.open]]
       .forEach(([s2, a2, b2]) => drawStamp(ctx, t, a2 + 0.05, b2, [s2], red, { y: 1300, rot: 0.1, scale: 0.85 }));
-    RS.forEach((x, i) => drawStamp(ctx, t, x, (i < 4 ? [B.f2, B.f3, B.f4, B.sys_warn][i] : DUR + 1) - 0.02, ['RESET'], red, { y: 980, rot: -0.07, scale: 1.45 }));
+    RS.forEach((x, i) => drawStamp(ctx, t, x, (i < 5 ? [B.f2, B.f3, B.f4, B.f5, B.sys_warn][i] : DUR + 1) - 0.02, ['RESET'], red, { y: 980, rot: -0.07, scale: 1.45 }));
     drawStatus(ctx, t, B.sys_warn + 0.1, B.gone, 'SYSTEM WARNING', '2 LOOPS REMAINING', 'then you stay here. forever.', { y: 1150, color: red });
     drawStatus(ctx, t, B.morn, at(B.morn, B.end, 0.5), 'LOOP BROKEN', 'DEC 24 \u00B7 FINALLY', null, { y: 1500, color: '#3ee27a' });
     for (const line of TL.lines) if (line.cap) drawCaption(ctx, line, t, VO && VO[line.id]);

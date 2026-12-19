@@ -49,15 +49,16 @@ def sigh(t0):
 def reset(t0, g=1.0):
     glitch(t0, g); add(sfx, boom(1.6), t0, 0.45 * g)
     add(sfx, bell(52, 1.6, bright=0.9), t0 + 0.02, 0.45 * g); add(sfx, whoosh(0.25, up=False), t0 - 0.2, 0.3 * g)
-RS = [B['rs%d' % k] for k in range(1, 6)]
+RS = [B['rs%d' % k] for k in range(1, 7)]
 # day: the town out and about
 add(amb, murmur(B['h2']), 0, 0.5)
 add(sfx, scratch(), B['h1b'] - 0.02, 0.45)                  # ...except me.
-for x in RS[:4]: reset(x)
+for x in RS[:5]: reset(x)
 add(sfx, whoosh(0.3), B['f1'] - 0.15, 0.25)
-for k in range(28): add(sfx, click(), B['f2'] + 0.2 + 0.11 * k * (1 - k / 60), 0.35)   # the clock races 14 hours
+
 meow(B['f3'] + 0.62 * (B['rs3'] - B['f3']))
-sigh(B['f4'] + 0.55 * (B['rs4'] - B['f4']))
+add(sfx, stamp(), B['f4'] + 0.6 * (B['rs4'] - B['f4']), 0.5)   # the sign goes up
+add(sfx, scratch(), B['f5'] + 0.45 * (B['rs5'] - B['f5']), 0.3)
 # night
 add(sfx, tinnitus(2.6), B['sys_warn'], 1.1); add(sfx, buzzer(), B['sys_warn'] + 0.1, 0.4)
 add(amb, drone(B['silence'] - B['sys_warn']), B['sys_warn'], 1.2)
@@ -81,10 +82,10 @@ for k in range(3): add(sfx, pop(), B['card'] + 0.4 + k * 0.24, 0.4)
 add(amb, murmur(B['morn'] - B['card']) * 0.4, B['card'], 0.5)
 add(sfx, shimmer(), B['morn'], 0.35)
 # the last RESET rings over the cut into frame one, so the loop is seamless
-glitch(RS[4]); add(sfx, whoosh(0.25, up=False), RS[4] - 0.2, 0.3)
+glitch(RS[5]); add(sfx, whoosh(0.25, up=False), RS[5] - 0.2, 0.3)
 tail = np.concatenate([np.zeros(int(0.02 * SR)), bell(52, 1.6, bright=0.9) * 0.45]) + 0
 bm = boom(1.6) * 0.45; L = max(len(tail), len(bm)); tl = np.zeros(L); tl[:len(tail)] += tail; tl[:len(bm)] += bm
-cut = int((DUR - RS[4]) * SR); add(sfx, tl[:cut], RS[4]); add(sfx, tl[cut:], 0.0)
+cut = int((DUR - RS[5]) * SR); add(sfx, tl[:cut], RS[5]); add(sfx, tl[cut:], 0.0)
 '''
 exec(ARR, G)
 exec(tail, G)
