@@ -540,7 +540,9 @@ def master(x):
 bus = music * 0.7
 mix_vo = bus * duck + sfx * 0.9 * duck_sfx + amb + vo * 1.2
 mix_novo = bus + sfx * 0.9 + amb
-for name, x in (('mix_vo.wav', mix_vo), ('mix_novo.wav', mix_novo)):
+# for the trending sound added in Instagram: voice and sound effects, no music
+mix_nomusic = sfx * 0.7 * duck_sfx + amb + vo * 1.2
+for name, x in (('mix_vo.wav', mix_vo), ('mix_novo.wav', mix_novo), ('mix_nomusic.wav', mix_nomusic)):
     wavfile.write(os.path.join(ROOT, 'audio', name), SR, np.stack([master(x)] * 2, 1))
 print('narrator sources:', used)
 print('speech / slot (stretched above 1.0, capped at 1.25):', fit)
