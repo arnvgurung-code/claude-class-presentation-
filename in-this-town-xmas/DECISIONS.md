@@ -52,3 +52,8 @@ CHAPTER 2: ELVES · THE WEEKEND PROJECT · 23 DEC · early bird tickets are live
 1. Viral-skills pass on this script (hook-writer, reels-script, short-form-video-script, storytelling-and-narrative, viral-reverse-engineering), with fixes shown to the user before anything changes.
 2. Render sign-off from a contact sheet (8–12 frames, ~1400 px).
 3. Caption and hashtags for posting.
+
+## 2026-12-19 v4 (user chose plot A) — "In this town, every excuse you say comes true"
+Source of truth: docs/BEATSHEET_v4_excuses.md. Build exactly this. Do NOT change plot/lines/twist without asking the user in one line.
+- Twist (pending user yes): every excuse's prop becomes a party piece (salon chair=photo booth, ambulance=DJ van with grandma on decks, funeral band=live band, moon=disco ball). Shown, not explained.
+- Standing: replies SHORT; English only; no snow/prices/knitwear; warden stays but is not the twist; first frame in motion; loop ending; end card over the party; no baked-in music.
