@@ -26,7 +26,16 @@ def hum(t0, dur):
     n = int(dur * SR); t = tt(n)
     x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((92, 1), (138, 0.5), (184, 0.35), (277, 0.2)))
     x *= (0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * t)) * np.minimum(1, t / 0.4) * np.minimum(1, (dur - t) / 0.4)
-    add(amb, x, t0, 0.09)
+    add(amb, x, t0, 0.05)
+    # inside the hum: a far-off carol (Jingle Bells, public domain), muffled by the hills. Pays off on a rewatch.
+    mel = [(76, 1), (76, 1), (76, 2), (76, 1), (76, 1), (76, 2), (76, 1), (79, 1), (72, 1.5), (74, 0.5), (76, 4)]
+    c = np.zeros(int((dur + 2) * SR)); u = 0.0; q = 0.2
+    while u < dur:
+        for m, d in mel:
+            if u >= dur: break
+            add(c, bell(m - 12, 0.9, bright=0.7), u, 1.0); u += d * q
+    c = filt(filt(c, 'low', 650, 4), 'high', 160)
+    add(amb, c[:n] * np.minimum(1, t / 0.4) * np.minimum(1, (dur - t) / 0.4), t0, 0.22)
 
 toll(0.02, 1.2)                                          # he jolts awake
 add(amb, drone(B['reveal'] - 0.3), 0.3, 1.3)             # dark bed until the door

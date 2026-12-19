@@ -7,7 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { buildTown } from './town.js';
 import { buildClub } from './club.js';
-import { buildRoom, buildRoof, buildRoad } from './sets.js';
+import { buildRoom, buildRoof, buildRoad, makePoster } from './sets.js';
 import { drawCaption, wordTimes, drawVignette, drawFlash, drawReveal, drawBinocular, drawStamp, stampKick, drawHud, drawStatus, drawPowerVision } from './overlay.js';
 import { seg, lerp, easeInOut, easeOut } from './lib.js';
 
@@ -43,6 +43,8 @@ const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 900);
 const SETS = {
   town: buildTown(cfg, TL), room: buildRoom(cfg, TL), roof: buildRoof(cfg, TL), road: buildRoad(cfg, TL), club: buildClub(cfg, TL),
 };
+{ const pt = makePoster(2.2); pt.position.set(-3.2, 4.2, 44); SETS.town.scene.add(pt);
+  const pr = makePoster(1.0); pr.position.set(2.9, 3.4, 5.5); pr.rotation.y = Math.PI + 0.35; SETS.road.scene.add(pr); }
 const renderPass = new RenderPass(SETS.town.scene, camera);
 const bloom = new UnrealBloomPass(new THREE.Vector2(W * SCALE / 2, H * SCALE / 2), 0.85, 0.55, 0.82);
 composer.addPass(renderPass);

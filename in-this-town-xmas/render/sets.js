@@ -73,6 +73,10 @@ function labelTex(lines, { w = 512, h = 256, bg = '#f4efe2', fg = '#1b1b1b', fon
     lines.forEach((l, i) => { g.font = `${l.size || size}px "${l.font || font}"`; g.fillStyle = l.color || fg; g.fillText(l.text, w / 2, h * (i + 0.5) / lines.length + (l.dy || 0)); });
   });
 }
+// the EARLY BIRD poster, also hidden in the town and on the road (loops 9 and 17)
+export function makePoster(scale = 1) {
+  return new THREE.Mesh(new THREE.PlaneGeometry(1.9 * scale, 2.6 * scale), new THREE.MeshBasicMaterial({ map: labelTex([{ text: 'EARLY' }, { text: 'BIRD' }, { text: '23 DEC', size: 64, color: '#c8102e' }], { w: 380, h: 520, bg: '#ffd23f', fg: '#1b1b1b', size: 92, border: '#c8102e' }), color: new THREE.Color(0.85, 0.85, 0.85), side: THREE.DoubleSide }));
+}
 const periodicTex = () => tex(512, 320, (g, w, h) => {
   g.fillStyle = '#16203a'; g.fillRect(0, 0, w, h);
   const cols = ['#ff6b6b', '#ffd23f', '#4dd4ac', '#5aa9ff', '#c38bff', '#ff9f43'];
