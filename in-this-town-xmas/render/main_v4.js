@@ -121,8 +121,6 @@ window.renderFrame = (t) => {
   for (const ti of IMPACTS) { const d = t - ti; if (d >= 0 && d < 0.14) drawFlash(ctx, 0.45 * Math.exp(-d * 26), '255,255,255'); }
   if (t >= R && t < R + 0.25) drawFlash(ctx, 0.9 * (1 - seg(t, R, R + 0.25)), '255,250,235');
   if (t >= B.busy) drawFlash(ctx, 0.9 * seg(t, B.busy, DUR), '255,255,255');
-  // frame one: a zoom-blur whip, already at full speed
-  if (t < 0.8) { const k = 1 - seg(t, 0, 0.8); ctx.save(); for (let i = 1; i <= 5; i++) { const zz = 1 + 0.035 * i * k; ctx.globalAlpha = 0.18 * k; ctx.drawImage(out, (W - W * zz) / 2, (H - H * zz) / 2, W * zz, H * zz); } ctx.restore(); }
   if (!NOCAP) {
     bubble(ctx, t, -0.2, B.manCrash + 0.6, "I'M DROWNING IN WORK!", 640, 1180);
     bubble(ctx, t, B.l2 - 0.05, B.bunCrash + 0.3, "I'M STARVING!", 700, 1180);

@@ -87,6 +87,7 @@ export function buildV4Town() {
     papers.forEach((q) => { q.p.visible = false; }); trumpets.forEach((tr) => { tr.visible = false; });
     env.rotation.set(0, 0, 0); env.scale.setScalar(1);
     if (shot.cam) crowd.forEach((p2) => { if (p2.c.root.position.distanceTo(shot.cam) < 13) p2.c.root.visible = false; });
+    crowd.forEach((p2) => { p2.c.root.visible = false; });   // no background walkers: one clear action per shot
     if (!['v4hook', 'v4stare', 'v4env'].includes(m)) { crowd.forEach((p2) => { p2.c.root.visible = false; }); if (m !== 'v4dead') watch.forEach((c) => { c.root.position.y = -60; }); }
     const heroAt = () => { P(hero, HERO[0], HERO[2], 0.25); idle(hero, t, 0.6); };
     const envAt = (x, y, z, ry = 0) => { env.visible = true; env.position.set(x, y + 0.08 * Math.sin(t * 4), z); env.rotation.y = ry + 0.15 * Math.sin(t * 2); };
@@ -100,7 +101,6 @@ export function buildV4Town() {
         q.p.position.set(3.2 + q.x * (0.3 + 0.7 * k), y, -9 + q.z * (0.3 + 0.7 * k)); q.p.rotation.set(q.r * (1 - k), q.s * t * (1 - k), q.r * 0.3);
       });
       if (t > o.crash + 0.4) man.root.position.y = -2.2 * seg(t, o.crash + 0.4, o.crash + 0.8);
-      heroAt();
     }
     if (m === 'v4stare') {             // "I'm starving!" -> giant burger; the whole town turns to stare at him
       P(woman, -6.0, -28, 0.4); woman.armL.rotation.x = woman.armR.rotation.x = -2.6;
