@@ -1,10 +1,10 @@
 [
  {
   "id": "h1a",
-  "say": "In this town, everyone lives December twenty third once...",
-  "cap": "in this town, everyone lives december 23rd once…",
+  "say": "In this town, everyone says yes...",
+  "cap": "in this town, everyone says yes…",
   "hl": [
-   "once…"
+   "yes…"
   ],
   "sid": 14
  },
@@ -18,12 +18,29 @@
   "sid": 14
  },
  {
-  "id": "h2",
-  "say": "Say next time, and you live it again. I've said it forty six times.",
-  "cap": "say \"next time\", and you live it again. i've said it 46 times.",
+  "id": "h2a",
+  "say": "I say next time.",
+  "cap": "i say \"next time\".",
   "hl": [
    "\"next",
-   "time\",",
+   "time\"."
+  ],
+  "sid": 14
+ },
+ {
+  "id": "h2b",
+  "say": "And every time I do, I relive the day.",
+  "cap": "and every time i do, i relive the day.",
+  "hl": [
+   "relive"
+  ],
+  "sid": 14
+ },
+ {
+  "id": "h2c",
+  "say": "Forty six times.",
+  "cap": "46 times.",
+  "hl": [
    "46"
   ],
   "sid": 14

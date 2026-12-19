@@ -137,6 +137,7 @@ export function buildTownDay() {
   for (let i = 0; i < 22; i++) { const f = new THREE.Mesh(new THREE.ShapeGeometry(fsh), fm); f.rotation.x = -Math.PI / 2; f.rotation.z = Math.PI; f.scale.setScalar(1.3); f.position.set((i % 2 ? 0.45 : -0.45) + 0.6 * Math.sin(i * 0.4), 0.05, 4 - i * 2.2); f.visible = false; scene.add(f); tracks.push(f); }
   const pop = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.softDotTexture('rgba(200,255,220,1)', 'rgba(120,255,170,0)'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); pop.visible = false; scene.add(pop);
   const hemi = scene.children.find((o) => o.isHemisphereLight);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 64), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.12, -12); scene.add(ring);
 
   // cast
   const hero = makeHero(); shadowed(hero.root); scene.add(hero.root);
@@ -216,6 +217,27 @@ export function buildTownDay() {
       if (m === 'rollDog') { jake.root.visible = false; warden.root.visible = false; blink(dog.root, t0 + 0.6, t, new THREE.Vector3(4.4, 2, 1.4)); }
     } else { jake.root.scale.setScalar(1); warden.root.scale.setScalar(1); dog.root.scale.setScalar(0.9); }
     if (m === 'hum') { P(warden, -1.0, 0, 0.3); warden.setFace('deadpan'); warden.neck.rotation.z = 0.12 * Math.sin(t * 5); warden.body.rotation.y = 0.08 * Math.sin(t * 2.5); }
+    // THE HOOK: the town snaps round, jumps as one (YES!), then freezes mid-air around him
+    ring.material.opacity = 0;
+    if (m === 'hook' || m === 'freeze') {
+      const yes = o.yes, all = crowd.map((p2) => p2.c).concat(watch);
+      P(hero, 0, 1.5, 0); hero.setFace('deadpan');
+      if (m === 'freeze') { hero.neck.rotation.y = 0.45 * Math.sin(t * 9); hero.armL.rotation.z = 0.15; }
+      all.forEach((c, i) => {
+        resetPose(c); c.root.visible = true;
+        const col = i % 8, row = Math.floor(i / 8), x = -8.4 + col * 2.4 + (row % 2) * 1.2, z = -3 - row * 3.4;
+        const snap = seg(t, 0.35 + (i % 5) * 0.015, 0.55), wdir = i % 2 ? Math.PI : 0;
+        const k = m === 'freeze' ? 0.5 : seg(t, yes - 0.12, yes + 0.6);
+        const air = m === 'freeze' ? 3.2 + 0.25 * Math.sin(i * 1.7) : 3.4 * Math.sin(Math.PI * k);
+        c.root.position.set(x, Math.max(0, air), z + (snap < 1 && m === 'hook' ? (1 - snap) * 2 * (i % 2 ? -1 : 1) : 0));
+        c.root.rotation.y = lerp(wdir, 0, easeOut(snap));
+        if (snap < 1 && m === 'hook') walk(c, t * 9 + i, 1 - snap);
+        if (t > yes - 0.15 || m === 'freeze') { c.armR.rotation.x = -2.5; c.armL.rotation.x = -2.9; c.armL.rotation.z = 0.35; c.legL.rotation.x = -0.5; c.legR.rotation.x = 0.3; c.setFace(i % 3 ? 'happy' : 'grin'); }
+        else c.setFace(snap > 0.5 ? 'smile' : 'smile');
+      });
+      if (m === 'hook') { const d = t - yes; if (d > 0 && d < 0.7) { const g = easeOut(d / 0.7); ring.scale.setScalar(1 + 30 * g); ring.material.opacity = 0.85 * (1 - g); } }
+      return;
+    }
     // the crowd: about town by day, gone at dusk
     const night = o.atmos === 'dusk';
     for (const p2 of crowd) {

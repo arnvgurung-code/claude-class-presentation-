@@ -41,8 +41,11 @@ def go(i, gap=0.12, lead=0.08, **kw):
     b[i] = round(t + gap, 3); t = put(i, b[i] + lead, **kw); return b[i]
 t = 0.0
 b['h1a'] = 0.0; t = put('h1a', 0.25)                   # day, the whole town, a crowd
+b['yes'] = round(0.25 + 0.8 * (t - 0.25), 3)            # the whole town jumps: YES!
 go('h1b', 0.05, 0.05)                                    # hard cut: him, alone, deadpan
-go('h2', 0.25)                                           # his room, the calendar on 23
+go('h2a', 0.15)                                          # the town frozen mid-air
+go('h2b', 0.05, 0.05)                                    # the reset montage
+go('h2c', 0.05, 0.05)                                    # 46
 for k, f in enumerate(['f1', 'f2', 'f3', 'f4', 'f5'], 1):
     go(f, 0.2)
     b['rs%d' % k] = round(t + 0.2, 3); t = put('rs%d' % k, b['rs%d' % k] + 0.12, y=-999) + 0.1   # RESET: he jolts up in bed
