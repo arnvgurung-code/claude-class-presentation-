@@ -103,8 +103,8 @@ export function buildV4Town() {
       if (t > o.crash + 0.4) man.root.position.y = -2.2 * seg(t, o.crash + 0.4, o.crash + 0.8);
     }
     if (m === 'v4stare') {             // "I'm starving!" -> giant burger; the whole town turns to stare at him
-      P(woman, -6.0, -28, 0.4); woman.armL.rotation.x = woman.armR.rotation.x = -2.6;
-      bun.visible = true; const k = seg(t, o.crash - 0.45, o.crash); bun.position.set(-6.0, lerp(40, 0, k * k), -28.5); bun.rotation.y = t * 0.6;
+      P(woman, -8.0, -26, 0.6); woman.armL.rotation.x = woman.armR.rotation.x = -2.6;
+      bun.visible = true; const k = seg(t, o.crash - 0.45, o.crash); bun.position.set(-8.0, lerp(40, 0, k * k), -26.5); bun.rotation.y = t * 0.6;
       if (t > o.crash) { woman.root.position.y = -60; bun.scale.set(1 + 0.25 * Math.exp(-(t - o.crash) * 9), 1 - 0.2 * Math.exp(-(t - o.crash) * 9), 1 + 0.25 * Math.exp(-(t - o.crash) * 9)); } else bun.scale.setScalar(1);
       heroAt(); hero.setFace(t > o.stare ? 'smirk' : 'deadpan');
       if (t > o.stare) crowd.concat(watch.map((c) => ({ c }))).forEach((p2, i) => {

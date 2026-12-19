@@ -65,8 +65,8 @@ const out = document.createElement('canvas'); out.width = W; out.height = H; doc
 const ctx = out.getContext('2d');
 const BPS = TL.bpm / 60;
 const IMPACTS = [B.manCrash, B.bunCrash, B.hairCrash, B.ambStop, R, B.busy];
-const PUNCH = IMPACTS.map((x) => [x, 7]);
-for (const line of TL.lines) { const wt = wordTimes(line, VO && VO[line.id]); line.cap.split(' ').forEach((w, i) => { if (line.hl && line.hl.includes(w)) PUNCH.push([wt[i], 3]); }); }
+const PUNCH = IMPACTS.map((x) => [x, 10]);
+for (const line of TL.lines) { const wt = wordTimes(line, VO && VO[line.id]); line.cap.split(' ').forEach((w, i) => { if (line.hl && line.hl.includes(w)) PUNCH.push([wt[i], 5]); }); }
 const CUTS = SHOTS.map((s) => s[0]);
 
 function pickShot(t) { return SHOTS.find((r) => t >= r[0] && t < r[1]) || SHOTS[SHOTS.length - 1]; }
@@ -110,13 +110,18 @@ window.renderFrame = (t) => {
   const [ex, bs, br, bth] = set.look;
   renderer.toneMappingExposure = shot.opt.atmos === 'dusk' ? 1.3 : ex; bloom.strength = bs; bloom.radius = br; bloom.threshold = bth;
   composer.render();
-  let z = shot.first ? 1 : 1 + 0.06 * Math.exp(-shot.age * 22);
+  // zoom-through transitions: the shot rushes in at its end, the next lands zoomed and twisted, then settles
+  const ci = CUTS.reduce((a2, c2, i2) => (t >= c2 ? i2 : a2), 0), nc = CUTS[ci + 1] ?? 1e9, dn = nc - t, dc = t - CUTS[ci];
+  const pre = dn < 0.14 ? Math.pow(1 - dn / 0.14, 2) : 0, post = ci > 0 && dc < 0.28 ? 1 - easeOut(dc / 0.28) : 0;
+  let z = 1 + 0.28 * pre + 0.32 * post;
+  const rot = (ci % 2 ? 1 : -1) * (0.05 * post) + (ci % 2 ? -1 : 1) * 0.03 * pre;
   for (const ti of IMPACTS) { const d = t - ti; if (d >= 0 && d < 0.3) z = Math.max(z, 1 + 0.05 * Math.exp(-d * 14)); }
   const sh = IMPACTS.reduce((a, ti) => { const d = t - ti; return d >= 0 && d < 0.35 ? a + 26 * Math.exp(-d * 12) : a; }, 0);
   const dx = sh * Math.sin(t * 97), dy = sh * Math.cos(t * 83);
   ctx.filter = 'saturate(1.18) contrast(1.05)';
-  ctx.drawImage(renderer.domElement, (W - W * z) / 2 + dx, (H - H * z) / 2 + dy, W * z, H * z);
+  ctx.save(); ctx.translate(W / 2 + dx, H / 2 + dy); ctx.rotate(rot); ctx.drawImage(renderer.domElement, -W * z / 2, -H * z / 2, W * z, H * z); ctx.restore();
   ctx.filter = 'none';
+  if (pre > 0.5 || post > 0.6) drawFlash(ctx, 0.25 * Math.max(pre, post), '255,255,255');
   drawVignette(ctx, shot.scene === 'party' ? 0.8 : 1);
   for (const ti of IMPACTS) { const d = t - ti; if (d >= 0 && d < 0.14) drawFlash(ctx, 0.45 * Math.exp(-d * 26), '255,255,255'); }
   if (t >= R && t < R + 0.25) drawFlash(ctx, 0.9 * (1 - seg(t, R, R + 0.25)), '255,250,235');
