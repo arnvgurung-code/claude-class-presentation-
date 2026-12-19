@@ -131,8 +131,8 @@ window.renderFrame = (t) => {
     bubble(ctx, t, B.l2 - 0.05, B.bunCrash + 0.3, "I'M STARVING!", 700, 1180);
     const red = '#ff2e44';
     [['EXCUSE #1', B.l4, B.l5], ['EXCUSE #2', B.l5, B.l6], ['EXCUSE #3', B.l6, B.l7], ['EXCUSE #4', B.l7, B.l8]]
-      .forEach(([s2, a2, b2]) => drawStamp(ctx, t, a2 + 0.05, b2 - 0.02, [s2], red, { y: 1660, rot: 0.06, scale: 0.7 }));
-    drawStamp(ctx, t, B.l8 + 0.1, B.l9 - 0.02, ['EXCUSES LEFT: 0'], red, { y: 1660, rot: -0.05, scale: 0.7 });
+      .forEach(([s2, a2, b2]) => drawStamp(ctx, t, a2 + 0.05, b2 - 0.02, [s2], red, { y: 1460, rot: 0.06, scale: 0.7 }));
+    drawStamp(ctx, t, B.l8 + 0.1, B.l9 - 0.02, ['EXCUSES LEFT: 0'], red, { y: 1460, rot: -0.05, scale: 0.7 });
     letter(ctx, t, B.read, R - 0.05);
     for (const line of TL.lines) if (line.cap) drawCaption(ctx, line, t, VO && VO[line.id]);
     if (t >= C && t < B.jake3) drawReveal(ctx, t, C, cfg);
