@@ -1,35 +1,21 @@
-# Loop 49 — beat sheet v2 (Gate 1)
+# Loop 49 — beat sheet v3 (Gate 1): curiosity chain
 
-Hook = outlier pattern "In this town, [rule]… except me" (top outliers: "everybody is vaping except me" 44×, "town where HUSS is illegal").
-~43 s. Narrator = user. SYSTEM/RESET = Kokoro. Jake + crowd = Kokoro (Jake A up, crowd B up).
+~38 s. N = narrator (user). SYSTEM = Kokoro. Jake/crowd = Kokoro.
 
-| Time | On screen (motion) | Line | Sound |
-|---|---|---|---|
-| 0.0 | Camera already diving into the sunny town; 40 people mid-jump, arms up | N: "In this town, saying 'next time' is illegal." | crowd "YES!", whoosh |
-| 2.4 | Whole crowd snap-turns to stare at one still kid (him) | N: "Everyone says yes… except me." | record scratch |
-| 4.4 | Glitch montage: 5 rapid RESETs, counter slams 1 → 46 | N: "I've broken that law forty-six times." | 5 glitches + slam |
-| 6.6 | LOOP 3: he points at his bald head | N: "Loop three. 'I'm washing my hair.' I don't have hair." | RESET cuts him off mid-word |
-| 9.8 | LOOP 12: grandma doing push-ups outside his door | N: "Loop twelve. 'Grandma's sick.' Grandma's doing push-ups." | double RESET (stutter) |
-| 13.0 | LOOP 30: he hides in the warden's office; warden already holding a sign "LOOP 30" | N: "Loop thirty. I hid in the warden's office. He was waiting." | stamp, RESET |
-| 16.2 | LOOP 40: he plays dead; Jake chalks an outline around him and leaves | N: "Loop forty. I faked my own death. Jake drew the outline… and went anyway." | chalk scrape, RESET catches Jake mid-step |
-| 19.6 | Red panel; counter turns into red **LOOPS LEFT: 2** | SYSTEM: "Warning. Two loops left. Then forever." | buzzer |
-| 21.6 | Dusk. Jake, warden, dog pop out one by one | N: "At nine, everyone vanishes." | 3 pops |
-| 23.6 | Fast clue montage, one hit per word: knock → green beam → pointed-ear shadow at window → tiny glowing tracks → warden humming | N: "A knock. A green light. Pointed ears. Tiny tracks. And the warden… hums." | hit per clue, hum |
-| 29.0 | **LOOPS LEFT: 1**. His hand on the door handle. Poster on wall: EARLY BIRD | N: "Last loop. I open the door." | silence 0.9 s |
-| 31.0 | Door bursts open: elf party, confetti, Jake in an elf hat | JAKE: "He said yes?!" CROWD: "HE SAID YES!!" | boom, cheer |
-| 34.0 | Warden in elf hat, **HEAD ELF** stamp; poster stamped SOLD OUT | N: "Not aliens. Elves. The warden's the head elf." | stamp |
-| 36.5 | End card over the party: CHAPTER 2: ELVES · THE WEEKEND PROJECT · 23 DEC · early bird tickets are live · LINK IN BIO | — | jingle |
-| 40.0 | Jake turns to camera | JAKE: "Same time… next time?" | RESET glitch → frame 1 (seamless loop) |
-
-## Outlier checklist
-- [x] "except me" contrast by 4 s, visible rule (crowd jumping) in frame 1
-- [x] Frame 1 already moving
-- [x] New jolt every 1–3 s; no beat repeated 3× the same way (each RESET differs)
-- [x] Excuses escalate: lie → absurd → caught in advance → fake death
-- [x] Counter on screen all the way (46 → LOOPS LEFT 2 → 1)
-- [x] Named recurring characters (Jake, warden, grandma) + second voice line
-- [x] Clues say aliens, pay off as elves; no party hints
-- [x] Silence before the reveal; double twist (elves + warden is head elf)
-- [x] Brand only after the reveal; end card over the party
-- [x] Last frame → first frame
-- [x] English only; no snow, prices, knitwear; Shoolini only on the road sign
+| Time | Stage | On screen | Line | Question left open |
+|---|---|---|---|---|
+| 0.0 | HOOK | Camera already whipping low through a packed street: people sprinting, dog mid-leap, ball past the lens | N: "In this town, if you say 'next time'…" | What happens? |
+| 0.8 | HOOK | World snaps into violent rewind: people fly backward, sun streaks back | N: "…you relive the whole day." | — |
+| 3.0 | CURIOSITY | Counter crashes 1 → 46, punch-in on his face | N: "I've said it forty-six times." | Why would anyone do that 46 times? |
+| 4.6 | DEVELOPMENT | Jake at his door, grinning | N: "Because every loop, Jake asks me one thing." JAKE: "Tonight. You in?" HE: "Next time." → RESET | Why does he keep saying no? |
+| 8.0 | MICRO-PAYOFF | Fast: bald head / grandma doing push-ups | N: "Loop three: washing my hair. Loop twelve: grandma's sick." | (jokes) |
+| 11.5 | TWIST 1 | He hides in the warden's office; warden already holding a sign: LOOP 30 | N: "Loop thirty. I hid in the warden's office. He knew the loop number." | Why does someone else remember? |
+| 14.5 | ESCALATION (emotion) | Fake death; Jake chalks the outline, walks off, doesn't look back | N: "Loop forty. I faked my own death. Jake drew the outline… and stopped asking." | Did he lose his friend? |
+| 17.5 | STAKES | Red: LOOPS LEFT: 2 | SYSTEM: "Warning. Two loops left. Then forever." | Forever what? |
+| 19.5 | ESCALATION | Dusk; Jake, warden, dog pop out of existence | N: "At nine, everyone vanishes. Even Jake." | Where did they go? |
+| 21.5 | MISDIRECT | Hit per word: knock / green beam / pointed-ear shadow / tiny glowing tracks | N: "A knock. A green light. Pointed ears. Tiny tracks." | Aliens?? |
+| 25.0 | CLIMAX SET-UP | LOOPS LEFT: 1, hand on the door, EARLY BIRD poster on wall | N: "Last loop. For once… I say yes." (0.9 s silence) | What's behind the door? |
+| 27.0 | PAYOFF | Door bursts: elf party, Jake in an elf hat | JAKE: "He said yes?!" CROWD: "HE SAID YES!!" | — |
+| 30.0 | TWIST 2 (re-reads the opening) | Warden in elf hat, HEAD ELF stamp; poster SOLD OUT | N: "The warden ran the loop. All forty-six… just to get me out." | — |
+| 33.0 | CTA | End card over the party: CHAPTER 2: ELVES · THE WEEKEND PROJECT · 23 DEC · early bird tickets are live · LINK IN BIO | — | — |
+| 36.5 | LOOP | Jake to camera | JAKE: "Same time… next time?" → RESET → frame 1 | Rewatch: spot the elf clues |
