@@ -11,7 +11,7 @@ import json, os, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = {l['id']: l for l in json.load(open(os.path.join(ROOT, 'script.json')))}
-TEMPO, PAD, KOKORO_TO_LIAM = 1.07, 0.20, 1.0
+TEMPO, PAD, KOKORO_TO_LIAM = 1.0, 0.05, 1.0
 BPM = 128; BT = 60 / BPM
 FPS = 30
 
