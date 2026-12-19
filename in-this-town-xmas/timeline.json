@@ -21,7 +21,7 @@
   "loop": 34.728,
   "grid": 1000.0,
   "hookEnd": 3.156,
-  "manCrash": 0.55,
+  "manCrash": 0.12,
   "bunCrash": 3.5060000000000002,
   "stare": 4.506,
   "hairCrash": 10.673,
@@ -41,7 +41,7 @@
    "file": "audio/vo/l1.mp3",
    "start": 0.2,
    "dur": 2.856,
-   "end": 3.306,
+   "end": 3.126,
    "cap": "in this town, every excuse you say comes true.",
    "hl": [
     "excuse",
@@ -55,7 +55,7 @@
    "file": "audio/vo/l2.mp3",
    "start": 3.156,
    "dur": 2.448,
-   "end": 5.854,
+   "end": 5.674,
    "cap": "everyone watches what they say. except me.",
    "hl": [
     "me."
@@ -68,7 +68,7 @@
    "file": "audio/vo/l3.mp3",
    "start": 5.704,
    "dur": 2.976,
-   "end": 8.93,
+   "end": 8.9,
    "cap": "because tonight, I'm going to need a lot of excuses.",
    "hl": [
     "tonight,",
@@ -82,7 +82,7 @@
    "file": "audio/vo_kokoro/jake1.wav",
    "start": 8.93,
    "dur": 0.843,
-   "end": 10.023,
+   "end": 9.893,
    "cap": "\"tonight. you in?\"",
    "hl": [
     "in?\""
@@ -200,7 +200,7 @@
    "file": "audio/vo_kokoro/jake3.wav",
    "start": 32.418,
    "dur": 0.897,
-   "end": 33.564,
+   "end": 33.484,
    "cap": "\"free next week?\"",
    "hl": [
     "week?\""
