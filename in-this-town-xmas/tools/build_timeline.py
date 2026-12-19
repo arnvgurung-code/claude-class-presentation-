@@ -11,7 +11,7 @@ import json, os, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = {l['id']: l for l in json.load(open(os.path.join(ROOT, 'script.json')))}
-TEMPO, PAD, KOKORO_TO_LIAM = 1.07, 0.20, 1.12
+TEMPO, PAD, KOKORO_TO_LIAM = 1.07, 0.20, 1.0
 BPM = 128; BT = 60 / BPM
 FPS = 30
 
@@ -45,30 +45,38 @@ t = put('gone2', t + 0.18)              # the empty corridor, one party hat
 b['corridor'] = at['gone2'][0]
 t = put('gone3', t + 0.12)              # the warden's empty chair: his cap and whistle
 b['chair'] = at['gone3'][0]; b['missing2'] = round(t - 0.25, 3)
-t = put('inv', t + 0.20)                # goggles down, CASE FILE, the groove starts
+t = put('legend', t + 0.25)             # the hills at night: the legend (misdirection)
+b['legend'] = at['legend'][0]
+t = put('inv', t + 0.20)                # turns round, goggles: unlocks a skill
 b['case'] = at['inv'][0]; b['grid'] = round(t + 0.04, 3); b['casefile'] = b['grid']
-t = put('clue1', b['grid'] + 0.30)      # the roof: a glowing 23 DEC wristband
-b['roof'] = at['clue1'][0]; b['band'] = round(at['clue1'][0] + 1.05, 3)
-t = put('clue2', t + 0.16)              # monkeys in party hats on the water tank
+put('sys_skill', b['casefile'] + 0.05, y=-999)
+t = put('clue1', b['casefile'] + 1.55)  # the roof: the 23 DEC wristband
+b['roof'] = round(b['casefile'] + 1.35, 3); b['band'] = round(at['clue1'][0] + 0.9, 3)
+t = put('clue2', t + 0.12)
 b['monkeys'] = at['clue2'][0]
-t = put('clue3', t + 0.16)              # the road: bass from the valley; pull back past the sign
-b['road'] = at['clue3'][0]; b['bass'] = round(at['clue3'][0] + 0.75, 3)
-t = put('follow', t + 0.14)             # he follows it
+t = put('clue3', t + 0.12)
+b['road'] = at['clue3'][0]; b['bass'] = round(at['clue3'][0] + 0.7, 3)
+t = put('follow', t + 0.12)
 b['follow'] = at['follow'][0]
-b['cut0'] = round(t + 0.30, 3)          # the power cut runs down the hill and across the town
-b['cut1'] = round(b['cut0'] + 1.0, 3)
+b['cut0'] = round(t + 0.25, 3)
+b['cut1'] = round(b['cut0'] + 0.9, 3)
 b['count'] = [round(b['cut1'] + 0.10 + k * BT, 3) for k in range(3)]
 b['silence'] = round(b['count'][2] + BT, 3)
 R = round(b['silence'] + 0.24, 3)
 b['reveal'] = R
-b['success'] = round(R + 0.42, 3)       # FOUND
-b['club'] = round(R + 1.20, 3)
-t = put('found', b['club'] + 0.10)
-t = put('cta', t + 0.18, y=450, size=84)
-# the caption is only the last sentence: its words come in over the second half of the line
-c = lines[-1]; nw = len(c['cap'].split()); c['words'] = [round(c['start'] + c['dur'] * (0.5 + 0.42 * k / nw), 3) for k in range(nw)]
+b['success'] = round(R + 0.42, 3)
+put('sys_quest', b['success'] + 0.05, y=-999)
+b['club'] = round(R + 1.9, 3)
+t = put('found', b['club'] + 0.05)
+t = put('twist', t + 0.15)
+b['twist'] = at['twist'][0]
+t = put('reframe', t + 0.25)
+b['reframe'] = at['reframe'][0]
+t = put('echo', t + 0.30)
+b['echo'] = at['echo'][0]
+t = put('cta', t + 0.25, y=450, size=84)
 b['cta'] = at['cta'][0]
-b['loop'] = round(t + 0.70, 3)
+b['loop'] = round(t + 1.6, 3)
 DUR = round(b['loop'] + 0.50, 3)
 
 # 3-2-1 over the blackout cuts

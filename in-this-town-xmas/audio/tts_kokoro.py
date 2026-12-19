@@ -10,7 +10,7 @@ from scipy.io import wavfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = sys.argv[1]
-SID = 16  # am_michael
+SID = 18  # am_puck (default narrator)
 cfg = sherpa_onnx.OfflineTtsConfig(
     model=sherpa_onnx.OfflineTtsModelConfig(
         kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
@@ -24,7 +24,7 @@ LINES = json.load(open(os.path.join(ROOT, 'script.json')))
 out = os.path.join(ROOT, 'audio', 'vo_kokoro'); os.makedirs(out, exist_ok=True)
 for line in LINES:
     text = re.sub(r'\[[^\]]*\]\s*', '', line['say']).replace('Santa', 'san ta')
-    a = tts.generate(text, sid=SID, speed=1.0)
+    a = tts.generate(text, sid=line.get("sid", SID), speed=1.15)
     x = np.asarray(a.samples, dtype=np.float32)
     wavfile.write(os.path.join(out, line['id'] + '.wav'), a.sample_rate, x)
     print(line['id'], round(len(x) / a.sample_rate, 2), 's', text)

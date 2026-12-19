@@ -296,6 +296,8 @@ export function buildRoom(cfg, TL) {
       h.setFace(o > 6.0 ? 'smirk' : 'deadpan');
       idle(h, t);
     }
+    // the echo: his window, empty. This year he disappeared too.
+    if (B.echo !== undefined && t >= B.echo) h.root.visible = false;
   }
   return { scene, update, hero };
 }

@@ -440,6 +440,19 @@ add(sfx, whoosh(0.28), B['club'] - 0.16, 0.25)
 for o in (0.0, 0.06):
     nb = int(0.35 * SR); add(sfx, filt(noise(nb), 'band', [500, 6000]) * np.exp(-tt(nb) * 12), B['club'] + o, 0.5)
 for k in range(3): add(sfx, pop(), TL['ctaTime'] + k * 0.24, 0.55)
+# the warden's whistle comes back: he blows it on the drop
+add(sfx, whistle(), R + 0.35, 0.5)
+# the sad piano (like the reference reel): the hook and the reframe
+def piano_phrase(t0, t1, notes, step=0.36, gain=0.32):
+    k = 0; t = t0
+    while t < t1 - 0.2:
+        m = notes[k % len(notes)]; add(music, bell(m, 1.6, bright=0.55), t, gain * (0.85 if k % 4 else 1.0)); k += 1; t += step
+piano_phrase(0.1, B['bed'], [57, 64, 69, 72, 71, 64, 67, 64], gain=0.16)
+rf, ec = B['reframe'], B['echo']
+pz = secs(rf - 0.2, TL['ctaTime'])
+music[pz] = filt(music[pz], 'low', 420, 2) * 0.35   # the party fades behind the walls
+piano_phrase(rf - 0.1, TL['ctaTime'], [57, 64, 69, 72, 65, 72, 69, 64, 60, 67, 72, 76], gain=0.34)
+add(music, pad([57, 64, 69, 72], TL['ctaTime'] - rf + 0.5) , rf - 0.1, 0.12)
 # the loop: everything sinks back behind the walls, into the first frame
 music = lowpass_sweep(music, B['loop'], B['loop'] + 0.36, 16000, 360)
 lp = secs(B['loop'], DUR); music[lp] *= np.linspace(1, 0.55, len(music[lp]))

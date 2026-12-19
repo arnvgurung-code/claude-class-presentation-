@@ -71,8 +71,10 @@ const SHOTS = [
   // the whole floor: through the open door, from behind him, one party hat
   [B.corridor, B.chair, 'room', [3.6, 4.6, 0.4], [4.6, 4.4, 0.2], [10.5, 2.0, -0.3], [10.5, 2.0, -0.3], 50, 46, null, 0.3],
   // even the warden: his empty chair, cap and whistle
-  [B.chair, B.case, 'room', [5.8, 4.0, -1.6], [6.3, 3.8, -1.3], [10.3, 2.0, 0.6], [10.3, 2.0, 0.6], 42, 38, null, 0.2],
-  // "so I investigated": turns round, clipboard, goggles
+  [B.chair, B.legend, 'room', [5.8, 4.0, -1.6], [6.3, 3.8, -1.3], [10.3, 2.0, 0.6], [10.3, 2.0, 0.6], 42, 38, null, 0.2],
+  // the legend: the hills at night, a faint glow far away
+  [B.legend, B.case, 'town', [0, 40, 118], [0, 37, 104], [0, 9, -40], [0, 10, -40], 48, 44, [0, -10, 70], 0.2],
+  // "so I unlocked a skill": turns round, clipboard, goggles
   [B.case, B.roof, 'room', [0.5, 5.0, -1.2], [0.35, 4.95, -0.4], [0, 4.75, 4.6], [0, 4.8, 4.6], 52, 48, null, 0.4],
   // clue #1: the roof (the party up here is over), the wristband
   [B.roof, B.band, 'roof', [0.8, 7.0, 7.4], [0.6, 6.6, 6.2], [0.6, 3.2, -9.0], [0.8, 3.0, -9.5], 56, 52, null, 0.4],
@@ -94,7 +96,11 @@ const SHOTS = [
   [R, CL, 'town', [0.4, 9.5, -16.5], [0.3, 9.6, -18.0], [0, 8.6, -38], [0, 8.8, -38], 50, 47, [0, -30, 24], 0.5],
   // inside: everybody who "disappeared" (even the warden, even the monkeys)
   [CL, CL + 1.9, 'club', [0.3, 5.2, 11.5], [0.2, 5.3, 10.0], [0, 5.4, 1.8], [0, 5.5, 1.8], 62, 58, null, 0.4],
-  [CL + 1.9, C, 'club', [0.8, 10.5, -0.5], [0.6, 10.2, -1.5], [0, 4.4, -10.5], [0, 4.6, -10.5], 48, 46, null, 0.4, { beams: 0.12 }],
+  [CL + 1.9, B.reframe, 'club', [0.8, 10.5, -0.5], [0.6, 10.2, -1.5], [0, 4.4, -10.5], [0, 4.6, -10.5], 48, 46, null, 0.4, { beams: 0.12 }],
+  // "and I... was the only one who didn't": close on him
+  [B.reframe, B.echo, 'club', [0.4, 5.9, 7.2], [0.3, 5.7, 5.9], [0, 5.2, 1.6], [0, 5.3, 1.6], 44, 40, null, 0.2],
+  // the echo: his window, empty
+  [B.echo, C, 'room', [0.5, 5.6, 21.5], [0.3, 5.3, 15.5], [0, 5.0, 6], [0, 5.0, 6], 58, 50, null, 0.3],
   [C, B.loop, 'club', [0.6, 6.8, 16], [0.4, 7.0, 14], [0, 7.4, -5], [0, 7.6, -5], 60, 58, null, 0.3],
 ];
 const tgt = new THREE.Vector3();
@@ -181,8 +187,9 @@ window.renderFrame = (t) => {
 
   if (!NOCAP) {
     drawHud(ctx, t, TL);
+    [['7:00 PM', B.bed, B.corridor], ['8:00 PM', B.corridor, B.chair], ['8:30 PM', B.chair, B.legend], ['8:59 PM', B.follow, B.cut0]].forEach(([s, a, b2]) => drawStamp(ctx, t, a, b2, [s], '#ffffff', { y: 1660, rot: -0.06, scale: 0.75 }));
     drawStamp(ctx, t, B.missing1, B.corridor, ['MISSING'], '#ff2e44', { y: 1240, rot: -0.18 });
-    drawStamp(ctx, t, B.missing2, B.case, ['MISSING'], '#ff2e44', { y: 1240, rot: 0.14 });
+    drawStamp(ctx, t, B.missing2, B.legend, ['MISSING'], '#ff2e44', { y: 1240, rot: 0.14 });
     drawPowerVision(ctx, t, pk, CLUE_T.concat([B.casefile]));
     drawStatus(ctx, t, B.casefile, B.casefile + 1.35, 'SKILL UNLOCKED', 'PARTY SENSE', "Lv.1 \u00B7 sees what others can't", { y: 1150 });
     ['WRISTBAND', 'MONKEY HATS', 'BASS'].forEach((c, i) => drawStatus(ctx, t, CLUE_T[i], CLUE_T[i] + 1.05, '+1 CLUE', c, null, { y: 1400, w: 680, color: '#ffd23f' }));

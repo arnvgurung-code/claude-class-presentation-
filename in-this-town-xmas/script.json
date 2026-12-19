@@ -1,104 +1,176 @@
 [
  {
   "id": "hk1",
-  "say": "In this town, every year on the twenty-third of December...",
-  "cap": "in this town, every year on 23 december…",
+  "say": "In this town, on the twenty third of December... people disappear.",
+  "cap": "in this town, on 23 december… people disappear.",
   "hl": [
    "town,",
-   "23"
-  ]
+   "23",
+   "disappear."
+  ],
+  "sid": 18
  },
  {
   "id": "hk2",
-  "say": "[whispers] people disappear.",
-  "cap": "…people disappear.",
+  "say": "By midnight, everyone is gone. Except me. I'm always the one left behind.",
+  "cap": "by midnight everyone's gone. except me. i'm always the one left behind.",
   "hl": [
-   "disappear."
-  ]
+   "me.",
+   "behind."
+  ],
+  "sid": 18
  },
  {
   "id": "gone1",
-  "say": "[nervous] First, my roommate. Gone.",
-  "cap": "first, my roommate. gone.",
+  "say": "Seven PM. My roommate. Gone. Glitter on his pillow.",
+  "cap": "7 pm. my roommate. gone. glitter on his pillow.",
   "hl": [
-   "gone."
-  ]
+   "gone.",
+   "glitter"
+  ],
+  "sid": 18
  },
  {
   "id": "gone2",
-  "say": "Then... my whole floor.",
-  "cap": "then… my whole floor.",
+  "say": "Eight PM. My whole floor. Forty seven doors. Nobody.",
+  "cap": "8 pm. my whole floor. 47 doors. nobody.",
   "hl": [
-   "floor."
-  ]
+   "47",
+   "nobody."
+  ],
+  "sid": 18
  },
  {
   "id": "gone3",
-  "say": "[sighs] Then even the warden.",
-  "cap": "then even the warden.",
+  "say": "Eight thirty. Even the warden. Just his whistle.",
+  "cap": "8:30. even the warden. just his whistle.",
   "hl": [
-   "warden."
-  ]
+   "warden.",
+   "whistle."
+  ],
+  "sid": 18
+ },
+ {
+  "id": "legend",
+  "say": "Legend says the hills take you, if you hear the music. And you never come back the same.",
+  "cap": "legend says the hills take you if you hear the music… and you never come back the same.",
+  "hl": [
+   "hills",
+   "music…"
+  ],
+  "sid": 18
  },
  {
   "id": "inv",
-  "say": "[determined] So I unlocked my power.",
-  "cap": "so i unlocked my power.",
+  "say": "This year, I wasn't staying behind. So I unlocked a skill.",
+  "cap": "this year, i wasn't staying behind. so i unlocked a skill.",
   "hl": [
-   "power."
-  ]
+   "skill."
+  ],
+  "sid": 18
+ },
+ {
+  "id": "sys_skill",
+  "say": "Skill unlocked. Party Sense.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
  },
  {
   "id": "clue1",
-  "say": "Clue one: a wristband. On the roof.",
-  "cap": "clue #1: a wristband. on the roof.",
+  "say": "Clue one. A wristband, with the date on it.",
+  "cap": "clue #1: a wristband. with the date on it.",
   "hl": [
    "#1:",
    "wristband."
-  ]
+  ],
+  "sid": 18
  },
  {
   "id": "clue2",
-  "say": "Clue two: [laughs] the monkeys had party hats.",
+  "say": "Clue two... the monkeys had party hats.",
   "cap": "clue #2: the monkeys had party hats.",
   "hl": [
    "#2:",
    "party",
    "hats."
-  ]
+  ],
+  "sid": 18
  },
  {
   "id": "clue3",
-  "say": "Clue three... bass. Coming from the hills.",
-  "cap": "clue #3… bass. coming from the hills.",
+  "say": "Clue three. Bass. From the hills.",
+  "cap": "clue #3: bass. from the hills.",
   "hl": [
-   "#3…",
+   "#3:",
    "bass."
-  ]
+  ],
+  "sid": 18
  },
  {
   "id": "follow",
-  "say": "[whispers] I followed it.",
-  "cap": "i followed it.",
+  "say": "Eight fifty nine. I followed the music.",
+  "cap": "8:59. i followed the music.",
   "hl": [
+   "8:59.",
    "followed"
-  ]
+  ],
+  "sid": 18
+ },
+ {
+  "id": "sys_quest",
+  "say": "Quest complete. Forty eight found.",
+  "cap": "",
+  "hl": [],
+  "sid": 21
  },
  {
   "id": "found",
-  "say": "[excited] They weren't missing... they just bought early bird!",
-  "cap": "they weren't missing… they just bought early bird!",
+  "say": "They weren't missing. They were all here. Even the warden!",
+  "cap": "they weren't missing. they were all here. even the warden!",
+  "hl": [
+   "here.",
+   "warden!"
+  ],
+  "sid": 18
+ },
+ {
+  "id": "twist",
+  "say": "Nobody disappears on the twenty third. They just buy early bird.",
+  "cap": "nobody disappears on the 23rd. they just buy early bird.",
   "hl": [
    "early",
-   "bird!"
-  ]
+   "bird."
+  ],
+  "sid": 18
+ },
+ {
+  "id": "reframe",
+  "say": "And I... was the only one who didn't.",
+  "cap": "and i… was the only one who didn't.",
+  "hl": [
+   "didn't."
+  ],
+  "sid": 18
+ },
+ {
+  "id": "echo",
+  "say": "In this town, on the twenty third, people disappear. This year... so did I.",
+  "cap": "in this town, on the 23rd, people disappear. this year… so did i.",
+  "hl": [
+   "so",
+   "did",
+   "i."
+  ],
+  "sid": 18
  },
  {
   "id": "cta",
-  "say": "Christmas party. December twenty-third. [whispers] Don't be the one who stays behind.",
-  "cap": "don't be the one who stays behind.",
+  "say": "Don't be the one left behind.",
+  "cap": "don't be the one left behind.",
   "hl": [
    "behind."
-  ]
+  ],
+  "sid": 18
  }
 ]
