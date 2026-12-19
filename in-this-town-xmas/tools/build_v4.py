@@ -26,6 +26,7 @@ b['manCrash'] = 0.55; b['bunCrash'] = b['l2'] + 0.35; b['stare'] = b['l2'] + 1.3
 b['hairCrash'] = b['l4'] + 0.75; b['stuff'] = b['l4'] + 1.4; b['back'] = b['l4'] + 2.1
 b['ambStop'] = b['l5'] + 1.1; b['granHand'] = b['l5'] + 2.3
 b['read'] = b['l9'] + 1.4; b['burst'] = b['crowd2'] - 0.1; b['card'] = b['crowd2'] + 1.0; b['busy'] = b['l10'] + 0.55
+for a_, b_ in zip(lines, lines[1:]): a_['end'] = round(min(a_['end'], b_['start'] - 0.03), 3)
 for l in lines:
     if l['id'] in ('l9',): l['end'] = round(b['read'] - 0.05, 3)
 json.dump(dict(fps=30, bpm=128, duration=DUR, tempo=1.0, beats=b, lines=lines, ctaTime=b['card'], revealTime=b['burst'], dropTime=b['burst'], montage=[]), open(os.path.join(R,'timeline.json'),'w'), indent=1)

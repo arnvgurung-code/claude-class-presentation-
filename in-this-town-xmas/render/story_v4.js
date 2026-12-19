@@ -111,7 +111,7 @@ export function buildV4Town() {
         const c = p2.c; if (!c.root.visible) return; resetPose(c);
         const k2 = easeOutBack(seg(t, o.stare + (i % 6) * 0.025, o.stare + 0.22 + (i % 6) * 0.025));
         const want = face(c, HERO[0], HERO[2]); c.root.rotation.y = lerp(c.root.rotation.y, want, k2); c.setFace('wow');
-        if (i >= crowd.length) { const a = (i - crowd.length) / watch.length * Math.PI - Math.PI / 2; c.root.position.set(HERO[0] + 2 + Math.cos(a) * 7, 0, HERO[2] - 5 + Math.sin(a) * 2.5); c.root.rotation.y = face(c, HERO[0], HERO[2]); }
+        if (i >= crowd.length) { const a = (i - crowd.length) / watch.length * Math.PI - Math.PI / 2; const j = i - crowd.length, d = 4.5 + Math.floor(j / 5) * 3.2, w = (j % 5 - 2) * 2.0 + (Math.floor(j / 5) % 2) * 1.0; c.root.position.set(HERO[0] - 0.55 * d + 0.84 * w, 0, HERO[2] - 0.84 * d - 0.55 * w); c.root.rotation.y = face(c, HERO[0], HERO[2]); }
       });
     }
     if (m === 'v4env') {               // Jake walks up with the glowing envelope: "Tonight. You in?"
