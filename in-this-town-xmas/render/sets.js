@@ -248,8 +248,9 @@ export function buildRoom(cfg, TL) {
   function update(t, shot) {
     const dark = t >= B.cut0;
     const flick = powerAt(t, B.cut0, 0.4);
-    tube.intensity = 24 * flick;
-    tubeM.color.setRGB(1.5, 1.6, 1.7).multiplyScalar(flick);
+    const dip = B.m2 !== undefined && t > B.m2 - 0.45 && t < B.m2 + 0.05 ? 0.03 : 1;   // LOOP 3: the lights die
+    tube.intensity = 24 * flick * dip;
+    tubeM.color.setRGB(1.5, 1.6, 1.7).multiplyScalar(flick * dip);
     party.forEach((L) => (L.intensity = 0));
     ringM.color.setRGB(1, 0.2, 0.7).multiplyScalar(dark ? 0 : 0.6);
     scrM.color.setRGB(0.35, 0.6, 1.4).multiplyScalar(dark ? 0 : 1);
@@ -279,9 +280,12 @@ export function buildRoom(cfg, TL) {
       // at the window with binoculars; lowers them on "...disappear"
       h.root.position.set(0, 0, 5.05); h.root.rotation.y = 0;
       idle(h, t, 0.4);
-      holdBinos(h, 1 - easeInOut(seg(t, B.disappear - 0.1, B.disappear + 0.45)));
-      h.neck.rotation.x = 0.05;
-      h.setFace(t > B.disappear + 0.2 ? 'wow' : 'deadpan');
+      // Loop 49: no binoculars. The bell: he jolts awake, then stares out, hollow.
+      h.binos.visible = false;
+      h.root.position.y = 0.35 * Math.exp(-Math.max(0, t - 0.15) * 9) * (t > 0.15 ? 1 : 0);
+      h.armL.rotation.x = h.armR.rotation.x = -0.9 * Math.exp(-Math.max(0, t - 0.15) * 5);
+      h.neck.rotation.x = 0.18;
+      h.setFace(t < 0.9 ? 'wow' : 'deadpan');
     } else if (t < B.corridor) {
       // at the foot of the empty bed, staring at the pillow
       h.root.position.set(-2.7, 0, 0.9); h.root.rotation.y = -2.75;
@@ -530,7 +534,12 @@ export function buildRoad(cfg, TL) {
     h.root.visible = t < B.cut0;
     h.hat.visible = true; h.binos.visible = false; h.board.visible = false; h.frizz.visible = false;
     setGoggles(h.goggles, 1);
-    if (t < B.follow) {
+    if (B.m3 !== undefined && t >= B.m3 && t < B.warn) {
+      // LOOP 17: he runs off into the fog
+      const u = t - B.m3;
+      h.root.position.set(1.5 - u * 7.5, 0, 1.6); h.root.rotation.y = -Math.PI / 2;
+      walk(h, u * 16, 1.5); h.setFace('wow');
+    } else if (t < B.follow) {
       // at the barrier, looking out over the valley; the head starts going with the bass
       h.root.position.set(0, 0, 2.6); h.root.rotation.y = 0;
       idle(h, t, 0.4);
@@ -544,5 +553,11 @@ export function buildRoad(cfg, TL) {
       walk(h, u * 9.5, 1.0); h.setFace('smirk');
     }
   }
+  // Loop 49: tiny pointed tracks circling the road sign (elf shoes, on a rewatch)
+  { const sh = new THREE.Shape(); sh.moveTo(0, 0.42); sh.quadraticCurveTo(0.16, 0.05, 0.1, -0.22); sh.quadraticCurveTo(0, -0.3, -0.1, -0.22); sh.quadraticCurveTo(-0.16, 0.05, 0, 0.42);
+    const fm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.3, 1.6, 0.6), transparent: true, opacity: 0.95 });
+    for (let i = 0; i < 12; i++) { const u = i / 11, side = i % 2 ? 0.28 : -0.28;
+      const f = new THREE.Mesh(new THREE.ShapeGeometry(sh), fm); f.scale.setScalar(1.7); f.rotation.x = -Math.PI / 2; f.rotation.z = Math.atan2(-6, 5.5) + Math.PI;
+      f.position.set(-0.5 - 6.0 * u + side * 0.7, 0.04, -0.5 + 5.5 * u + side * 0.7); scene.add(f); } }
   return { scene, update, sign };
 }
